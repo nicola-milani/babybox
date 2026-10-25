@@ -23,8 +23,8 @@ Stampante: Anycubic Kobra S2 / S3 Max (ci stanno tutti i pezzi in un pezzo solo)
 | `culla-cursore` | PETG | lato aperto in alto | 30% | no | 25 min |
 | `camera-altoparlante` | PETG | fondo chiuso sul piano | 30% | no | 35 min |
 | `sportellino-batteria` | PETG | faccia esterna sul piano | 30% | no | 20 min |
-| `raccoglitore-carte` | PETG | sulla schiena, fessure in alto | 20% | no | 1,5 h |
-| `raccoglitore-dischi` | PETG | sulla schiena, fessure in alto | 20% | no | 2 h |
+| ~~`raccoglitore-carte`~~ | — | **superato**: portatessere esterno, da modellare | | | |
+
 
 > Le **carte delle storie non si stampano**: si comprano già con il tag NFC
 > dentro (CR80, 85,6 × 54). Si disegnano con un adesivo sopra, oppure si
@@ -74,8 +74,8 @@ provino NFC) che il tag si legga.
 
 ## Verifiche obbligatorie sui pezzi stampati
 
-- [ ] Nessun pezzo (disco, pomello, piatto, sportello) entra tutto nel
-      calibro Ø31,7 → vedi `provini/`
 - [ ] Il fondo si avvita e resta a filo, senza bordi che tagliano
-- [ ] La carta e il disco stanno fermi nel vassoio e si sollevano con un dito
-- [ ] I raccoglitori si infilano nelle code di rondine e non ballano
+- [ ] **Ritenzione** dei cappucci dei tasti e della manopola: non si staccano
+      (EN 71-1 §8.4.2.1, 90 N). Dal calibro Ø31,7 ci passano per forza
+- [ ] Il portatessere non entra tutto nel calibro Ø31,7 → vedi `provini/`
+- [ ] La tessera resta nello scanso per attrito e si sfila da sotto con un dito

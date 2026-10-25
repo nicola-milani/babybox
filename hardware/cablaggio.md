@@ -165,10 +165,16 @@ La taratura si fa col multimetro nel task 1.
 ## Masse
 
 Una sola stella di massa sul negativo della batteria. In particolare: il
-ritorno dell'altoparlante va alla stella **da solo**, non in comune col
-negativo del potenziometro, altrimenti il volume "frigge" sui bassi.
+ritorno dell'altoparlante va alla stella **da solo**, non in comune con le
+masse dei comandi (manopola e tasti), altrimenti il volume "frigge" sui bassi.
 
-## Ordine di montaggio sulla millefori (90 × 70 mm)
+## Ordine di montaggio
+
+> **Da rivedere (25 ottobre).** Questa sequenza suppone una basetta millefori
+> da 90 × 70, che nel box verticale 100 × 40 × 140 **non entra in nessun
+> orientamento**. La costruzione sarà DevKit su strip femmina più due basette
+> piccole, da dimensionare quando si rimodella il case. I passi qui sotto
+> restano validi nell'ordine, non nel supporto.
 
 1. Alimentazione: LDO, condensatori, partitore. **Accendere senza nient'altro
    e misurare 3,3 V.**
