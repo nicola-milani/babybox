@@ -1,15 +1,17 @@
 # Box racconta storie open source
 
-Box audio per bambini dai 2 anni, open source e a batteria. Si appoggia sul coperchio una **carta della storia** (PVC, formato carta di credito, con il tag NFC dentro) o un **disco della musica** stampato in 3D, e il box riproduce dalla microSD. Togliendo la carta va in pausa; rimettendola riparte da dove era rimasta. Ai lati si agganciano due raccoglitori: sei carte e sei dischi, in vista.
+Box audio per bambini dai 2 anni, open source e a batteria. Si appoggia nello **scanso sul fronte** una **tessera della storia** (PVC, formato carta di credito, con il tag NFC dentro) o un **disco della musica** stampato in 3D, e il box riproduce dalla microSD. La tessera non resta dentro: ferma e riparte col tasto play/pausa. Le tessere stanno in un portatessere esterno stampato.
+
+**Forma:** box verticale **100 × 40 × 140 mm**, angoli morbidi, tre tasti e una manopola a scatti → [`docs/forma-del-box.md`](docs/forma-del-box.md).
 
 - **Firmware:** fork di [ESPuino](https://github.com/biologist79/ESPuino) (PlatformIO) su ESP32-S3 N16R8, con controllo genitori e italiano.
 - **Hardware:** PN5180, MAX98357A, DS3231, cella 18650 sostituibile con ricarica USB-C. Nessuno schermo: lo stato si legge dalla web UI. Costo 35–50 € per box.
 - **Gestione:** web UI da browser su `nomebox.local`, nessuna app.
-- **Case, dischi e raccoglitori:** stampati in 3D, sorgenti parametrici nel repository. Le carte delle storie si comprano già fatte.
+- **Case, dischi, cappucci dei tasti e portatessere:** stampati in 3D, sorgenti parametrici nel repository. Le tessere delle storie si comprano già fatte.
 
 **Obiettivo:** versione 1.0 funzionante entro **venerdì 20 novembre 2026** → vedi [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md).
 
-**Per partire:** cosa comprare → [`hardware/ordine.md`](hardware/ordine.md) · come collegare →
+**Per partire:** com'è fatto → [`docs/forma-del-box.md`](docs/forma-del-box.md) · cosa comprare → [`hardware/ordine.md`](hardware/ordine.md) · come collegare →
 [`hardware/cablaggio.md`](hardware/cablaggio.md) · cosa stampare →
 [`modelli-3d/stampa.md`](modelli-3d/stampa.md).
 
@@ -17,11 +19,11 @@ Box audio per bambini dai 2 anni, open source e a batteria. Si appoggia sul cope
 
 | Cartella | Contenuto |
 | --- | --- |
-| `docs/` | Specifiche complete, roadmap, decisioni prese; varianti esplorate in `docs/varianti/` (v3: console da viaggio) |
+| `docs/` | Specifiche complete, **forma del box** (`forma-del-box.md`), roadmap, decisioni prese; strade esplorate e superate in `docs/varianti/` |
 | `tasks/` | Un file per task firmware (1–8), con criteri di accettazione: si passano a Claude Code uno alla volta |
 | `firmware/` | Istruzioni per il fork di ESPuino e le nostre configurazioni/moduli |
 | `hardware/` | Lista d'ordine (`ordine.md`), componenti (`bom.csv`), pinout, schema di cablaggio |
-| `modelli-3d/` | Case, dischi, raccoglitori: sorgenti OpenSCAD parametrici + STL, istruzioni di stampa |
+| `modelli-3d/` | Case, dischi, cappucci, portatessere: sorgenti OpenSCAD parametrici + STL, istruzioni di stampa |
 | `audio/` | Regole di registrazione, suoni di sistema, storie (gli MP3 non vanno su git) |
 | `test/` | Checklist di verifica per milestone e test d'uso |
 

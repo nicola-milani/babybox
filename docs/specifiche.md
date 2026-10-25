@@ -14,7 +14,7 @@ Principi:
 - **Componenti comuni ed economici** (Amazon, AliExpress, negozi di elettronica), sotto 60 € per box.
 - **Batteria 18650 sostituibile con ricarica USB-C**, livello di carica visibile, almeno 10 ore di ascolto.
 - **Gestione via WiFi** da browser: caricamento audio e associazione tag, senza app.
-- **Case, dischi e raccoglitori stampati in 3D**, adatti dai 2 anni: nessuna parte piccola staccabile, comandi grandi, volume massimo limitato da firmware.
+- **Case, dischi, cappucci dei tasti e portatessere stampati in 3D**, adatti dai 2 anni: nessuna parte piccola staccabile, comandi grandi, volume massimo limitato da firmware.
 - **Carte delle storie comprate già fatte** (18 ottobre): una carta stampata costava due ore di stampa e una pausa a metà per infilare il tag; una carta CR80 con NTAG213 dentro costa 0,40 € e si disegna con un adesivo.
 - **Firmware** basato su un fork di ESPuino (PlatformIO): aggiungiamo solo controllo genitori, italiano e una pagina semplice per i genitori.
 - **Storie e musica:** storie registrate in casa, canzoncine caricate dai genitori. Le carte avviano le storie, i dischi stampati le canzoni: la forma dice il tipo, e un bambino di due anni lo impara subito.
@@ -55,7 +55,9 @@ Web UI di ESPuino tradotta in italiano, su `nomebox.local`.
 
 ## Stampa 3D
 
-Vedi `../modelli-3d/README.md` per le misure di case, dischi e raccoglitori.
+Geometria del box in [`forma-del-box.md`](forma-del-box.md); come si stampa in `../modelli-3d/README.md`.
+
+**Da rifare (25 ottobre):** scocca, fondo, cappucci dei tasti, cappuccio della manopola, portatessere. Provini, calibro e dischi restano buoni.
 
 ## Decisioni prese
 
