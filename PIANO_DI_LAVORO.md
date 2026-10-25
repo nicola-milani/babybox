@@ -1,8 +1,7 @@
 # Piano di lavoro — consegna venerdì 20 novembre 2026
 
-Partenza: sabato 17 ottobre 2026. Aggiornato **domenica 18 ottobre, sera**:
-mancano **33 giorni**, poco meno di cinque settimane. L'ordine parte
-**martedì 20**.
+Partenza: sabato 17 ottobre 2026. Aggiornato **sabato 25 ottobre**: mancano
+**26 giorni**. L'ordine, previsto per martedì 20, **non è ancora partito**.
 
 ## Cosa significa "pronto" il 20 novembre
 
@@ -19,9 +18,32 @@ Un box completo e funzionante (milestone M1–M5 in versione essenziale):
 
 ## Dove siamo, in due righe
 
-Il software è **avanti di due settimane** sul piano; l'hardware **non è ancora
-partito**, perché l'ordine non è stato fatto. Tutto il rischio della consegna
-si è concentrato in un punto solo: la data in cui arrivano i pezzi.
+Il software è ancora **avanti di due settimane** sul piano; l'hardware è fermo
+dov'era il 18 ottobre, perché l'ordine non è stato fatto. Tutto il rischio
+della consegna sta in un punto solo: **la data in cui arrivano i pezzi**.
+
+La settimana 1 non ha prodotto il firmware che era in programma: ha prodotto un
+**ridisegno completo dell'oggetto fisico** (25 ottobre), nato dal guardarlo a
+grandezza naturale sullo schermo. Non è tempo perso — è il genere di scoperta
+che a case stampato costa dieci volte tanto — ma va contato per quello che è:
+il firmware della settimana 1 è slittato.
+
+### Deciso il 25 ottobre
+
+- **Forma**: box **verticale 100 × 40 × 140**, angoli morbidi, al posto sia del
+  cubo sia della console. Dettagli in [`docs/forma-del-box.md`](docs/forma-del-box.md).
+  Volume giù del 37 %.
+- **La tessera non resta dentro**: si appoggia nello scanso sul fronte, la
+  riproduzione la governa un tasto **play/pausa**. Le tessere stanno in un
+  portatessere esterno.
+- **Manopola a scatti** al posto del cursore a slitta: ESPuino legge
+  nativamente un encoder, la slitta no. Sparisce un pezzo di task 1, si
+  liberano due GPIO e 330 µA sempre accesi.
+- **Tasti con cappucci stampati** su microinterruttori 12 × 12 invece che
+  arcade: la flangia degli arcade era ciò che impediva di scendere a 100 mm.
+- **Via TPU e ferrite obbligatoria**: −20 € sull'ordine.
+- **Aggiornamento via OTA** dal browser: già configurato, due partizioni da
+  6,4 MB. Nessun secondo foro per la USB dell'ESP32.
 
 ### Fatto nel fine settimana (17–18 ottobre)
 
@@ -45,14 +67,16 @@ si è concentrato in un punto solo: la data in cui arrivano i pezzi.
 
 ### Non fatto, e blocca tutto
 
-- [ ] **Ordinare i componenti martedì 20** (`hardware/ordine.md`). Lista per **un pezzo solo**, divisa per conseguenza del guasto: nove voci su Amazon (percorso critico delle settimane 1–2, più batteria e microSD dove il rischio è sicurezza e dati), il resto su AliExpress filtrando i venditori con magazzino in Europa. **143–208 € in tutto**, filamento compreso. La lista non dipende dalla scelta fra cubo e console: ferrite e TPU sono gli unici pezzi della sola console
+- [ ] **Ordinare i componenti — in ritardo di cinque giorni** (`hardware/ordine.md`). Lista per **un pezzo solo**, divisa per conseguenza del guasto: nove voci su Amazon (percorso critico delle settimane 1–2, più batteria e microSD dove il rischio è sicurezza e dati), il resto su AliExpress filtrando i venditori con magazzino in Europa. **141–211 € in tutto**, filamento compreso (il TPU è uscito). La lista non dipende dalla scelta fra cubo e console: ferrite e TPU sono gli unici pezzi della sola console
 - [ ] Stampare provino NFC e calibro parti piccole
 - [ ] Confermare l'elenco delle 5 storie e 3 canzoni
 - [ ] Installare l'estensione PlatformIO in VS Code (per compilare senza riga di comando)
 
 ## Il rischio principale: l'ordine non è ancora partito
 
-Era il rischio numero uno del piano, e si è avverato in parte. Oggi, 18 ottobre:
+Era il rischio numero uno del piano e **si è avverato**. Oggi, 25 ottobre, è in
+ritardo di cinque giorni sulla data prevista, e ogni giorno in più si somma
+direttamente alla fine.
 
 - **Amazon** (parte A: scheda, lettore, batteria, microSD, altoparlante, amplificatore, regolatore, portabatteria, LED): ordinando lunedì 19 arrivano **mercoledì 21 o giovedì 22**. Con questi soli si fanno tutte le prove delle settimane 1 e 2, M2 compresa.
 - **AliExpress** (parte B: carte, tag, TP4056, cursore, tasti, minuteria, ferrite): 3–7 giorni dai venditori con magazzino in Europa, 10–30 dalla Cina. Serve dalla **settimana 3**, quando si monta davvero. Se tarda oltre il 10 novembre si monta lo stesso: i tasti si simulano con un filo, la cella si carica a parte, le viti di sicurezza si rimpiazzano con le M2,5 del kit. L'unica voce senza rimpiazzo sono le carte — se si vuole un paracadute, quelle si prendono su Amazon per 8–14 € invece che per 4–7.
@@ -66,7 +90,8 @@ di stampa del case.
 | Settimana | Firmware (io) | Hardware / 3D (tu) | Contenuti (tu) | Uscita (gate) |
 | --- | --- | --- | --- | --- |
 | ~~0 · 17–18 ott~~ | ~~fork, compilazione~~ **+ task 3 e 6** | ordine **da fare** | elenco **da fare** | ✅ firmware compila |
-| **1 · 19–25 ott** | Pagina "casa" vera; sfoltire la web UI; fuso orario in memoria; modulo DS3231 | **Ordine martedì 20.** Stampa provino NFC, calibro, un disco. Breadboard appena arrivano i pezzi | Elenco definitivo; registrare 2 storie | **M1:** carta → storia in meno di 1 s |
+| ~~1 · 19–25 ott~~ | ~~pagina casa, web UI, fuso orario, DS3231~~ **slittate** | **ordine non fatto**; al suo posto il **ridisegno della forma** (25 ott) | elenco **da fare** | ❌ M1 non tentabile senza pezzi |
+| **1b · 26 ott–1 nov** | **Simulatore del box** (`docs/superpowers/specs/2026-10-25-simulatore-box-design.md`); pagina "casa"; fuso orario in memoria | **Ordine, appena possibile.** Rimodellare il case sulla forma nuova; stampa provino NFC e calibro | Elenco definitivo; registrare 2 storie | Simulatore provabile; **M1 appena arrivano i pezzi** |
 | **2 · 26 ott–1 nov** | Task 1: cursore, tasti, deep sleep, taratura batteria. Prova dell'LPCD e della modalità configurazione | Alimentazione su breadboard; stampa case v1 e i due raccoglitori | Altre 2 storie; suoni di sistema, compresa «modalità configurazione» | **M2:** sleep < 1 mA **col LED alimentato da GPIO**, batteria ±3 punti. **Avviare il test di autonomia** |
 | **3 · 2–8 nov** | Task 8 (dischi); prova sul banco del task 6 + dissolvenza; annuncio vocale della batteria; colori del LED | Correzioni → case v2; dischi col tag (pausa M600); adesivi sulle carte | 5ª storia; 3 canzoni; messaggi della nanna | Blocco nanna vero sul box |
 | **4 · 9–15 nov** | Task 7 (export/import); task 5 (allineamento ESPuino); OTA | Montaggio su millefori dentro il case; verifiche del prototipo | Normalizzazione a −16 LUFS | **M3 + M4:** carta associata dal telefono in 30 s; verifiche superate |
