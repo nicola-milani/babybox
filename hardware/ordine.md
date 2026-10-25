@@ -25,9 +25,10 @@ risveglio LPCD, audio, microSD, deep sleep col LED alimentato, taratura
 della batteria, test di autonomia. Se la parte B arriva il 10 novembre, il
 piano non si muove.
 
-La lista **non dipende dalla scelta fra cubo e console**: stessa elettronica,
-stesso pinout, stesso firmware. Gli unici due pezzi della sola console sono
-la ferrite (B8) e il TPU (C2), una ventina di euro in tutto.
+**La forma è stata decisa il 25 ottobre**: box verticale 100 × 40 × 140, che
+sostituisce sia il cubo sia la console. Cadono con lei il TPU dei paracolpi
+(angoli raccordati in PETG) e l'obbligo della ferrite (le tessere stanno in un
+portatessere esterno): una ventina di euro in meno.
 
 > **Lista operativa coi link:** `hardware/acquisti.md`, oppure la versione da
 > telefono con le caselle da spuntare in `hardware/lista-acquisti.html`.
@@ -42,7 +43,7 @@ la ferrite (B8) e il TPU (C2), una ventina di euro in tutto.
 | A2b | `RC522 RFID 13.56 MHz` (MFRC522) | 1 | 8–10 | **Il piano B, da comprare subito.** Legge le stesse carte e si sceglie dalla web UI, ma non ha l'LPCD: col solo RC522 il box non si sveglia all'appoggio della carta, il bambino deve prima premere un tasto. Se il PN5180 su Amazon non si trova, prenderne uno anche su AliExpress (B17) e decidere in settimana 2 |
 | A3 | `18650 Samsung 35E / LG MJ1 protetta` 3000–3500 mAh | 1 | 8–14 | **Non si compra in Cina**: le celle sfuse verso l'UE spesso non partono, e il mercato è pieno di celle riciclate rimarchiate. Sta dentro un oggetto che un bambino tiene in braccio |
 | A4 | `MicroSD 32 GB classe 10` | 1 | 6–9 | Le contraffatte dichiarano 32 GB e ne hanno 8: te ne accorgi quando le storie si corrompono |
-| A5 | `Altoparlante 4 Ω 3 W Ø40 mm` **ultrasottile** | 1 + 1 | 6–10 | **Attenzione**: i Ø40 che si trovano su Amazon sono alti 18–20 mm e nella console non ci stanno (guscio anteriore 26, tubo 12). Serve il tipo ultrasottile, che sta su AliExpress: `40mm ultra thin speaker 4ohm 3W`. Siccome è sul percorso critico, prenderne uno sottile là e uno qualsiasi qui come riserva. Limite: **spessore ≤ 10 mm**, meglio 5–6 |
+| A5 | `Altoparlante 4 Ω 3 W Ø40 mm` **ultrasottile** | 1 + 1 | 6–10 | **Attenzione**: i Ø40 che si trovano su Amazon sono alti 18–20 mm e con 40 mm di profondità totale non ci stanno. Serve il tipo ultrasottile, che sta su AliExpress: `40mm ultra thin speaker 4ohm 3W`. Siccome è sul percorso critico, prenderne uno sottile là e uno qualsiasi qui come riserva. Limite: **spessore ≤ 10 mm**, meglio 5–6 |
 | A6 | `MAX98357A modulo I2S amplificatore` | 1 | 6–10 | Senza, in settimana 1 non si sente niente e metà delle prove si ferma |
 | A7 | `ME6211C33` o `AP2112K-3.3` modulo LDO (500–600 mA) | conf. da 5 | 5–8 | **Serve a M2**: il deep sleep sotto 1 mA non si misura sulla DevKit alimentata da USB, perché il convertitore seriale e il suo regolatore assorbono molto di più. Evitare AMS1117 (caduta 1,1 V) e HT7333 (250 mA) |
 | A8 | `Portabatteria 18650` contatti a molla | conf. da 2–5 | 5–7 | Serve al **test di autonomia** della settimana 2, e alla cella non si salda mai direttamente. **Misurare**: le culle sono disegnate su 24 × 78 × 20 |
@@ -57,11 +58,11 @@ la ferrite (B8) e il TPU (C2), una ventina di euro in tutto.
 | B1 | `Carte NFC NTAG213 PVC CR80` (85,6 × 54) | 10 | 4–7 |
 | B2 | `NTAG213 adesivi 25 mm` | conf. da 20–50 | 4–6 |
 | B3 | `TP4056 USB-C con protezione DW01` (6 pin) | conf. da 5 | 2–4 |
-| B4 | `Potenziometro a slitta B10K corsa 60 mm` | 1–2 | 2–4 |
-| B5 | `Pulsanti arcade 30 mm` a bassa forza, due colori | 2 | 3–5 |
+| B4 | `Encoder rotativo EC11 **con scatti**` albero 15–20 mm | conf. da 5 | 2–4 |
+| B5 | `Microinterruttori tattili 12 × 12 mm` a bassa forza | conf. da 20 | 2–4 |
 | B6 | `Modulo microSD per Arduino` (SPI/SD_MMC) | conf. da 5 | 2–3 |
 | B7 | `Interruttore a slitta da pannello SS12D00` | conf. da 10 | 1–3 |
-| B8 | `Foglio ferrite NFC schermante adesivo` 60 × 60, sp. 0,3–0,5 | 1 | 2–4 |
+| B8 | `Foglio ferrite NFC schermante adesivo` 60 × 60, sp. 0,3–0,5 — **opzionale** | 1 | 2–4 |
 | B9 | `Micropulsante 6 × 6 mm` | conf. da 20 | 1–2 |
 | B10 | `Kit resistenze 1%` + `condensatori` (100 nF, 10 µF, 220 µF) | kit | 3–5 |
 | B11 | `Basetta millefori 70 × 90 mm` doppia faccia | conf. da 5 | 2–4 |
@@ -77,12 +78,22 @@ la ferrite (B8) e il TPU (C2), una ventina di euro in tutto.
 Note di scelta:
 - **B2:** NTAG213 (ISO 14443A). **Non** NTAG215/216 «amiibo», non Mifare Classic.
 - **B3:** USB-C a 6 pin, non micro-USB: la versione a 6 pin ha la protezione.
-- **B4:** lineare (B), non logaritmico. Misurare corpo e levetta appena arriva.
+- **B4:** **con i detent**, non liscio: ogni scatto un passo di volume, così il
+  bambino sente cosa sta facendo. Il cappuccio lo stampiamo noi, quindi
+  dell'albero conta solo che sia da 6 mm con la fresatura a D.
+- **B5:** niente arcade. La flangia di un arcade (28–35 mm di bordo per un
+  tasto da 24–30) era proprio ciò che impediva di scendere a 100 mm di
+  larghezza. Con un cappuccio stampato il foro è il diametro del cappuccio più
+  mezzo millimetro. **I 12 × 12 e non i 6 × 6**: hanno il doppio della corsa, e
+  0,25 mm sono troppo pochi perché un bambino senta di aver premuto.
 - **B6:** **non** i moduli con AMS1117 + 74LVC125, che sono per 5 V.
-- **B8:** cercare «ferrite sheet NFC anti-metal»; va ritagliato 5–10 mm più
-  grande della spira dell'antenna per lato.
-- **B11:** da 70 × 90 si ricava sia la basetta del cubo sia quella della
-  console (36 × 80).
+- **B8:** **opzionale dal 25 ottobre.** Serviva a non leggere le tessere
+  riposte dentro il box; ora stanno in un portatessere esterno. Resta
+  un'assicurazione da 3 € sulla portata del lettore, e la prenderei lo stesso
+  adesso: dopo vuol dire un altro giro di spedizione. Cercare «ferrite sheet
+  NFC anti-metal».
+- **B11:** l'interno del box verticale (100 × 40 × 140) ospita comodamente una
+  basetta da 70 × 90.
 - **B16:** opzionale. ESPuino usa l'RTC interno via NTP, e il controllo
   genitori senza ora attendibile applica la regola più restrittiva.
 
@@ -98,8 +109,9 @@ Il filamento dalla Cina non conviene: pesa, e il risparmio se lo mangia la
 spedizione.
 
 - **C1 — PETG bianco, 1 kg** (~25 €). Un corpo ne usa 150 g scarsi.
-- **C2 — TPU 95A, 500 g** (~15 €). Solo per i paracolpi della console: 20 g
-  in tutto. Si stampa lento, 20 mm/s, retrazione a zero.
+- ~~**C2 — TPU 95A**~~ **non serve più** (25 ottobre): gli angoli del box
+  verticale sono ampiamente raccordati in PETG e fanno il lavoro dei
+  paracolpi. **−15 €.**
 - **PLA** per provino NFC, calibro e dischi: va bene qualsiasi avanzo.
 - Stagno, flussante, termorestringente.
 
@@ -109,8 +121,8 @@ spedizione.
 | --- | --- |
 | A · Amazon | 71–110 € |
 | B · AliExpress | 45–76 € |
-| C · filamento | ~40 € |
-| **Totale** | **156–226 €** |
+| C · filamento | ~25 € |
+| **Totale** | **141–211 €** |
 
 Comprando tutto su Amazon erano 190–245 €: si risparmiano **45–55 €** senza
 mettere la data in mano alla dogana.
@@ -128,8 +140,8 @@ Il case è parametrico ma va rigenerato se qualcosa non torna. Col calibro:
 | Componente | Misura da prendere | Parametro in `modelli-3d/sorgenti/parametri.scad` |
 | --- | --- | --- |
 | Altoparlante | diametro e altezza totale | `ALT_D`, `ALT_ALT` |
-| Potenziometro | lunghezza corpo, larghezza, altezza, levetta | `CURSORE_*` |
-| Tasti arcade | diametro del **foro di montaggio** | `TASTO_FORO` |
+| Manopola (EC11) | corpo, lunghezza e diametro dell'albero, profondità dietro al pannello | `ENCODER_*` |
+| Microinterruttori 12 × 12 | lato, altezza del fungo, **corsa e forza** | `MICRO_*` |
 | PN5180 | ingombro del modulo con l'antenna | `PN_X`, `PN_Y`, `PN_ALT` |
 | Portabatteria | larghezza × lunghezza × altezza | `BATT_HOLDER_*` |
 
