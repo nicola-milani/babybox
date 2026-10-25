@@ -80,9 +80,11 @@ fanno abbassare la tensione al microcontrollore.
   distanza di lettura non basta, alimentarlo da VBAT (4,2 V) lasciando i
   segnali a 3,3 V.
 - **GPIO48 sulla DevKitC-1 è il LED RGB.** Verificare sul proprio esemplare:
-  se c'è il LED, spostare RST su GPIO1 e aggiornare `pinout.md`.
+  se c'è il LED, spostare RST su **GPIO16** (libero) e aggiornare `pinout.md`.
+  **Non su GPIO1**, come diceva questa riga fino al 25 ottobre: GPIO1 è l'IRQ,
+  e spostarci RST avrebbe tolto il risveglio all'appoggio della tessera.
 - **L'IRQ non è opzionale:** è il filo che sveglia il box quando appoggi la
-  carta (LPCD). Deve finire su un GPIO RTC, da qui il GPIO1.
+  tessera (LPCD). Deve finire su un GPIO RTC, da qui il GPIO1.
 - Cavi del lettore corti (< 10 cm) e lontani dall'altoparlante.
 
 ### LED di stato (WS2812)

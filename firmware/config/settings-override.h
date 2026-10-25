@@ -59,7 +59,7 @@
 	//#define HEADPHONE_ADJUST_ENABLE       // [BOX] spento: non c'e' presa cuffie         // Used to adjust (lower) volume for optional headphone-pcb (refer maxVolumeSpeaker / maxVolumeHeadphone) and to enable stereo (headphones are always stereo, even if mono-playback is enabled via GUI)
 	#define SHUTDOWN_IF_SD_BOOT_FAILS       // Will put ESP to deepsleep if boot fails due to SD. Really recommend this if there's in battery-mode no other way to restart ESP! Interval adjustable via deepsleepTimeAfterBootFails.
 	#define MEASURE_BATTERY_VOLTAGE         // Enables battery-measurement via GPIO (ADC) and voltage-divider
-	//#define USEROTARY_ENABLE              // [BOX] spento: il volume e' un cursore a slitta (task 1)                // If rotary-encoder is used (don't forget to review WAKEUP_BUTTON if you disable this feature!)
+	#define USEROTARY_ENABLE                // [BOX] acceso dal 25 ottobre: il volume e' una manopola a scatti (EC11)                // If rotary-encoder is used (don't forget to review WAKEUP_BUTTON if you disable this feature!)
 	//#define BLUETOOTH_ENABLE              // [BOX] spento: mangia flash e RAM, non serve                // If enabled and bluetooth-mode is active, you can stream to your ESPuino or to a headset via bluetooth (a2dp-sink & a2dp-source). Note: This feature consumes a lot of resources and the available flash/ram might not be sufficient.
 	//#define IR_CONTROL_ENABLE             // Enables remote control (https://forum.espuino.de/t/neues-feature-fernsteuerung-per-infrarot-fernbedienung/265)
 	//#define HALLEFFECT_SENSOR_ENABLE      // Support for hallsensor. For fine-tuning please adjust HallEffectSensor.h Please note: only user-support provided (https://forum.espuino.de/t/magnetische-hockey-tags/1449/35)
@@ -116,23 +116,31 @@
 		If you don't want to assign an action or you don't use a given button: CMD_NOTHING has to be set
 	*/
 	// *****BUTTON*****        *****ACTION*****
+	// [BOX] 25 ottobre. Btn0 = NEXT_BUTTON (47, "il prossimo", verde);
+	// Btn2 = PAUSEPLAY_BUTTON (21, play/pausa, rosa); Btn4 = GPIO17
+	// ("da capo", blu); Btn5 = GPIO0 (tasto genitori, sul retro).
+	// Btn1 e Btn3 sono disabilitati (pin 99).
 	#define BUTTON_0_SHORT    CMD_NEXTTRACK
-	#define BUTTON_1_SHORT    CMD_PREVTRACK
+	#define BUTTON_1_SHORT    CMD_NOTHING
 	#define BUTTON_2_SHORT    CMD_PLAYPAUSE
-	#define BUTTON_3_SHORT    CMD_MEASUREBATTERY
-	#define BUTTON_4_SHORT    CMD_SEEK_BACKWARDS
-	#define BUTTON_5_SHORT    CMD_SEEK_FORWARDS
+	#define BUTTON_3_SHORT    CMD_NOTHING
+	#define BUTTON_4_SHORT    CMD_FIRSTTRACK       // [BOX] "da capo": riporta
+	                                               // all'inizio della cartella,
+	                                               // che per una fiaba e' la
+	                                               // storia dall'inizio.
+	#define BUTTON_5_SHORT    CMD_NOTHING          // [BOX] il tasto genitori non
+	                                               // fa niente da premuto breve
 
 	#define BUTTON_0_LONG     CMD_NOTHING           // [BOX] niente pressione lunga
 	#define BUTTON_1_LONG     CMD_NOTHING           // [BOX] niente pressione lunga
-	#define BUTTON_2_LONG     CMD_BOX_MODO_CONFIG   // [BOX] tasto genitori: apre la
+	#define BUTTON_2_LONG     CMD_NOTHING           // [BOX] niente pressione lunga
+	#define BUTTON_3_LONG     CMD_NOTHING           // [BOX] niente pressione lunga
+	#define BUTTON_4_LONG     CMD_NOTHING           // [BOX] niente pressione lunga
+	#define BUTTON_5_LONG     CMD_BOX_MODO_CONFIG   // [BOX] tasto genitori: apre la
 	                                                // rete del box. E' l'unica
 	                                                // pressione lunga del progetto,
 	                                                // e sta su un tasto incassato
-	                                                // sotto la scatola.
-	#define BUTTON_3_LONG     CMD_NOTHING           // [BOX] niente pressione lunga
-	#define BUTTON_4_LONG     CMD_NOTHING           // [BOX] niente pressione lunga
-	#define BUTTON_5_LONG     CMD_NOTHING           // [BOX] niente pressione lunga
+	                                                // nel pozzetto sul retro.
 
 	// Rotary gestures: hold the button, turn the encoder. CMD_NOTHING disables the button as a modifier.
 	// A modifier button keeps its normal short/long action when it is pressed *without* turning the encoder.

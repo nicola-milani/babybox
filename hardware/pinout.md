@@ -57,7 +57,8 @@ cambiano da `firmware/config/settings-custom.h` come tutti gli altri.
 
 ## Verifiche sulla breadboard (spuntare quando confermato)
 
-- [ ] GPIO48 libero (nessun LED RGB collegato) oppure spostare RST del PN5180
+- [ ] GPIO48 libero (nessun LED RGB collegato) oppure spostare RST del PN5180 su GPIO16
+- [ ] **Verificare anche GPIO38**: su alcune revisioni della DevKitC-1 il LED RGB sta lì, e 38 è il CMD della microSD
 - [ ] SD_MMC su 38/39/40 funziona con la PSRAM octal (i pin ora sono dichiarati nel firmware)
 - [ ] Log su USB nativa con UART0 occupata dal DS3231
 - [ ] Partitore batteria: lettura tarata con multimetro

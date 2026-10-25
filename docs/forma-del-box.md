@@ -12,7 +12,8 @@ Un box **verticale** da tenere in mano o appoggiare su un mobile.
 | --- | --- |
 | Misure esterne | **100 × 40 × 140 mm** (largo × profondo × alto) |
 | Volume | 560 cm³ — era 891 nella console orizzontale del 18 ottobre |
-| Angoli | ampiamente raccordati, r ≈ 14 mm (riferimento dichiarato: Yoto Player) |
+| Angoli | **r = 5 mm sul profilo del fronte** (i quattro angoli visti di faccia) e raccordo generoso, r ≈ 8 mm, sugli spigoli orizzontali in alto e in basso. Morbido in mano, ma senza mangiare il fronte |
+| Pareti | 2,4 mm, come il resto del progetto (`parametri.scad`) |
 | Materiale | PETG bianco. **Niente TPU**: i raccordi fanno il lavoro dei paracolpi |
 
 ### Il fronte
@@ -25,16 +26,27 @@ Coordinate in millimetri dall'angolo in alto a sinistra.
 | Manopola del volume | centro (72, 24) | cappuccio Ø20 stampato su encoder EC11 |
 | LED di stato | centro (92, 14) | WS2812B singolo dietro finestrella 0,8 mm |
 | Tasto «da capo» | centro (18, 66) | cappuccio Ø20 stampato |
-| Tasto «il prossimo» | centro (42, 66) | cappuccio Ø20 stampato |
+| Tasto «il prossimo» | centro (44, 66) | cappuccio Ø20 stampato |
 | Tasto play/pausa | centro (76, 66) | cappuccio Ø26 stampato, **colore diverso** |
 | Scanso della tessera | x 5–95, y 84–140 | 90 × 56, aperto in basso |
 
-Luci minime fra gli elementi: 6 mm fra i cappucci, 5 mm fra i tasti e lo
-scanso, 6 mm dai bordi. Nessuna misura al pelo.
+Luci minime fra gli elementi: **6 mm fra i due cappucci piccoli** (centri a 18
+e 44: erano 4 con il «il prossimo» a 42, corretto il 25 ottobre dopo la
+revisione), 5 mm fra i tasti e lo scanso, 6 mm dall'altoparlante, 8 mm dal
+bordo sinistro.
+
+**Perché il raccordo del fronte è piccolo.** Con r = 14 sull'angolo in basso a
+sinistra, a y = 138 il bordo esterno sarebbe già a x = 6,8: la parete da 5 mm
+dello scanso sparirebbe proprio dove sta l'angolo della tessera. Con r = 5 il
+bordo a y = 138 è a x = 0,5 e la parete resta intera. La morbidezza alla Yoto
+la danno i raccordi sugli spigoli orizzontali, che non tolgono niente al
+fronte.
 
 ### Lo scanso, e perché la larghezza non scende sotto 100
 
-La tessera CR80 è **85,6 × 54**. Lo scanso è chiuso sopra e ai lati e
+Lo scanso è **profondo 2 mm** e la parete fra il fondo dello scanso e
+l'antenna del PN5180 è **1,2 mm**: è la quota che decide la prova NFC. La
+tessera CR80 è **85,6 × 54**. Lo scanso è chiuso sopra e ai lati e
 **aperto sotto**: la si appoggia, oppure la si fa scorrere da sotto. Due
 bozzette da 0,5 mm sulle pareti laterali la trattengono per attrito; se cade,
 cade in mano, e intanto la riproduzione non si ferma perché la governa il
@@ -54,25 +66,41 @@ esterno: è la posizione migliore per la portata.
   adulto, non il dito di un bambino. Pressione lunga = modalità configurazione.
 - **Interruttore da viaggio** (SS12D00), cablato su **OUT+ del TP4056**: il box
   si carica anche spento.
-- **USB-C del TP4056** dietro una porticina scorrevole che non si sfila.
-  È la USB del caricabatterie, **non quella dell'ESP32**: il firmware si
-  aggiorna via OTA dal browser, e se un giorno l'OTA fallisce si aprono le
-  quattro viti Torx. Nessun secondo foro.
-- **MicroSD e batteria** restano dentro, dietro le viti.
+- **USB-C del TP4056 a vista**, sul fondo, senza porticina (deciso il 25
+  ottobre). È la USB del caricabatterie, **non quella dell'ESP32**: il
+  firmware si aggiorna via OTA dal browser, e se un giorno l'OTA fallisce si
+  aprono le quattro viti Torx. Nessun secondo foro.
+- **MicroSD: nessuno sportello.** La scheda resta dentro, dietro le viti. Una
+  microSD è una parte piccola che un bambino di due anni si mette in bocca:
+  non esiste uno sportello comodo per te che non sia comodo anche per lui.
+  **Conseguenza da ricordare: la microSD va riempita al PC prima di chiudere
+  il case la prima volta**; dopo, storie e canzoni passano dalla web UI.
+- **Batteria** dentro, dietro le viti.
 
 ### Dentro
 
 | Pezzo | Dove | Profondità |
 | --- | --- | --- |
 | Altoparlante | in alto a sinistra | 10 |
-| 18650 + culla | **sotto l'altoparlante**, non dietro | 24 |
+| 18650 + culla | **in piedi** nella colonna sinistra, sotto l'altoparlante (x 6–30, y 55–133) | 20 |
 | PN5180 | dietro lo scanso | 8 |
 | DevKitC-1 | in piedi, colonna destra | 13 |
 | TP4056, MAX98357A, LDO | in basso a destra | — |
 
 La mossa che fa quadrare i 40 mm di profondità è aver spostato
 **l'altoparlante a sinistra**: la batteria scende sotto di lui invece di
-stargli dietro, e i 24 mm della culla non competono più con i suoi 10.
+stargli dietro.
+
+La culla è **24 × 78 × 20**: montata in piedi, con i 78 lungo l'altezza del
+box, la sua profondità è **20, non 24**. Dietro i due cappucci piccoli, che
+sono proprio lì, lo stack viene 2,4 di parete + ~10 di microinterruttore con
+cappuccio + 20 di culla = **32,4 su 40**, con 7,6 mm di margine. (Il conto
+fatto a voce il 25 ottobre dava 38,8 perché orientava la culla sul lato
+sbagliato.)
+
+**Niente basetta millefori da 70 × 90**: nel box nuovo non entra in nessun
+orientamento. La costruzione è DevKit su strip femmina più due basette
+piccole, da dimensionare in fase di modellazione.
 
 ## I comandi
 
@@ -129,14 +157,35 @@ Se si farà, il foro del jack va previsto nel guscio **prima** di stamparlo.
 Pezzo stampato **separato**, non attaccato al box. Vincolo: **non va agganciato
 al retro**, dove finirebbe sopra l'antenna del lettore.
 
+Misure di partenza: vano interno **90 × 58 × 14**, che tiene sei tessere di PVC
+in piedi; pareti 2,4; una tacca sul davanti per sfilarle con un dito. Da
+confermare in modellazione.
+
+## Come si tengono cappucci e manopola
+
+Non è un dettaglio estetico: un cappuccio Ø20 che si stacca **è una parte
+piccola** e cade sotto `EN 71-1 §8.4.2.1` (trazione 90 N). Il criterio non è
+«non passa dal cilindro» — ci passa per forza — ma **non si stacca**.
+
+- **Cappucci dei tasti:** gonna di guida nel foro, più una piastrina interna a
+  scatto che impedisce l'estrazione. La gonna guida, la piastrina trattiene:
+  sono due funzioni, non una.
+- **Manopola:** albero da 6 mm con fresatura a D, accoppiamento a interferenza
+  **più** una vite M3 di fermo sul fianco del cappuccio.
+- Da provare sul pezzo stampato prima di dichiararlo chiuso.
+
 ## Cosa resta da fare
 
 - [ ] **Rimodellare il case in OpenSCAD** su queste misure. I sorgenti
       parametrici restano validi come impianto, ma cubo, console v2 e
       raccoglitori laterali sono superati: vanno rifatti scocca, fondo,
       cappucci dei tasti, cappuccio della manopola e portatessere.
-- [ ] Rifare `verifica-ingombri.py` con i volumi nuovi.
+- [ ] Rifare `verifica-ingombri.py` con i volumi nuovi. Oggi vive in
+      `modelli-3d/v2-console/`, cioè dentro la variante morta: va spostato
+      in `modelli-3d/` e riscritto sui pezzi del box verticale.
 - [ ] Provare la corsa dei 12 × 12 con una mano piccola.
 - [ ] Verificare che il PN5180 legga la tessera attraverso la parete dello
       scanso (provino NFC).
 - [ ] Decidere se il cappuccio della manopola è esagonale o tondo.
+- [ ] Dimensionare le due basette piccole al posto della 70 × 90.
+- [ ] Provare la ritenzione dei cappucci (90 N) sul pezzo stampato.
