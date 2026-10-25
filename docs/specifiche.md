@@ -4,9 +4,11 @@ Copia di lavoro del documento *Box racconta storie open source — Progetto*. Pi
 
 ## Panoramica
 
-Box audio per bambini, open source e a batteria: si appoggia sul coperchio una **carta della storia** (PVC, formato carta di credito, con il tag NFC già dentro) oppure un **disco della musica** stampato in 3D, e il box riproduce dalla microSD. Togliendo la carta la riproduzione va in pausa; rimettendola riparte da dove era rimasta.
+Box audio per bambini, open source e a batteria: si appoggia — o si fa scorrere da sotto — una **tessera della storia** (PVC, formato carta di credito, con il tag NFC già dentro) oppure un **disco della musica** stampato in 3D nello **scanso sul fronte**, e il box riproduce dalla microSD. La tessera non resta dentro: la riproduzione la governa il tasto play/pausa, e la tessera può tornare nel portatessere.
 
-Ai due lati si agganciano due raccoglitori stampati, uno da sei carte e uno da sei dischi: la collezione resta in vista e il bambino sceglie guardando.
+Forma e misure: [`forma-del-box.md`](forma-del-box.md) — box verticale 100 × 40 × 140, deciso il 25 ottobre 2026.
+
+Le tessere stanno in un **portatessere esterno** stampato: la collezione resta in vista e il bambino sceglie guardando.
 
 Principi:
 - **Componenti comuni ed economici** (Amazon, AliExpress, negozi di elettronica), sotto 60 € per box.
@@ -29,14 +31,14 @@ Autonomia stimata: 150–250 mA in riproduzione a volume medio → 12–15 ore c
 | Funzione | Già in ESPuino | Nostro lavoro |
 | --- | --- | --- |
 | Lettura carte e dischi | Sì: RC522 e PN5180 | Configurare PN5180 e risveglio all'appoggio (LPCD) |
-| Pausa togliendo la carta | Sì, opzione | Abilitarla |
+| Pausa togliendo la tessera | Sì, opzione | **Disabilitarla** (25 ottobre): la tessera non resta dentro |
 | Riproduzione MP3 da SD | Sì, audiolibro con salvataggio posizione | Configurare, volume massimo |
 | Musica | Sì: singolo, ripetizione, casuale | Tipo di tag "musica" e caricamento in un passo (task 8) |
 | Associazione tag | Sì, web UI con backup | Nessuno |
-| Cursore volume e tasti | Tasti sì; cursore no (encoder) | Lettura cursore (task 1) |
+| Manopola volume e tasti | Sì, tutti e due nativi | Niente: il cursore a slitta è stato abbandonato il 25 ottobre proprio perché ESPuino legge l'encoder e la slitta no |
 | Batteria e deep sleep | Sì | Tarare il partitore |
 | Web UI e caricamento file | Sì, DE/EN | Traduzione italiana (task 3) |
-| Come si sa cosa fa | Anello LED | **Niente schermo** (18 ottobre): lo stato si legge dalla web UI, al bambino lo dice la carta che ha in mano, e la batteria scarica il box la annuncia a voce. In più **un LED RGB** dietro una finestrella sul fronte, che ESPuino sa già pilotare: livello di batteria al risveglio, WiFi, modalità configurazione, conferma del tag |
+| Come si sa cosa fa | Anello LED | **Niente schermo** (18 ottobre): lo stato si legge dalla web UI, al bambino lo dice la tessera nello scanso, che resta in vista, e la batteria scarica il box la annuncia a voce. In più **un LED RGB** dietro una finestrella sul fronte, che ESPuino sa già pilotare: livello di batteria al risveglio, WiFi, modalità configurazione, conferma del tag |
 | Suoni di sistema | Sì | Registrarli in italiano (task 4) |
 | Controllo genitori | In parte: sleep timer, blocco comandi | Fasce orarie, nanna, messaggio vocale (task 6) |
 
@@ -58,7 +60,9 @@ Vedi `../modelli-3d/README.md` per le misure di case, dischi e raccoglitori.
 ## Decisioni prese
 
 - **Firmware:** fork di ESPuino; aggiungiamo controllo genitori e italiano.
-- **Niente display** (18 ottobre): la web UI dice tutto ai genitori, la carta dice tutto al bambino. Risparmiati 12–18 € e una settimana di lavoro.
+- **Niente display** (18 ottobre): la web UI dice tutto ai genitori, la tessera dice tutto al bambino. Risparmiati 12–18 € e una settimana di lavoro.
+- **Forma e comandi** (25 ottobre): box verticale 100 × 40 × 140 al posto di cubo e console; tessera nello scanso sul fronte che non resta dentro; tre tasti con cappucci stampati su microinterruttori 12 × 12 al posto degli arcade; manopola a scatti al posto del cursore a slitta; portatessere esterno. Cadono TPU e ferrite obbligatoria: −20 € e un pezzo di task 1 in meno.
+- **Aggiornamento del firmware** (25 ottobre): via OTA dal browser, già configurato (due partizioni da 6,4 MB). La USB-C esterna è quella del caricabatterie; se l'OTA fallisce si aprono le quattro viti Torx. Niente secondo foro.
 - **Batteria:** 18650 sostituibile, ricarica USB-C.
 - **Contenuti:** storie registrate da noi (task 4), canzoni caricate dai genitori (task 8).
 - **Quantità:** un box su millefori, schema in KiCad. Kit per altre famiglie solo dopo (M6). Vendere box finiti richiede marcatura CE (sicurezza giocattoli): da verificare prima.
