@@ -22,10 +22,16 @@ Licenza proposta: CC BY-SA 4.0.
 
 Le **carte delle storie non si stampano**: si comprano già con il tag dentro.
 
+> **Attenzione, 25 ottobre 2026.** La forma del box è cambiata: box verticale
+> 100 × 40 × 140, vedi [`docs/forma-del-box.md`](../docs/forma-del-box.md).
+> Gli STL di `case/`, `v2-console/` e `raccoglitori/` sono **superati** e vanno
+> rimodellati; provini, calibro e dischi restano buoni. L'impianto parametrico
+> non cambia.
+
 > Prima di stampare il case: ricontrollare col calibro le misure marcate
-> `[VERIFICARE]` in `sorgenti/parametri.scad` (potenziometro, tasti,
-> altoparlante, PN5180, portabatteria) e rigenerare gli STL. Sono 10 minuti che
-> evitano una stampa da 10 ore buttata.
+> `[VERIFICARE]` in `sorgenti/parametri.scad` (manopola EC11, microinterruttori
+> 12 × 12, altoparlante, PN5180, portabatteria) e rigenerare gli STL. Sono 10
+> minuti che evitano una stampa da 10 ore buttata.
 
 ## Il case
 

@@ -1,3 +1,9 @@
+> **SUPERATA il 25 ottobre 2026.** La forma del box è ora quella di
+> [`docs/forma-del-box.md`](../forma-del-box.md): verticale, 100 × 40 × 140.
+> Questo documento resta come traccia di una strada esplorata — da qui
+> vengono due idee sopravvissute: le tessere che non restano dentro e lo
+> schermo in ferrite.
+
 # Variante v3 — console da viaggio
 
 **Stato:** variante esplorata il 18 ottobre 2026 e **modellata la sera stessa**,
