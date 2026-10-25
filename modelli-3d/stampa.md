@@ -1,5 +1,11 @@
 # Come stampare i pezzi
 
+> **Da rivedere, 25 ottobre 2026.** La forma del box è cambiata (box
+> verticale 100 × 40 × 140, vedi [`../docs/forma-del-box.md`](../docs/forma-del-box.md)).
+> Le righe di scocca, fondo, cursore e raccoglitori qui sotto valgono per i
+> pezzi superati: restano come riferimento di parametri di stampa finché i
+> pezzi nuovi non sono modellati. Provini, calibro e dischi sono ancora buoni.
+
 Profilo di partenza: ugello 0,4 — altezza strato 0,2 mm — 3 perimetri.
 Stampante: Anycubic Kobra S2 / S3 Max (ci stanno tutti i pezzi in un pezzo solo).
 

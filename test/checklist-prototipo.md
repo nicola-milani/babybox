@@ -9,7 +9,8 @@
 - [ ] Risveglio appoggiando la carta (LPCD)
 - [ ] Autonomia ≥ 10 h a volume medio (test di una giornata: avviarlo presto)
 - [ ] Batteria stabile ±3 punti
-- [ ] Cursore senza tremolio; tutto a destra = limite genitori
+- [ ] Manopola: uno scatto un passo, nessun salto; al massimo = limite genitori, mai oltre
+- [ ] I tre tasti rispondono e la corsa si sente sotto un dito piccolo
 
 ## M4 · Prototipo nel case
 - [ ] Distanza di lettura NFC attraverso il piatto (2 mm) con la carta appoggiata
@@ -17,10 +18,10 @@
 - [ ] Carta e disco restano fermi nel vassoio, e si sollevano dalle tacche
 - [ ] Temperatura interna dopo 2 h di riproduzione + ricarica contemporanee
 - [ ] Caduta da 1 m sul pavimento
-- [ ] Nessuna parte passa dal cilindro per parti piccole (Ø 31,7 mm): dischi, pomello, sportello USB, raccoglitori
+- [ ] Nessuna parte passa dal cilindro per parti piccole (Ø 31,7 mm): dischi, cappucci dei tasti, cappuccio della manopola, sportello USB, portatessere
 
 ## M5 · Test d'uso
-- [ ] Bambino di 2 anni usa carte, cursore e tasti senza aiuto
+- [ ] Bambino di 2 anni usa tessere, manopola e tasti senza aiuto
 - [ ] Associazione nuova carta da telefono < 30 s
 - [ ] Disco nuovo → canzone in < 60 s
 - [ ] Fascia nanna: seconda storia bloccata con messaggio
