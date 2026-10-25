@@ -77,7 +77,7 @@ già esclusa dalla build.
 | Pausa togliendo la tessera | impostazione della web UI → si spegne |
 | Play/pausa | `CMD_PLAYPAUSE` assegnato dalla pagina «Azioni dei tasti» |
 | Manopola | ESPuino legge **nativamente** un encoder (`RotaryEncoder.h`); il cursore a slitta no — leggerlo era lavoro nostro nel task 1, e **si cancella** |
-| Pin | si liberano GPIO2 e 42 (il cursore voleva anche un pin per alimentarlo: 330 µA sempre accesi, un terzo del budget di M2). Encoder A/B/pressione su 14/15/16, terzo tasto su 17, rilevamento cuffie su 2 o 42 |
+| Pin | si liberano GPIO2 e 42 (il cursore voleva anche un pin per alimentarlo: 330 µA sempre accesi, un terzo del budget di M2). Encoder A/B su 14/15; la pressione **non si collega** (play/pausa ha un tasto suo), terzo tasto su 17, rilevamento cuffie su 2 o 42 |
 | Etichette dei tasti | in `it.json` dicono «Tasto avanti/indietro»: nomi che diventano bugie appena si rimappa. Diventano **sinistro / centrale / destro** |
 | «Da capo» | `CMD_FIRSTTRACK` riporta all'inizio della cartella e per una fiaba basta. Il «ricomincia *questa* traccia» esatto richiede un comando nuovo nel fork, come `CMD_BOX_MODO_CONFIG` |
 
@@ -112,9 +112,12 @@ ricaricare il firmware.
    risveglio, montaggio della microSD, apertura del file: il bambino appoggia la
    tessera e **per qualche secondo non succede niente**. Quel silenzio va
    sentito, non ragionato: è la forma concreta della paura da cui nasce tutto.
-8. **La mappatura dei tasti si cambia con una levetta**, per provarne più di una
+8. **Il suono di conferma della tessera si può accendere e spegnere**, per
+   sentire se davvero copre il buco di silenzio o se diventa un gioco a sé.
+   È una delle due o tre domande per cui il simulatore esiste.
+9. **La mappatura dei tasti si cambia con una levetta**, per provarne più di una
    con le mani.
-9. **Cinque storie e tre dischi segnaposto**, generati con le voci italiane del
+10. **Cinque storie e tre dischi segnaposto**, generati con le voci italiane del
    Mac. L'elenco vero non è deciso e il simulatore non ha bisogno che lo sia.
 
 ### Cosa deve far provare, in concreto

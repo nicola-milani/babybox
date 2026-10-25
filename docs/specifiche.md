@@ -64,6 +64,7 @@ Geometria del box in [`forma-del-box.md`](forma-del-box.md); come si stampa in `
 - **Firmware:** fork di ESPuino; aggiungiamo controllo genitori e italiano.
 - **Niente display** (18 ottobre): la web UI dice tutto ai genitori, la tessera dice tutto al bambino. Risparmiati 12–18 € e una settimana di lavoro.
 - **Forma e comandi** (25 ottobre): box verticale 100 × 40 × 140 al posto di cubo e console; tessera nello scanso sul fronte che non resta dentro; tre tasti con cappucci stampati su microinterruttori 12 × 12 al posto degli arcade; manopola a scatti al posto del cursore a slitta; portatessere esterno. Cade il TPU: −15 €, e un pezzo di task 1 in meno. La ferrite resta, con un motivo nuovo: dietro l'antenna passa la culla della batteria.
+- **Suono di conferma della tessera** (25 ottobre): un tocco breve e morbido quando la lettura riesce, più un secondo suono diverso per la tessera sconosciuta. Serve a riempire il silenzio fra l'appoggio e l'inizio della storia, che a box addormentato dura due o tre secondi. Registrazione in task 4 (6 dB sotto le storie); lato firmware serve un aggancio sul riconoscimento del tag, che ESPuino non ha.
 - **Aggiornamento del firmware** (25 ottobre): via OTA dal browser, già configurato (due partizioni da 6,25 MiB). La USB-C esterna è quella del caricabatterie; se l'OTA fallisce si aprono le quattro viti Torx. Niente secondo foro.
 - **Batteria:** 18650 sostituibile, ricarica USB-C.
 - **Contenuti:** storie registrate da noi (task 4), canzoni caricate dai genitori (task 8).
