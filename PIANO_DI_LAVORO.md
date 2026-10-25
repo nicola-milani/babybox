@@ -8,8 +8,8 @@ Partenza: sabato 17 ottobre 2026. Aggiornato **sabato 25 ottobre**: mancano
 Un box completo e funzionante (milestone M1–M5 in versione essenziale):
 
 - case in PETG chiuso, elettronica su millefori, batteria 18650 con ricarica USB-C;
-- almeno **5 carte** con storie registrate e **3 dischi** con canzoni;
-- firmware: carte, pausa/ripresa, cursore volume, tasti, deep sleep, web UI in italiano con pagina casa, controllo genitori;
+- almeno **5 tessere** con storie registrate e **3 dischi** con canzoni;
+- firmware: tessere, play/pausa, manopola del volume, tasti, deep sleep, web UI in italiano con pagina casa, controllo genitori;
 - test d'uso con un bambino superato; repository pubblico con README e STL.
 
 **Fuori dal 20 novembre** (dopo la 1.0): PCB custom, M6 kit per altre famiglie, esportazione "personaggio" in TAR se il tempo stringe.
@@ -127,26 +127,25 @@ M3 (firmware) e M4 (case) vanno in parallelo dalla settimana 2.
 | 9 | **Task 5**: primo allineamento col master di ESPuino | no | sett. 4 |
 | 10 | **OTA**: aggiornamento dal browser | sì | sett. 4 |
 
-## Due forme, si sceglie quando arrivano i pezzi
+## Una forma sola, decisa il 25 ottobre
 
-Il 18 ottobre, visto che la stampa non era ancora partita, la **console da
-viaggio** di `docs/varianti/v3-console-da-viaggio.md` è stata modellata per
-intero invece che tenuta da parte: 180 × 110 × 45, carta che entra di lato
-corto lasciando fuori un centimetro, vano della collezione sul retro,
-paracolpi in TPU (`modelli-3d/v2-console/`, 4 STL).
+Il 18 ottobre le forme in gara erano due, cubo e console, tenute alla pari. Il
+25 ottobre sono state **sostituite tutte e due** da un box verticale
+100 × 40 × 140: misure, posizioni e motivi in
+[`docs/forma-del-box.md`](docs/forma-del-box.md).
 
-Oggi le due forme sono alla pari: stessa elettronica, stesso firmware,
-sostegni interni completi in entrambe e `verifica-ingombri.py` che dà zero
-collisioni sulla console. Restano due incognite, tutte e due della console e
-tutte e due da chiudere col lettore in mano:
+La decisione è nata da un disegno a grandezza naturale con un righello
+calibrato sullo schermo del Mac: 180 × 110 × 45 visti a misura vera erano
+troppo. Da lì, in sequenza: tessera sul fronte invece che infilata, tasto
+play/pausa al posto della pausa togliendo la tessera, manopola al posto del
+cursore, cappucci stampati al posto degli arcade.
 
-- una CR80 infilata tutta si legge, e il bambino riesce a tirarla fuori dalla tacca?
-- con la ferrite dietro l'antenna, le carte riposte nel vano restano zitte?
+**Costo della decisione:** gli STL di cubo, console e raccoglitori sono da
+rifare. Nessuno era stato stampato e nessun pezzo comprato.
 
-Sono dieci minuti col provino NFC. **Quello che cambia oggi è l'ordine**: va
-aggiunto il foglio di ferrite (A13, 5–9 €) e 500 g di TPU, altrimenti la
-porta si chiude da sola. La decisione su cosa stampare si prende in
-settimana 2, dopo la prova.
+**Resta da chiudere col lettore in mano:** che il PN5180 legga la tessera
+attraverso la parete dello scanso, e che la corsa dei microinterruttori
+12 × 12 si senta sotto un dito piccolo.
 
 ## Margini e piano B
 
