@@ -18,7 +18,7 @@ Licenza proposta: CC BY-SA 4.0.
 | 2 | Calibro parti piccole | `provini/stl/calibro-parti-piccole.stl` | Subito: serve a verificare i pezzi (EN 71-1) |
 | 3 | Disco della musica | `vinili/stl/vinile.stl` | Settimana 1, per provare tag e lettura |
 | 4 | Scocca, fondo e pezzi interni | `case/stl/` | Quando i componenti sono arrivati e misurati |
-| 5 | I due raccoglitori | `raccoglitori/stl/` | Per ultimi: sono comodità, non servono a far suonare il box |
+| 5 | ~~I due raccoglitori~~ | — | **Superati**: le tessere stanno in un portatessere esterno, ancora da modellare |
 
 Le **carte delle storie non si stampano**: si comprano già con il tag dentro.
 
@@ -33,7 +33,13 @@ Le **carte delle storie non si stampano**: si comprano già con il tag dentro.
 > 12 × 12, altoparlante, PN5180, portabatteria) e rigenerare gli STL. Sono 10
 > minuti che evitano una stampa da 10 ore buttata.
 
-## Il case
+## Il case — SUPERATO il 25 ottobre
+
+> Tutto questo capitolo descrive il **cubo**, che non è più la forma del
+> progetto. La forma buona è il box verticale **100 × 40 × 140** di
+> [`docs/forma-del-box.md`](../docs/forma-del-box.md), e i pezzi vanno
+> rimodellati. Resta qui perché le scelte di stampa (scocca capovolta, fondo
+> avvitato, icone incise) valgono ancora e vanno riportate nel pezzo nuovo.
 
 Scatola **130 × 130 × 100 mm**, angoli verticali raggio 8 mm, bordo superiore
 raccordato: nessuno spigolo vivo.
@@ -58,7 +64,7 @@ sola griglia dell'altoparlante. Per rimetterlo basta `CON_DISPLAY = true` in
 
 | Faccia | Contenuto |
 | --- | --- |
-| Coperchio | **Vassoio 88 × 62** che accetta sia una carta CR80 sia un disco Ø60, con due tacche per sollevarli; fessura del cursore con icone del volume; due tasti arcade Ø30 con frecce incise |
+| Coperchio | *(cubo, superato)* **Vassoio 88 × 62** che accetta sia una carta CR80 sia un disco Ø60, con due tacche per sollevarli; fessura del cursore; due tasti arcade Ø30 |
 | Fronte | Solo la griglia dell'altoparlante (fori Ø1,8), centrata. Nessuna finestra: il display è stato tolto il 18 ottobre |
 | Retro | USB-C dietro una **porticina scorrevole** che non si sfila (un tappo si perderebbe), sfiati in alto. La microSD è interna: si raggiunge svitando il fondo |
 | Fondo | Interruttore generale e tasto genitori **incassati**, sportellino batteria |
@@ -104,7 +110,12 @@ Disco Ø60 × 5,2 mm (4 mm di corpo più solchi ed etichetta in rilievo), bordi
 raccordati, nessun foro centrale, stessa sede del tag delle statuine.
 Con un cambio colore alla quota dell'etichetta viene bicolore.
 
-## Scostamenti dalle specifiche iniziali
+## Scostamenti dalle specifiche iniziali — riferiti al cubo, superati
+
+> I tre punti qui sotto giustificano misure del cubo. Il primo è **decaduto**
+> (la forma nuova è 100 × 40 × 140 e i comandi ci stanno perché i tasti non
+> sono più arcade); il secondo vale ancora; il terzo riguarda un pezzo che non
+> esiste più, il cursore a slitta.
 
 Tre, tutti motivati:
 

@@ -7,6 +7,14 @@
 //
 // Le misure marcate [VERIFICARE] vanno ricontrollate col
 // calibro quando arrivano i pezzi, prima di stampare il case.
+//
+// >>> ATTENZIONE, 25 ottobre 2026 <<<
+// La forma del box e' cambiata: box VERTICALE 100 x 40 x 140,
+// vedi docs/forma-del-box.md. I parametri della scocca qui
+// sotto (BOX_X/Y/Z = 130/130/100, vassoio, piatto NFC) sono
+// quelli del CUBO e sono SUPERATI: valgono finche' non si
+// rimodella, e i pezzi che ne derivano non vanno stampati.
+// Restano buoni: tolleranze, provini, calibro, dischi.
 // ============================================================
 
 // Risoluzione delle curve: 48 per lavorare, 96 per gli STL finali.
@@ -51,24 +59,55 @@ NFC_Y        = 28;    // spostato verso il retro, davanti ci stanno i comandi
 NFC_TACCA_D  = 14;    // tacche sui lati lunghi per sollevare carta e disco
 // Fondo del vassoio = il pezzo piatto-nfc, 2,0 mm (limite di specifica)
 
-// ---------- Cursore volume (potenziometro a slitta B10K) ----------
-CURSORE_CORSA   = 60;    // corsa utile [VERIFICARE sul pezzo]
-CURSORE_LUNG    = 75;    // lunghezza totale del corpo [VERIFICARE]
-CURSORE_LARG    = 9;     // larghezza del corpo [VERIFICARE]
-CURSORE_ALT     = 9;     // altezza del corpo sopra il PCB [VERIFICARE]
-CURSORE_LEVA_X  = 2.0;   // spessore della levetta
-CURSORE_LEVA_Y  = 6.0;   // larghezza della levetta
-CURSORE_FESSURA_W = 3.2; // larghezza della fessura nel coperchio
-CURSORE_Y       = -16;   // posizione sul coperchio
-CURSORE_Z_SOTTO = 7;     // quota del corpo del potenziometro sotto la faccia interna
-
-// ---------- Tasti arcade ----------
-// "30 mm" è il diametro del cappuccio: il foro di montaggio è 28 mm
-// sui modelli con ghiera filettata. [VERIFICARE col pezzo in mano]
-TASTO_FORO   = 28.0;
+// ---------- SUPERATI il 25 ottobre: cursore a slitta e tasti arcade ----------
+// Restano solo perche' scocca.scad, pomello-cursore.scad e culla-cursore.scad
+// li usano ancora e lo script di generazione deve continuare a girare.
+// Spariscono quando si rimodella il case sulla forma verticale.
+CURSORE_CORSA   = 60;
+CURSORE_LUNG    = 75;
+CURSORE_LARG    = 9;
+CURSORE_ALT     = 9;
+CURSORE_LEVA_X  = 2.0;
+CURSORE_LEVA_Y  = 6.0;
+CURSORE_FESSURA_W = 3.2;
+CURSORE_Y       = -16;
+CURSORE_Z_SOTTO = 7;
+TASTO_FORO      = 28.0;
 TASTO_CAPPUCCIO = 33;
-TASTO_X      = 35;    // centri a +/- 35 -> 70 mm fra i centri
-TASTO_Y      = -42;
+TASTO_X         = 35;
+TASTO_Y         = -42;
+
+// ---------- Manopola del volume (encoder EC11 con scatti) ----------
+// Sostituisce il cursore a slitta il 25 ottobre: ESPuino legge
+// nativamente un encoder, la slitta no. I CURSORE_* sono stati tolti.
+ENCODER_CORPO_X  = 12.4;  // corpo dell'EC11 [VERIFICARE sul pezzo]
+ENCODER_CORPO_Y  = 13.2;  // [VERIFICARE]
+ENCODER_CORPO_Z  = 6.5;   // altezza del corpo sopra il PCB [VERIFICARE]
+ENCODER_ALBERO_D = 6.0;   // albero, fresatura a D
+ENCODER_ALBERO_L = 15;    // lunghezza utile dell'albero [VERIFICARE]
+ENCODER_DIETRO   = 15;    // quota occupata dietro il pannello
+CAPPUCCIO_MAN_D  = 20;    // cappuccio della manopola, stampato
+CAPPUCCIO_MAN_H  = 12;
+CAPPUCCIO_MAN_VITE = 3.0; // vite M3 di fermo sul fianco
+MANOPOLA_X       = 72;    // centro sul fronte, da sinistra
+MANOPOLA_Y       = 24;    // centro sul fronte, dall'alto
+
+// ---------- Tasti: microinterruttori 12x12 con cappucci stampati ----------
+// Niente arcade dal 25 ottobre: la loro flangia (28-35 mm) impediva di
+// scendere a 100 mm di larghezza. Il foro e' il diametro del cappuccio
+// piu' GIOCO_FORO; la gonna guida, la piastrina trattiene (EN 71-1: 90 N).
+MICRO_LATO    = 12.0;   // lato del microinterruttore [VERIFICARE]
+MICRO_ALT     = 7.3;    // altezza del fungo a riposo [VERIFICARE]
+MICRO_CORSA   = 0.5;    // corsa [VERIFICARE: i 6x6 ne hanno 0,25]
+CAPPUCCIO_D_PICCOLO = 20;   // "da capo" e "il prossimo"
+CAPPUCCIO_D_GRANDE  = 26;   // play/pausa
+CAPPUCCIO_H         = 6;    // sporgenza dal guscio
+CAPPUCCIO_GONNA     = 2.0;  // sovramisura della gonna di guida, per lato
+TASTO_DACAPO_X   = 18;   // centri sul fronte, da sinistra
+TASTO_PROSSIMO_X = 44;
+TASTO_PLAY_X     = 76;
+TASTO_FRONTE_Y   = 66;   // dall'alto, per tutti e tre
+// (il vecchio TASTO_Y = -42 del cubo resta nel blocco dei superati)
 
 // ---------- Display e-paper: TOLTO il 18 ottobre ----------
 // Lo stato (cosa suona, batteria) si legge dalla web UI; al bambino lo dice

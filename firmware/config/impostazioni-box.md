@@ -42,19 +42,35 @@ opzioni della nostra lista:
 tutto si configura dal telefono al primo avvio, e va scritto nella guida
 invece che nel firmware.
 
-## Quello che abbiamo spento (in `settings-override.h`)
+## Quello che abbiamo acceso e quello che abbiamo spento
 
-- `NEOPIXEL_ENABLE` — il box non ha indicatori luminosi: lo stato si legge dalla web UI e la batteria scarica si annuncia a voce.
-- `USEROTARY_ENABLE` — al posto dell'encoder c'è il cursore a slitta.
+*(Stato verificato il 25 ottobre, a build riuscita.)*
+
+**Acceso:**
+
+- `NEOPIXEL_ENABLE` — acceso il 18 ottobre, quando è stato tolto il display:
+  senza schermo, un WS2812 dietro una finestrella sul fronte è l'unico segnale
+  visivo che il box ha. Fino al 25 ottobre questa riga diceva ancora il
+  contrario.
+- `USEROTARY_ENABLE` — acceso il 25 ottobre: il volume è una manopola a scatti
+  (EC11 su GPIO14/15). Prima era un cursore a slitta, che ESPuino non sa
+  leggere. Senza questa riga `RotaryEncoder.cpp` non viene nemmeno compilato.
+
+**Spento:**
+
 - `BLUETOOTH_ENABLE` — mangia flash e RAM, non ci serve.
-- `MQTT_ENABLE`, `FTP_ENABLE`, `HEADPHONE_ADJUST_ENABLE` — non servono; l'FTP
-  per di più si attiva con una combinazione di tasti, che il progetto vieta.
+- `MQTT_ENABLE`, `FTP_ENABLE` — non servono; l'FTP per di più si attiva con
+  una combinazione di tasti, che il progetto vieta.
+- `HEADPHONE_ADJUST_ENABLE` — spento **per ora**: il jack cuffie è opzionale e
+  rimandato a dopo la 1.0. Quando arriverà basta accenderlo, perché ESPuino ha
+  già il pin `HP_DETECT` e un tetto di volume separato per le cuffie.
 - **Tutte le azioni lunghe e tutte le combinazioni** dei tasti: ogni
   `BUTTON_n_LONG` e ogni `BUTTON_MULTI_nn` è `CMD_NOTHING`. È la regola "niente
   pressione lunga per il bambino", applicata dove conta davvero.
 
-Lingua: per ora `LANGUAGE EN`. Diventa `IT` quando il task 3 aggiunge
-`LogMessages_IT.cpp`; prima di allora non compilerebbe.
+Lingua: **`LANGUAGE IT`** dal 18 ottobre, da quando il task 3 ha aggiunto
+`LogMessages_IT.cpp`. (Fino al 25 ottobre questa riga diceva ancora «per ora
+EN».)
 
 ## Stato della compilazione (17 ottobre, verificato)
 

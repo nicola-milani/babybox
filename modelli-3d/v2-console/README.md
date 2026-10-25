@@ -1,3 +1,10 @@
+> **SUPERATA il 25 ottobre 2026.** Né questa console né il cubo sono più
+> la forma del progetto: è il box verticale **100 × 40 × 140** di
+> [`docs/forma-del-box.md`](../../docs/forma-del-box.md). Questi STL non
+> vanno stampati. Il documento resta perché da qui vengono due idee
+> sopravvissute: le tessere che non restano dentro il box e lo schermo
+> in ferrite dietro l'antenna.
+
 # Console da viaggio (v2) — alternativa al cubo
 
 Stessa elettronica, stesso firmware, forma diversa: **180 × 110 × 45 mm**, si

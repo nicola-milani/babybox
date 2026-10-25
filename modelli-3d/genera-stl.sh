@@ -18,7 +18,14 @@ genera() {              # genera <cartella> <nome>
     | grep -Ei 'warning|error' || true
 }
 
-echo "Case:"
+# >>> 25 ottobre 2026 <<<
+# La forma e' cambiata: box verticale 100 x 40 x 140 (docs/forma-del-box.md).
+# I gruppi "Case", "Raccoglitori" e "Console v2" qui sotto generano i pezzi
+# della forma vecchia: si rigenerano ancora per non rompere lo script, ma
+# NON vanno stampati finche' non si rimodella. Provini, calibro e dischi
+# restano buoni.
+
+echo "Case (SUPERATO - da rimodellare):"
 for n in scocca fondo piatto-nfc pomello-cursore culla-cursore \
          camera-altoparlante sportellino-batteria sportello-usb; do genera case "$n"; done
 echo "Raccoglitori:"
