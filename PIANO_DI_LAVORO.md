@@ -41,16 +41,17 @@ il firmware della settimana 1 è slittato.
   liberano due GPIO e 330 µA sempre accesi.
 - **Tasti con cappucci stampati** su microinterruttori 12 × 12 invece che
   arcade: la flangia degli arcade era ciò che impediva di scendere a 100 mm.
-- **Via TPU e ferrite obbligatoria**: −20 € sull'ordine.
+- **Via il TPU**: −15 € sull'ordine. La ferrite invece resta: dietro l'antenna
+  passa la culla della batteria, ed è un motivo nuovo, non quello vecchio.
 - **Aggiornamento via OTA** dal browser: già configurato, due partizioni da
-  6,4 MB. Nessun secondo foro per la USB dell'ESP32.
+  6,25 MiB. Nessun secondo foro per la USB dell'ESP32.
 
 ### Fatto nel fine settimana (17–18 ottobre)
 
 | | |
 | --- | --- |
 | Repository | Progetto e fork di ESPuino, pubblici, con licenze (GPL-3.0 e CC BY-SA 4.0). 19 + 9 commit |
-| Firmware | **Compila** per ESP32-S3 N16R8: RAM 15,3 %, flash 46,6 %, zero avvisi |
+| Firmware | **Compila** per ESP32-S3 N16R8: RAM 15,4 %, flash 46,7 %, zero avvisi |
 | Task 3 · italiano | **Finito** (era previsto per la settimana 1): 0 etichette non tradotte su 2426 |
 | Task 6 · controllo genitori | **Software finito** (era previsto per la settimana 3): logica con 47 verifiche, innesto nel firmware, pagina web. Manca la prova sul box |
 | Modelli 3D | **18 STL pronti**: cubo in 8 pezzi, disco, i due raccoglitori, provino NFC, calibro parti piccole, **più la console v2 in 5 pezzi** |
@@ -67,7 +68,7 @@ il firmware della settimana 1 è slittato.
 
 ### Non fatto, e blocca tutto
 
-- [ ] **Ordinare i componenti — in ritardo di cinque giorni** (`hardware/ordine.md`). Lista per **un pezzo solo**, divisa per conseguenza del guasto: nove voci su Amazon (percorso critico delle settimane 1–2, più batteria e microSD dove il rischio è sicurezza e dati), il resto su AliExpress filtrando i venditori con magazzino in Europa. **141–211 € in tutto**, filamento compreso (il TPU è uscito). La lista non dipende dalla scelta fra cubo e console: ferrite e TPU sono gli unici pezzi della sola console
+- [ ] **Ordinare i componenti — in ritardo di cinque giorni** (`hardware/ordine.md`). Lista per **un pezzo solo**, divisa per conseguenza del guasto: nove voci su Amazon (percorso critico delle settimane 1–2, più batteria e microSD dove il rischio è sicurezza e dati), il resto su AliExpress filtrando i venditori con magazzino in Europa. **139–236 € in tutto**, filamento compreso, ricalcolato voce per voce il 25 ottobre. La lista non dipende dalla scelta fra cubo e console: ferrite e TPU sono gli unici pezzi della sola console
 - [ ] Stampare provino NFC e calibro parti piccole
 - [ ] Confermare l'elenco delle 5 storie e 3 canzoni
 - [ ] Installare l'estensione PlatformIO in VS Code (per compilare senza riga di comando)

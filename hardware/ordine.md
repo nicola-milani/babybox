@@ -49,7 +49,7 @@ portatessere esterno): una ventina di euro in meno.
 | A8 | `Portabatteria 18650` contatti a molla | conf. da 2–5 | 5–7 | Serve al **test di autonomia** della settimana 2, e alla cella non si salda mai direttamente. **Misurare**: le culle sono disegnate su 24 × 78 × 20 |
 | A9 | `WS2812B` singolo su breakout, o striscia corta da tagliare | 1 | 6–8 | M2 chiede il deep sleep **col LED alimentato**: senza, la misura non vale |
 
-**Totale A: circa 71–110 €.**
+**Totale A: 67–110 €.**
 
 ## B · AliExpress, stesso giorno — magazzino Europa dove possibile
 
@@ -62,7 +62,7 @@ portatessere esterno): una ventina di euro in meno.
 | B5 | `Microinterruttori tattili 12 × 12 mm` a bassa forza | conf. da 20 | 2–4 |
 | B6 | `Modulo microSD per Arduino` (SPI/SD_MMC) | conf. da 5 | 2–3 |
 | B7 | `Interruttore a slitta da pannello SS12D00` | conf. da 10 | 1–3 |
-| B8 | `Foglio ferrite NFC schermante adesivo` 60 × 60, sp. 0,3–0,5 — **opzionale** | 1 | 2–4 |
+| B8 | `Foglio ferrite NFC schermante adesivo` 60 × 60, sp. 0,3–0,5 | 1 | 2–4 |
 | B9 | `Micropulsante 6 × 6 mm` | conf. da 20 | 1–2 |
 | B10 | `Kit resistenze 1%` + `condensatori` (100 nF, 10 µF, 220 µF) | kit | 3–5 |
 | B11 | `Basetta millefori 70 × 90 mm` doppia faccia | conf. da 5 | 2–4 |
@@ -72,10 +72,15 @@ portatessere esterno): una ventina di euro in meno.
 | B15 | `Viti di sicurezza` (Torx pin / triwing) M2,5 × 8 | conf. da 20 | 3–5 |
 | B16 | `DS3231 modulo RTC` (con pila CR2032) | 1 | 2 |
 | B17 | `PN5180 NFC module ISO15693` con antenna | 1 | 5–8 |
+| B18 | `40mm ultra thin speaker 4ohm 3W` (spessore 5–6 mm) | 1 | 3–6 |
 
-**Totale B: circa 45–76 €.**
+**Totale B: 47–81 €.**
 
 Note di scelta:
+- **B18:** è **questo** l'altoparlante buono, non A5: su Amazon i Ø40 sono
+  alti 18–20 mm. A5 resta come riserva che arriva in 48 ore. Fino al 25
+  ottobre questa voce era citata nel testo ma non aveva una riga in lista:
+  rischiava di non essere ordinata.
 - **B2:** NTAG213 (ISO 14443A). **Non** NTAG215/216 «amiibo», non Mifare Classic.
 - **B3:** USB-C a 6 pin, non micro-USB: la versione a 6 pin ha la protezione.
 - **B4:** **con i detent**, non liscio: ogni scatto un passo di volume, così il
@@ -87,11 +92,13 @@ Note di scelta:
   mezzo millimetro. **I 12 × 12 e non i 6 × 6**: hanno il doppio della corsa, e
   0,25 mm sono troppo pochi perché un bambino senta di aver premuto.
 - **B6:** **non** i moduli con AMS1117 + 74LVC125, che sono per 5 V.
-- **B8:** **opzionale dal 25 ottobre.** Serviva a non leggere le tessere
-  riposte dentro il box; ora stanno in un portatessere esterno. Resta
-  un'assicurazione da 3 € sulla portata del lettore, e la prenderei lo stesso
-  adesso: dopo vuol dire un altro giro di spedizione. Cercare «ferrite sheet
-  NFC anti-metal».
+- **B8: serve, e il motivo è cambiato.** Fino al 18 ottobre serviva a non far
+  leggere le tessere riposte nel vano; quelle ora stanno fuori, e per mezza
+  giornata l'avevamo segnata come opzionale. Ma nella disposizione nuova la
+  **culla della 18650 passa dietro l'antenna** (sovrapposizione di circa 9 mm),
+  e il barattolo metallico della cella assorbe il campo e detuna la spira. Va
+  fra il PN5180 e l'interno, ritagliata 5–10 mm più grande della spira per
+  lato. Cercare «ferrite sheet NFC anti-metal».
 - **B11:** l'interno del box verticale (100 × 40 × 140) ospita comodamente una
   basetta da 70 × 90.
 - **B16:** opzionale. ESPuino usa l'RTC interno via NTP, e il controllo
@@ -119,10 +126,20 @@ spedizione.
 
 | | |
 | --- | --- |
-| A · Amazon | 71–110 € |
-| B · AliExpress | 45–76 € |
-| C · filamento | ~25 € |
-| **Totale** | **141–211 €** |
+| A · Amazon | 67–110 € |
+| B · AliExpress | 47–81 € |
+| C · filamento | 25–45 € |
+| **Totale** | **139–236 €** |
+
+Numeri ricalcolati voce per voce da `bom.csv` il 25 ottobre: erano in giro
+quattro totali diversi in tre documenti. **Questa tabella è l'unica buona**,
+gli altri file la citano. Il massimo della forbice suppone di comprare anche
+il PLA (C3), che probabilmente hai già, e l'opzione più cara ovunque.
+
+**Quanto costa un box**, cioè i soli pezzi che ci finiscono dentro, confezioni
+spalmate: **70–110 €**. Il principio scritto a inizio progetto diceva «sotto
+60 € per box» e **non è rispettato** — va rivisto il principio o tolto
+qualcosa.
 
 Comprando tutto su Amazon erano 190–245 €: si risparmiano **45–55 €** senza
 mettere la data in mano alla dogana.

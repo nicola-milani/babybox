@@ -60,6 +60,13 @@ ogni volta.
 L'antenna del **PN5180 sta subito dietro quella parete**, cioè su un bordo
 esterno: è la posizione migliore per la portata.
 
+**Con la ferrite dietro.** La culla della 18650 passa alle spalle dell'antenna
+per una striscia di circa 9 mm, e il barattolo metallico della cella assorbe
+il campo. Il foglio di ferrite va fra il PN5180 e l'interno del box,
+ritagliato 5–10 mm più grande della spira per lato. Era stato dato per
+opzionale la mattina del 25 ottobre, sulla base del vecchio motivo (le tessere
+riposte dentro): è un errore, corretto lo stesso giorno.
+
 ### Il retro e il fondo
 
 - **Tasto genitori** in un pozzetto da 6 mm: ci arriva il polpastrello di un

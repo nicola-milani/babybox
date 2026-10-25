@@ -14,8 +14,9 @@ B su AliExpress** filtrando i venditori con magazzino in Europa.
 
 Il case è disegnato su un altoparlante **Ø40 alto 6 mm**. Cercando su
 Amazon.it, i «40 mm 4 Ω 3 W» che si trovano sono **alti 18–20 mm**: è il
-tipo con magnete grosso, e con 40 mm di profondità totale del box non ci sta:
-dietro l'altoparlante passa la culla della batteria, e 10 + 24 fanno già 34.
+tipo con magnete grosso. Il limite non è l'ingombro — la batteria sta sotto
+la cassa, non dietro — ma la **camera chiusa**: un magnete che occupa 20 dei
+40 mm di profondità si mangia il volume che fa il suono.
 
 Serve il tipo **ultrasottile** (quello dei tablet e dei giocattoli), che su
 AliExpress si trova facilmente cercando `40mm ultra thin speaker 4ohm 3W` e
@@ -166,7 +167,7 @@ quella su cui sono disegnate le culle.
 Va bene anche un pezzo di striscia tagliato a un LED. Serve alla misura di
 M2, che chiede il deep sleep **col LED alimentato**.
 
-**Totale A: 65–95 €.**
+**Totale A: 67–110 €.**
 
 ---
 
@@ -185,7 +186,7 @@ Dove non c'è magazzino europeo, ordina lo stesso: serve dalla settimana 3.
 | B5 | Microinterruttori tattili 12 × 12 mm | conf. 20 | 2–4 | [cerca](https://it.aliexpress.com/w/wholesale-tactile-switch-12x12mm.html) |
 | B6 | Modulo microSD 3,3 V | conf. 5 | 2–3 | [cerca](https://it.aliexpress.com/w/wholesale-micro-sd-card-module-3.3v.html) |
 | B7 | Interruttore a slitta SS12D00 | conf. 10 | 1–3 | [cerca](https://it.aliexpress.com/w/wholesale-ss12d00-slide-switch-panel.html) |
-| B8 | Foglio di ferrite NFC 60 × 60 — *opzionale* | 1 | 2–4 | [cerca](https://it.aliexpress.com/w/wholesale-nfc-ferrite-sheet-anti-metal.html) |
+| B8 | Foglio di ferrite NFC 60 × 60 | 1 | 2–4 | [cerca](https://it.aliexpress.com/w/wholesale-nfc-ferrite-sheet-anti-metal.html) |
 | B9 | Micropulsanti 6 × 6 mm | conf. 20 | 1–2 | [cerca](https://it.aliexpress.com/w/wholesale-tactile-push-button-6x6mm.html) |
 | B10 | Kit resistenze 1% + condensatori | kit | 3–5 | [cerca](https://it.aliexpress.com/w/wholesale-resistor-kit-1-percent-capacitor-kit.html) |
 | B11 | Basetta millefori 70 × 90 doppia faccia | conf. 5 | 2–4 | [cerca](https://it.aliexpress.com/w/wholesale-prototype-pcb-70x90-double-side.html) |
@@ -205,7 +206,7 @@ Attenzione su tre voci:
 - **B6** niente moduli con **AMS1117 + 74LVC125**: sono per 5 V e rovinano
   i livelli dell'ESP32.
 
-**Totale B: 40–68 €.**
+**Totale B: 47–81 €.**
 
 ---
 
@@ -228,8 +229,8 @@ risparmio.
 | --- | --- |
 | A · Amazon | 65–95 € |
 | B · AliExpress | 40–68 € |
-| C · filamento | ~40 € |
-| **Tutto** | **145–205 €** |
+| C · filamento | 25–45 € |
+| **Tutto** | **139–236 €** |
 
 ## Appena arriva la parte A
 

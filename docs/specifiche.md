@@ -11,7 +11,7 @@ Forma e misure: [`forma-del-box.md`](forma-del-box.md) — box verticale 100 × 
 Le tessere stanno in un **portatessere esterno** stampato: la collezione resta in vista e il bambino sceglie guardando.
 
 Principi:
-- **Componenti comuni ed economici** (Amazon, AliExpress, negozi di elettronica), sotto 60 € per box.
+- **Componenti comuni ed economici** (Amazon, AliExpress, negozi di elettronica). Il principio diceva «sotto 60 € per box»: **il conto vero al 25 ottobre è 70–110 €** e il principio non è rispettato — va rivisto o va tolto qualcosa.
 - **Batteria 18650 sostituibile con ricarica USB-C**, livello di carica visibile, almeno 10 ore di ascolto.
 - **Gestione via WiFi** da browser: caricamento audio e associazione tag, senza app.
 - **Case, dischi, cappucci dei tasti e portatessere stampati in 3D**, adatti dai 2 anni: nessuna parte piccola staccabile, comandi grandi, volume massimo limitato da firmware.
@@ -63,8 +63,8 @@ Geometria del box in [`forma-del-box.md`](forma-del-box.md); come si stampa in `
 
 - **Firmware:** fork di ESPuino; aggiungiamo controllo genitori e italiano.
 - **Niente display** (18 ottobre): la web UI dice tutto ai genitori, la tessera dice tutto al bambino. Risparmiati 12–18 € e una settimana di lavoro.
-- **Forma e comandi** (25 ottobre): box verticale 100 × 40 × 140 al posto di cubo e console; tessera nello scanso sul fronte che non resta dentro; tre tasti con cappucci stampati su microinterruttori 12 × 12 al posto degli arcade; manopola a scatti al posto del cursore a slitta; portatessere esterno. Cadono TPU e ferrite obbligatoria: −20 € e un pezzo di task 1 in meno.
-- **Aggiornamento del firmware** (25 ottobre): via OTA dal browser, già configurato (due partizioni da 6,4 MB). La USB-C esterna è quella del caricabatterie; se l'OTA fallisce si aprono le quattro viti Torx. Niente secondo foro.
+- **Forma e comandi** (25 ottobre): box verticale 100 × 40 × 140 al posto di cubo e console; tessera nello scanso sul fronte che non resta dentro; tre tasti con cappucci stampati su microinterruttori 12 × 12 al posto degli arcade; manopola a scatti al posto del cursore a slitta; portatessere esterno. Cade il TPU: −15 €, e un pezzo di task 1 in meno. La ferrite resta, con un motivo nuovo: dietro l'antenna passa la culla della batteria.
+- **Aggiornamento del firmware** (25 ottobre): via OTA dal browser, già configurato (due partizioni da 6,25 MiB). La USB-C esterna è quella del caricabatterie; se l'OTA fallisce si aprono le quattro viti Torx. Niente secondo foro.
 - **Batteria:** 18650 sostituibile, ricarica USB-C.
 - **Contenuti:** storie registrate da noi (task 4), canzoni caricate dai genitori (task 8).
 - **Quantità:** un box su millefori, schema in KiCad. Kit per altre famiglie solo dopo (M6). Vendere box finiti richiede marcatura CE (sicurezza giocattoli): da verificare prima.
