@@ -61,7 +61,7 @@ fanno abbassare la tensione al microcontrollore.
 | DIN | GPIO6 | |
 | SD | GPIO18 | basso = ampli spento. Serve per non sentire il "toc" all'accensione |
 | GAIN | lasciare libero | 9 dB; a massa = 12 dB se serve più volume |
-| + / − | altoparlante 4 Ω | coppia intrecciata, lontana dai fili del cursore |
+| + / − | altoparlante 4 Ω | coppia intrecciata, lontana dai fili della manopola |
 
 ### PN5180 (lettore NFC) — bus SPI dedicato
 | Modulo | ESP32-S3 |
@@ -141,14 +141,17 @@ portacard.
 ### Comandi
 | Comando | ESP32-S3 | Collegamento |
 | --- | --- | --- |
-| Cursore volume — cursore centrale | GPIO2 | + 100 nF verso GND vicino al pin |
-| Cursore volume — estremo "alto" | GPIO42 | alimentato solo da sveglio |
-| Cursore volume — estremo "basso" | GND | |
-| Tasto avanti | GPIO21 | altro capo a GND, pull-up interno |
-| Tasto indietro | GPIO47 | altro capo a GND, pull-up interno |
+| Manopola volume — A (CLK) | GPIO14 | + 100 nF verso GND vicino al pin, contro i rimbalzi |
+| Manopola volume — B (DT) | GPIO15 | + 100 nF verso GND |
+| Manopola volume — comune | GND | |
+| Manopola volume — pressione | non collegata | play/pausa ha un tasto suo |
+| Tasto play/pausa | GPIO21 | altro capo a GND, pull-up interno |
+| Tasto «il prossimo» | GPIO47 | altro capo a GND, pull-up interno |
+| Tasto «da capo» | GPIO17 | altro capo a GND, pull-up interno |
 | Tasto genitori | GPIO0 | altro capo a GND (in parallelo a BOOT) |
 
-GPIO21 è un pin RTC: è quello che può svegliare il box col tasto. GPIO47 no,
+GPIO21 è un pin RTC: per questo ci sta **play/pausa**, cioè il tasto che un
+bambino preme per primo quando il box è addormentato. GPIO47 non è RTC,
 e va bene così.
 
 ### Misura della batteria
@@ -173,7 +176,7 @@ negativo del potenziometro, altrimenti il volume "frigge" sui bassi.
 4. MAX98357A e altoparlante → un MP3 dalla SD.
 5. PN5180 → lettura UID di un tag.
 6. E-paper → schermata di prova.
-7. DS3231, tasti, cursore.
+7. DS3231, tasti, manopola.
 
 A ogni passo si accende e si verifica: se qualcosa fuma, si sa cos'è.
 

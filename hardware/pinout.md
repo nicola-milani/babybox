@@ -7,9 +7,11 @@ il chip li usa tutti e cinque, non solo 35–37 come si legge in giro), 3, 45, 4
 (strapping), 19–20 (USB nativa). GPIO0 è strapping ma è il tasto BOOT, e lo
 usiamo apposta come tasto genitori.
 
-**Margine:** togliendo il display erano tornati liberi sei GPIO (12–17). Due
-sono già andati al LED di stato; restano 14, 15, 16 e 17 per un sensore, un
-terzo tasto o il DS3231 se un domani gli servisse un pin di sveglia.
+**Margine:** togliendo il display erano tornati liberi sei GPIO (12–17); due
+sono andati al LED di stato. Il 25 ottobre il cursore a slitta è diventato una
+manopola a scatti, che ha preso 14 e 15 e ha restituito 2 e 42. Restano quindi
+**2, 16 e 42**: uno dei tre diventa `HP_DETECT` se un domani arriva il jack
+cuffie, gli altri due sono margine.
 
 | Periferica | Segnale | GPIO | Note |
 | --- | --- | --- | --- |
@@ -26,16 +28,17 @@ terzo tasto o il DS3231 se un domani gli servisse un pin di sveglia.
 | PN5180 | IRQ | 1 | **Serve all'LPCD**: è il pin che sveglia il box quando appoggi la statuina. Deve essere un GPIO RTC (0–21) |
 | LED di stato | Dati (WS2812) | 12 | Dietro la finestrella sul fronte |
 | LED di stato | Alimentazione | 13 | Alto solo da svegli: un WS2812 assorbe ~1 mA anche spento |
-| Liberi | — | 14, 15, 16, 17 | Erano del display e-paper, tolto il 18 ottobre |
+| Liberi | — | 2, 16, 42 | 2 e 42 erano del cursore a slitta, tolto il 25 ottobre; 16 era del display |
 | microSD | CLK | 39 | SD_MMC 1 bit, impostati con `setPins()` (vedi nota) |
 | microSD | CMD | 38 | |
 | microSD | D0 | 40 | |
 | DS3231 | SDA | 43 | Pin UART0: i log passano dalla USB nativa |
 | DS3231 | SCL | 44 | |
-| Cursore volume | Wiper | 2 | ADC1 |
-| Cursore volume | Alimentazione | 42 | Alto solo da sveglio |
-| Tasto avanti | — | 21 | Pin RTC, risveglio; pull-up interno |
-| Tasto indietro | — | 47 | Pull-up interno; non è un pin RTC, non sveglia (va bene) |
+| Manopola volume | A (CLK) | 14 | Encoder EC11 **con scatti**; ESPuino lo legge nativamente |
+| Manopola volume | B (DT) | 15 | La pressione dell'encoder **non si collega**: play/pausa ha un tasto suo |
+| Tasto play/pausa | — | 21 | Pin RTC: è **il tasto che risveglia il box**; pull-up interno |
+| Tasto «il prossimo» | — | 47 | Pull-up interno; non è un pin RTC, non sveglia (va bene) |
+| Tasto «da capo» | — | 17 | Pull-up interno |
 | Tasto genitori | — | 0 | In parallelo al tasto BOOT |
 | Batteria | ADC | 7 | Partitore 100 kΩ / 100 kΩ + 100 nF |
 
@@ -60,5 +63,7 @@ cambiano da `firmware/config/settings-custom.h` come tutti gli altri.
 - [ ] Partitore batteria: lettura tarata con multimetro
 - [ ] Modulo microSD a 3,3 V nativo (quelli con AMS1117 + 74LVC125 non vanno)
 - [ ] Regolatore 3,3 V da almeno 500 mA e bassa caduta (ME6211 / AP2112K)
+- [ ] Manopola: verso di rotazione e numero di scatti coerenti col volume
+- [ ] Cappucci stampati sui 12 × 12: corsa e forza provate con una mano piccola
 
 Collegamento per collegamento e insidie note: [`cablaggio.md`](cablaggio.md).
