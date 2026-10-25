@@ -107,6 +107,23 @@ box: guardi e sai cosa sta suonando.
 Il bambino non accende e non spegne niente: il box si sveglia con la tessera o
 col tasto play/pausa (GPIO21, pin RTC) e si riaddormenta da solo.
 
+## Jack cuffie — opzionale, dopo la 1.0
+
+Chiesto il 25 ottobre, tenuto fuori dalla 1.0.
+
+Lato firmware c'è già tutto: ESPuino ha `HEADPHONE_ADJUST_ENABLE`, un pin
+`HP_DETECT` che sente lo spinotto e un **tetto di volume separato per le
+cuffie** — che su un bambino conta più di quello dell'altoparlante.
+
+Lato hardware non è «solo un jack»: il MAX98357A è un amplificatore in ponte
+per altoparlanti e le cuffie non si attaccano alla sua uscita. Servono un
+piccolo DAC per cuffie sullo stesso bus I2S, il jack e un pin di rilevamento
+(6–10 €, e uno fra GPIO 2, 16 e 42). Le cuffie **Bluetooth non sono
+un'alternativa**: l'ESP32-S3 non ha il Bluetooth Classic e la libreria A2DP è
+già esclusa dalla build.
+
+Se si farà, il foro del jack va previsto nel guscio **prima** di stamparlo.
+
 ## Il portatessere
 
 Pezzo stampato **separato**, non attaccato al box. Vincolo: **non va agganciato
