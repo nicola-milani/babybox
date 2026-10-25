@@ -172,7 +172,7 @@
   <div class="allerta">
     <h2>L'altoparlante è l'unico pezzo che non si trova</h2>
     <p>Il case è disegnato su un <b>Ø40 alto 6 mm</b>. I «40 mm 4 Ω 3 W» che si trovano su
-      Amazon sono alti <b>18–20 mm</b>: nella console non ci stanno, il guscio anteriore è
+      Amazon sono alti <b>18–20 mm</b>: con 40 mm di profondità del box non ci stanno, perché dietro l'altoparlante passa la culla della batteria e
       profondo 26 e il tubo ne occupa 12.</p>
     <p>Serve il tipo <b>ultrasottile</b>, quello dei tablet: su AliExpress si trova, su Amazon
       quasi mai. Siccome sta sul percorso critico, prenderei il sottile su AliExpress e uno
@@ -252,20 +252,20 @@ const GRUPPI = [
       { id: "b3", nome: "TP4056 USB-C con DW01", qta: "conf. 5", euro: "2–4 €",
         criterio: "La versione <b>USB-C a 6 pin</b>, non micro-USB: quella a 6 pin ha la protezione da sovrascarica e cortocircuito.",
         link: [["cerca", "https://it.aliexpress.com/w/wholesale-tp4056-type-c-protection-dw01.html", 1]] },
-      { id: "b4", nome: "Potenziometro a slitta B10K, corsa 60 mm", qta: "1–2", euro: "2–4 €",
-        criterio: "Lineare (<b>B</b>), non logaritmico. Misurare corpo e levetta appena arriva: è uno dei cinque parametri del case.",
-        link: [["cerca", "https://it.aliexpress.com/w/wholesale-slide-potentiometer-b10k-60mm.html", 1]] },
-      { id: "b5", nome: "Pulsanti arcade 30 mm, due colori", qta: "2", euro: "3–5 €",
-        criterio: "Sono «indietro» e «avanti»: due colori diversi. Verificare il diametro del <b>foro di montaggio</b> (28 o 30).",
-        link: [["cerca", "https://it.aliexpress.com/w/wholesale-arcade-button-30mm-low-force.html", 1]] },
+      { id: "b4", nome: "Encoder EC11 con scatti (detent)", qta: "conf. 5", euro: "2–4 €",
+        criterio: "<b>Con i detent, non liscio</b>: ogni scatto un passo di volume. Il cappuccio lo stampiamo noi, quindi dell'albero conta solo che sia da 6 mm con la fresatura a D.",
+        link: [["cerca", "https://it.aliexpress.com/w/wholesale-ec11-rotary-encoder-detent.html", 1]] },
+      { id: "b5", nome: "Microinterruttori tattili 12 × 12 mm", qta: "conf. 20", euro: "2–4 €",
+        criterio: "<b>Niente arcade</b>: la loro flangia da 28–35 mm impediva di scendere a 100 mm di larghezza. Cappucci stampati da noi. <b>12 × 12 e non 6 × 6</b>: hanno il doppio della corsa, e 0,25 mm sono troppo pochi perché un bambino senta di aver premuto.",
+        link: [["cerca", "https://it.aliexpress.com/w/wholesale-tactile-switch-12x12mm.html", 1]] },
       { id: "b6", nome: "Modulo microSD 3,3 V", qta: "conf. 5", euro: "2–3 €",
         criterio: "<b>Niente moduli con AMS1117 + 74LVC125</b>: sono per 5 V e rovinano i livelli dell'ESP32. Serve solo il lettore meccanico.",
         link: [["cerca", "https://it.aliexpress.com/w/wholesale-micro-sd-card-module-3.3v.html", 1]] },
       { id: "b7", nome: "Interruttore a slitta SS12D00", qta: "conf. 10", euro: "1–3 €",
-        criterio: "Da pannello, incassato sul retro della console o nel fondo del cubo.",
+        criterio: "Interruttore da viaggio: da pannello, incassato sul retro, cablato su OUT+ del TP4056 così il box si carica anche spento.",
         link: [["cerca", "https://it.aliexpress.com/w/wholesale-ss12d00-slide-switch-panel.html", 1]] },
       { id: "b8", nome: "Foglio di ferrite NFC 60 × 60", qta: "1", euro: "2–4 €",
-        criterio: "Solo per la console: va dietro l'antenna, altrimenti il lettore vede le carte nel vano sul retro. Si ritaglia 5–10 mm più grande della spira per lato.",
+        criterio: "<b>Opzionale dal 25 ottobre</b>: le tessere stanno in un portatessere esterno, quindi non serve più a evitare letture accidentali. Resta un'assicurazione da 3 € sulla portata del lettore, e tanto vale prenderla ora.",
         link: [["cerca", "https://it.aliexpress.com/w/wholesale-nfc-ferrite-sheet-anti-metal.html", 1]] },
       { id: "b9", nome: "Micropulsanti 6 × 6 mm", qta: "conf. 20", euro: "1–2 €",
         criterio: "È il tasto genitori, incassato in un pozzetto da 6 mm.",
@@ -274,7 +274,7 @@ const GRUPPI = [
         criterio: "Servono 100 k 1% per il partitore della batteria, 10 k per il pull-up della SD, 100 nF / 10 µF / 220 µF di serbatoio.",
         link: [["cerca", "https://it.aliexpress.com/w/wholesale-resistor-kit-1-percent-capacitor-kit.html", 1]] },
       { id: "b11", nome: "Basetta millefori 70 × 90 doppia faccia", qta: "conf. 5", euro: "2–4 €",
-        criterio: "Da 70 × 90 si ricava sia la basetta del cubo sia quella della console (36 × 80).",
+        criterio: "L'interno del box verticale (100 × 40 × 140) ne ospita comodamente una da 70 × 90.",
         link: [["cerca", "https://it.aliexpress.com/w/wholesale-prototype-pcb-70x90-double-side.html", 1]] },
       { id: "b12", nome: "Inserti a caldo M2,5 + viti", qta: "kit", euro: "4–6 €",
         criterio: "Senza, il case non si chiude. Servono dalla settimana 3.",
@@ -303,9 +303,9 @@ const GRUPPI = [
       { id: "c1", nome: "PETG bianco, 1 kg", qta: "1", euro: "~25 €",
         criterio: "Un corpo ne usa 150 g scarsi. Bianco perché è il colore del progetto: i comandi colorati sono pezzi comprati.",
         link: [["cerca", "https://www.amazon.it/s?k=filamento+PETG+bianco+1kg+1.75mm", 1]] },
-      { id: "c2", nome: "TPU 95A, 500 g", qta: "1", euro: "~15 €",
-        criterio: "Solo per i quattro paracolpi della console: 20 g in tutto. Si stampa lento, 20 mm/s, retrazione a zero.",
-        link: [["cerca", "https://www.amazon.it/s?k=filamento+TPU+95A+500g+1.75mm", 1]] }
+      { id: "c2", nome: "TPU 95A — non serve più", qta: "—", euro: "0 €",
+        criterio: "<b>Eliminato il 25 ottobre</b>: gli angoli del box verticale sono ampiamente raccordati in PETG e fanno il lavoro dei paracolpi. Risparmiati 15 €.",
+        link: [] }
     ]
   }
 ];
