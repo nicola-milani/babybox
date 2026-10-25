@@ -16,3 +16,6 @@ fp-info-cache
 
 # PlatformIO locale
 .venv-pio/
+
+# cartella di lavoro del brainstorming visuale (mockup usa e getta)
+.superpowers/
