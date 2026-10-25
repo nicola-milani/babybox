@@ -1,13 +1,13 @@
 # Box racconta storie open source
 
-Box audio per bambini dai 2 anni, open source e a batteria. Si appoggia nello **scanso sul fronte** una **tessera della storia** (PVC, formato carta di credito, con il tag NFC dentro) o un **disco della musica** stampato in 3D, e il box riproduce dalla microSD. La tessera non resta dentro: ferma e riparte col tasto play/pausa. Le tessere stanno in un portatessere esterno stampato.
+Box audio per bambini dai 2 anni, open source e a batteria. Si appoggia nello **scanso sul fronte** una **tessera** (PVC, formato carta di credito, con il tag NFC dentro) — storia o musica, cambia solo il disegno — e il box riproduce dalla microSD. La tessera non resta dentro: ferma e riparte col tasto play/pausa. Le tessere stanno in un portatessere esterno stampato.
 
 **Forma:** box verticale **100 × 40 × 140 mm**, angoli morbidi, tre tasti e una manopola a scatti → [`docs/forma-del-box.md`](docs/forma-del-box.md).
 
 - **Firmware:** fork di [ESPuino](https://github.com/biologist79/ESPuino) (PlatformIO) su ESP32-S3 N16R8, con controllo genitori e italiano.
 - **Hardware:** PN5180, MAX98357A, DS3231, cella 18650 sostituibile con ricarica USB-C. Nessuno schermo: lo stato si legge dalla web UI. Costo dei pezzi che finiscono in un box: 70–110 €.
 - **Gestione:** web UI da browser su `nomebox.local`, nessuna app.
-- **Case, dischi, cappucci dei tasti e portatessere:** stampati in 3D, sorgenti parametrici nel repository. Le tessere delle storie si comprano già fatte.
+- **Case, cappucci dei tasti e portatessere:** stampati in 3D, sorgenti parametrici nel repository. Le tessere si comprano già fatte, storie e musica allo stesso modo.
 
 **Obiettivo:** versione 1.0 funzionante entro **venerdì 20 novembre 2026** → vedi [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md).
 
@@ -23,7 +23,7 @@ Box audio per bambini dai 2 anni, open source e a batteria. Si appoggia nello **
 | `tasks/` | Un file per task firmware (1–8), con criteri di accettazione: si passano a Claude Code uno alla volta |
 | `firmware/` | Istruzioni per il fork di ESPuino e le nostre configurazioni/moduli |
 | `hardware/` | Lista d'ordine (`ordine.md`), componenti (`bom.csv`), pinout, schema di cablaggio |
-| `modelli-3d/` | Case, dischi, cappucci, portatessere: sorgenti OpenSCAD parametrici + STL, istruzioni di stampa |
+| `modelli-3d/` | Case, cappucci, portatessere: sorgenti OpenSCAD parametrici + STL, istruzioni di stampa |
 | `audio/` | Regole di registrazione, suoni di sistema, storie (gli MP3 non vanno su git) |
 | `test/` | Checklist di verifica per milestone e test d'uso |
 

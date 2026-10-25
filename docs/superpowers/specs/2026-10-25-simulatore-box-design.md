@@ -117,7 +117,7 @@ ricaricare il firmware.
    È una delle due o tre domande per cui il simulatore esiste.
 9. **La mappatura dei tasti si cambia con una levetta**, per provarne più di una
    con le mani.
-10. **Cinque storie e tre dischi segnaposto**, generati con le voci italiane del
+10. **Cinque tessere storia e tre tessere musica segnaposto**, generati con le voci italiane del
    Mac. L'elenco vero non è deciso e il simulatore non ha bisogno che lo sia.
 
 ### Cosa deve far provare, in concreto

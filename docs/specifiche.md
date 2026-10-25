@@ -4,7 +4,7 @@ Copia di lavoro del documento *Box racconta storie open source — Progetto*. Pi
 
 ## Panoramica
 
-Box audio per bambini, open source e a batteria: si appoggia — o si fa scorrere da sotto — una **tessera della storia** (PVC, formato carta di credito, con il tag NFC già dentro) oppure un **disco della musica** stampato in 3D nello **scanso sul fronte**, e il box riproduce dalla microSD. La tessera non resta dentro: la riproduzione la governa il tasto play/pausa, e la tessera può tornare nel portatessere.
+Box audio per bambini, open source e a batteria: si appoggia — o si fa scorrere da sotto — una **tessera** (PVC, formato carta di credito, con il tag NFC già dentro) nello **scanso sul fronte**, e il box riproduce dalla microSD. La tessera non resta dentro: la riproduzione la governa il tasto play/pausa, e la tessera può tornare nel portatessere.
 
 Forma e misure: [`forma-del-box.md`](forma-del-box.md) — box verticale 100 × 40 × 140, deciso il 25 ottobre 2026.
 
@@ -14,10 +14,10 @@ Principi:
 - **Componenti comuni ed economici** (Amazon, AliExpress, negozi di elettronica). Il principio diceva «sotto 60 € per box»: **il conto vero al 25 ottobre è 70–110 €** e il principio non è rispettato — va rivisto o va tolto qualcosa.
 - **Batteria 18650 sostituibile con ricarica USB-C**, livello di carica visibile, almeno 10 ore di ascolto.
 - **Gestione via WiFi** da browser: caricamento audio e associazione tag, senza app.
-- **Case, dischi, cappucci dei tasti e portatessere stampati in 3D**, adatti dai 2 anni: nessuna parte piccola staccabile, comandi grandi, volume massimo limitato da firmware.
+- **Case, cappucci dei tasti e portatessere stampati in 3D**, adatti dai 2 anni: nessuna parte piccola staccabile, comandi grandi, volume massimo limitato da firmware.
 - **Carte delle storie comprate già fatte** (18 ottobre): una carta stampata costava due ore di stampa e una pausa a metà per infilare il tag; una carta CR80 con NTAG213 dentro costa 0,40 € e si disegna con un adesivo.
 - **Firmware** basato su un fork di ESPuino (PlatformIO): aggiungiamo solo controllo genitori, italiano e una pagina semplice per i genitori.
-- **Storie e musica:** storie registrate in casa, canzoncine caricate dai genitori. Le carte avviano le storie, i dischi stampati le canzoni: la forma dice il tipo, e un bambino di due anni lo impara subito.
+- **Storie e musica:** storie registrate in casa, canzoncine caricate dai genitori. **Tutto sta su tessere** (25 ottobre): i dischi stampati sono stati eliminati, una tessera della musica è una tessera con un cerchio disegnato sopra. Si perde il principio «la forma dice il tipo» — restava il solo modo non scritto di distinguerli a due anni — quindi il disegno deve essere **nettamente diverso**, non una sfumatura: a quell'età le immagini si riconoscono, le differenze sottili no.
 - **Controllo genitori via WiFi:** fasce orarie e modalità nanna dal telefono.
 
 ## Architettura hardware
@@ -30,7 +30,7 @@ Autonomia stimata: 150–250 mA in riproduzione a volume medio → 12–15 ore c
 
 | Funzione | Già in ESPuino | Nostro lavoro |
 | --- | --- | --- |
-| Lettura carte e dischi | Sì: RC522 e PN5180 | Configurare PN5180 e risveglio all'appoggio (LPCD) |
+| Lettura delle tessere | Sì: RC522 e PN5180 | Configurare PN5180 e risveglio all'appoggio (LPCD) |
 | Pausa togliendo la tessera | Sì, opzione | **Disabilitarla** (25 ottobre): la tessera non resta dentro |
 | Riproduzione MP3 da SD | Sì, audiolibro con salvataggio posizione | Configurare, volume massimo |
 | Musica | Sì: singolo, ripetizione, casuale | Tipo di tag "musica" e caricamento in un passo (task 8) |
@@ -57,7 +57,7 @@ Web UI di ESPuino tradotta in italiano, su `nomebox.local`.
 
 Geometria del box in [`forma-del-box.md`](forma-del-box.md); come si stampa in `../modelli-3d/README.md`.
 
-**Da rifare (25 ottobre):** scocca, fondo, cappucci dei tasti, cappuccio della manopola, portatessere. Provini, calibro e dischi restano buoni.
+**Da rifare (25 ottobre):** scocca, fondo, cappucci dei tasti, cappuccio della manopola, portatessere. Restano buoni provino NFC e calibro. **I dischi non si stampano più**: la musica sta su tessere.
 
 ## Decisioni prese
 

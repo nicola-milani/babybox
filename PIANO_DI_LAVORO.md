@@ -8,7 +8,7 @@ Partenza: sabato 17 ottobre 2026. Aggiornato **sabato 25 ottobre**: mancano
 Un box completo e funzionante (milestone M1–M5 in versione essenziale):
 
 - case in PETG chiuso, elettronica su millefori, batteria 18650 con ricarica USB-C;
-- almeno **5 tessere** con storie registrate e **3 dischi** con canzoni;
+- almeno **5 tessere** con storie registrate e **3 tessere** con canzoni;
 - firmware: tessere, play/pausa, manopola del volume, tasti, deep sleep, web UI in italiano con pagina casa, controllo genitori;
 - test d'uso con un bambino superato; repository pubblico con README e STL.
 
@@ -99,7 +99,7 @@ di stampa del case.
 | ~~1 · 19–25 ott~~ | ~~pagina casa, web UI, fuso orario, DS3231~~ **slittate** | **ordine non fatto**; al suo posto il **ridisegno della forma** (25 ott) | elenco **da fare** | ❌ M1 non tentabile senza pezzi |
 | **1b · 26 ott–1 nov** | **Simulatore del box** (`docs/superpowers/specs/2026-10-25-simulatore-box-design.md`); pagina "casa"; fuso orario in memoria | **Ordine, appena possibile.** Rimodellare il case sulla forma nuova; stampa provino NFC e calibro | Elenco definitivo; registrare 2 storie | Simulatore provabile; **M1 appena arrivano i pezzi** |
 | **2 · 2–8 nov** | Task 1: manopola, tasti, deep sleep, taratura batteria. Prova dell'LPCD e della modalità configurazione | Alimentazione su breadboard; stampa del case v1 e del portatessere | Altre 2 storie; suoni di sistema, compresa «modalità configurazione» | **M2:** sleep < 1 mA **col LED alimentato da GPIO**, batteria ±3 punti. **Avviare il test di autonomia** |
-| **3 · 9–15 nov** | Task 8 (dischi); prova sul banco del task 6 + dissolvenza; annuncio vocale della batteria; colori del LED | Correzioni → case v2; dischi col tag (pausa M600); adesivi sulle carte | 5ª storia; 3 canzoni; messaggi della nanna | Blocco nanna vero sul box |
+| **3 · 9–15 nov** | Task 8 (tessere della musica); prova sul banco del task 6 + dissolvenza; annuncio vocale della batteria; colori del LED | Correzioni → case v2; dischi col tag (pausa M600); adesivi sulle carte | 5ª storia; 3 canzoni; messaggi della nanna | Blocco nanna vero sul box |
 | **4 · 16–20 nov** | Task 7 (export/import); task 5 (allineamento ESPuino); OTA | Montaggio su millefori dentro il case; verifiche del prototipo | Normalizzazione a −16 LUFS | **M3 + M4:** carta associata dal telefono in 30 s; verifiche superate |
 | **5** | *scomparsa*: lo slittamento di una settimana se l'è mangiata. **Freeze mercoledì 18**, correzioni e test con un bambino entro il 20 | | | **M5:** release venerdì 20 |
 
@@ -127,7 +127,7 @@ M3 (firmware) e M4 (case) vanno in parallelo dalla settimana 2.
 | 3 | **Fuso orario in memoria** (oggi è compilato nel firmware) e primo avvio | no | sett. 1 |
 | 4 | **Modulo DS3231**: ESPuino non lo supporta, usa l'RTC interno via NTP | si scrive senza, si prova con | sett. 1–2 |
 | 5 | ~~Task 2: display e-paper~~ **annullato il 18 ottobre** | — | — |
-| 6 | **Task 8**: tipo del tag e flusso "nuovo disco" | in parte | sett. 3 |
+| 6 | **Task 8**: tipo del tag e flusso "nuova tessera musica" | no (era "in parte": serviva il disco stampato) | sett. 3 |
 | 7 | **Dissolvenza** negli ultimi 30 s: il controllo genitori la chiede già, il player non la fa | sì | sett. 3 |
 | 8 | **Task 7**: esporta e importa la configurazione in JSON | no | sett. 4 |
 | 9 | **Task 5**: primo allineamento col master di ESPuino | no | sett. 4 |

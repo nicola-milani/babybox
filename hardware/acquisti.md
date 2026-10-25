@@ -180,7 +180,7 @@ Dove non c'è magazzino europeo, ordina lo stesso: serve dalla settimana 3.
 | # | Cosa | Q.tà | € | Ricerca |
 | --- | --- | --- | --- | --- |
 | B1 | Carte PVC CR80 con NTAG213 | 10 | 4–7 | [cerca](https://it.aliexpress.com/w/wholesale-ntag213-card-cr80-pvc.html) |
-| B2 | Adesivi NTAG213 25 mm | 20–50 | 4–6 | [cerca](https://it.aliexpress.com/w/wholesale-ntag213-sticker-25mm.html) |
+| ~~B2~~ | ~~Adesivi NTAG213 25 mm~~ — **non serve più** dal 25 ottobre | — | 0 | [cerca](https://it.aliexpress.com/w/wholesale-ntag213-sticker-25mm.html) |
 | B3 | TP4056 USB-C 6 pin con DW01 | conf. 5 | 2–4 | [cerca](https://it.aliexpress.com/w/wholesale-tp4056-type-c-protection-dw01.html) |
 | B4 | Encoder EC11 **con scatti** (detent) | conf. 5 | 2–4 | [cerca](https://it.aliexpress.com/w/wholesale-ec11-rotary-encoder-detent.html) |
 | B5 | Microinterruttori tattili 12 × 12 mm | conf. 20 | 2–4 | [cerca](https://it.aliexpress.com/w/wholesale-tactile-switch-12x12mm.html) |
@@ -206,7 +206,7 @@ Attenzione su tre voci:
 - **B6** niente moduli con **AMS1117 + 74LVC125**: sono per 5 V e rovinano
   i livelli dell'ESP32.
 
-**Totale B: 47–81 €.**
+**Totale B: 43–75 €.**
 
 ---
 
@@ -216,7 +216,7 @@ Attenzione su tre voci:
 | --- | --- | --- | --- |
 | C1 | PETG bianco, 1 kg | ~25 | [cerca](https://www.amazon.it/s?k=filamento+PETG+bianco+1kg+1.75mm) |
 | ~~C2~~ | ~~TPU 95A~~ — **non serve più** dal 25 ottobre | — | |
-| C3 | PLA per provini e dischi | avanzi | |
+| C3 | PLA per provino NFC e calibro | avanzi | |
 
 Dalla Cina il filamento non conviene: pesa, e la spedizione si mangia il
 risparmio.
@@ -230,7 +230,7 @@ risparmio.
 | A · Amazon | 65–95 € |
 | B · AliExpress | 40–68 € |
 | C · filamento | 25–45 € |
-| **Tutto** | **139–236 €** |
+| **Tutto** | **135–230 €** |
 
 ## Appena arriva la parte A
 

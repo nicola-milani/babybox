@@ -55,8 +55,8 @@ portatessere esterno): una ventina di euro in meno.
 
 | # | Cosa cercare | Q.tà | € |
 | --- | --- | --- | --- |
-| B1 | `Carte NFC NTAG213 PVC CR80` (85,6 × 54) | 10 | 4–7 |
-| B2 | `NTAG213 adesivi 25 mm` | conf. da 20–50 | 4–6 |
+| B1 | `Carte NFC NTAG213 PVC CR80` (85,6 × 54) — **storie e musica** | 10 | 4–7 |
+| ~~B2~~ | ~~`NTAG213 adesivi 25 mm`~~ — **non serve più**: niente dischi stampati | — | 0 |
 | B3 | `TP4056 USB-C con protezione DW01` (6 pin) | conf. da 5 | 2–4 |
 | B4 | `Encoder rotativo EC11 **con scatti**` albero 15–20 mm | conf. da 5 | 2–4 |
 | B5 | `Microinterruttori tattili 12 × 12 mm` a bassa forza | conf. da 20 | 2–4 |
@@ -74,14 +74,17 @@ portatessere esterno): una ventina di euro in meno.
 | B17 | `PN5180 NFC module ISO15693` con antenna | 1 | 5–8 |
 | B18 | `40mm ultra thin speaker 4ohm 3W` (spessore 5–6 mm) | 1 | 3–6 |
 
-**Totale B: 47–81 €.**
+**Totale B: 43–75 €.**
 
 Note di scelta:
 - **B18:** è **questo** l'altoparlante buono, non A5: su Amazon i Ø40 sono
   alti 18–20 mm. A5 resta come riserva che arriva in 48 ore. Fino al 25
   ottobre questa voce era citata nel testo ma non aveva una riga in lista:
   rischiava di non essere ordinata.
-- **B2:** NTAG213 (ISO 14443A). **Non** NTAG215/216 «amiibo», non Mifare Classic.
+- **B1:** NTAG213 (ISO 14443A). **Non** NTAG215/216 «amiibo», non Mifare Classic.
+- **B2 è uscito il 25 ottobre** insieme ai dischi stampati: una tessera della
+  musica è una tessera con un cerchio disegnato sopra, e il tag ce l'ha già
+  dentro. −4/6 €, e una cosa in meno da incollare.
 - **B3:** USB-C a 6 pin, non micro-USB: la versione a 6 pin ha la protezione.
 - **B4:** **con i detent**, non liscio: ogni scatto un passo di volume, così il
   bambino sente cosa sta facendo. Il cappuccio lo stampiamo noi, quindi
@@ -119,7 +122,8 @@ spedizione.
 - ~~**C2 — TPU 95A**~~ **non serve più** (25 ottobre): gli angoli del box
   verticale sono ampiamente raccordati in PETG e fanno il lavoro dei
   paracolpi. **−15 €.**
-- **PLA** per provino NFC, calibro e dischi: va bene qualsiasi avanzo.
+- **PLA** per provino NFC e calibro: va bene qualsiasi avanzo. I dischi non si
+  stampano più.
 - Stagno, flussante, termorestringente.
 
 ## Quanto viene
@@ -127,9 +131,9 @@ spedizione.
 | | |
 | --- | --- |
 | A · Amazon | 67–110 € |
-| B · AliExpress | 47–81 € |
+| B · AliExpress | 43–75 € |
 | C · filamento | 25–45 € |
-| **Totale** | **139–236 €** |
+| **Totale** | **135–230 €** |
 
 Numeri ricalcolati voce per voce da `bom.csv` il 25 ottobre: erano in giro
 quattro totali diversi in tre documenti. **Questa tabella è l'unica buona**,

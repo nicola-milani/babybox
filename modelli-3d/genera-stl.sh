@@ -22,16 +22,18 @@ genera() {              # genera <cartella> <nome>
 # La forma e' cambiata: box verticale 100 x 40 x 140 (docs/forma-del-box.md).
 # I gruppi "Case", "Raccoglitori" e "Console v2" qui sotto generano i pezzi
 # della forma vecchia: si rigenerano ancora per non rompere lo script, ma
-# NON vanno stampati finche' non si rimodella. Provini, calibro e dischi
-# restano buoni.
+# NON vanno stampati finche' non si rimodella. Restano buoni solo provino
+# NFC e calibro: i dischi della musica sono stati eliminati il 25 ottobre
+# (la musica sta su tessere) e 'vinile' non si genera piu'.
 
 echo "Case (SUPERATO - da rimodellare):"
 for n in scocca fondo piatto-nfc pomello-cursore culla-cursore \
          camera-altoparlante sportellino-batteria sportello-usb; do genera case "$n"; done
 echo "Raccoglitori:"
 for n in raccoglitore-carte raccoglitore-dischi; do genera raccoglitori "$n"; done
-echo "Dischi della musica:"
-genera vinili vinile
+# I dischi della musica sono stati eliminati il 25 ottobre: una tessera
+# della musica e' una CR80 con un cerchio disegnato sopra. I sorgenti
+# restano in modelli-3d/vinili/ per chi li volesse.
 
 # Le statuine non fanno piu' parte della 1.0: le storie stanno su carte di
 # PVC comprate gia' pronte. I sorgenti restano in modelli-3d/statuine/ per

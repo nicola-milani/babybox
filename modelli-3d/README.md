@@ -16,16 +16,16 @@ Licenza proposta: CC BY-SA 4.0.
 | --- | --- | --- | --- |
 | 1 | **Provino NFC** | `provini/stl/provino-nfc.stl` | **Subito**: dice se il lettore arriva al tag attraverso la plastica |
 | 2 | Calibro parti piccole | `provini/stl/calibro-parti-piccole.stl` | Subito: serve a verificare i pezzi (EN 71-1) |
-| 3 | Disco della musica | `vinili/stl/vinile.stl` | Settimana 1, per provare tag e lettura |
+| ~~3~~ | ~~Disco della musica~~ | — | **Eliminato il 25 ottobre**: la musica sta su tessere CR80 con un cerchio disegnato sopra |
 | 4 | Scocca, fondo e pezzi interni | `case/stl/` | Quando i componenti sono arrivati e misurati |
 | 5 | ~~I due raccoglitori~~ | — | **Superati**: le tessere stanno in un portatessere esterno, ancora da modellare |
 
-Le **carte delle storie non si stampano**: si comprano già con il tag dentro.
+**Le tessere non si stampano**, né quelle delle storie né quelle della musica: si comprano già con il tag dentro.
 
 > **Attenzione, 25 ottobre 2026.** La forma del box è cambiata: box verticale
 > 100 × 40 × 140, vedi [`docs/forma-del-box.md`](../docs/forma-del-box.md).
 > Gli STL di `case/`, `v2-console/` e `raccoglitori/` sono **superati** e vanno
-> rimodellati; provini, calibro e dischi restano buoni. L'impianto parametrico
+> rimodellati; restano buoni provino NFC e calibro. L'impianto parametrico
 > non cambia.
 
 > Prima di stampare il case: ricontrollare col calibro le misure marcate

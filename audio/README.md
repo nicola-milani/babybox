@@ -17,7 +17,7 @@ Gli MP3 **non** vanno su git (sono pesanti e personali): stanno sulla microSD e 
 ```
 
 ## Elenco contenuti per la 1.0
-| # | Tipo | Titolo | Statuina/vinile | Stato |
+| # | Tipo | Titolo | Tessera | Stato |
 | --- | --- | --- | --- | --- |
 | 1 | Storia | | | da registrare |
 | 2 | Storia | | | da registrare |

@@ -15,7 +15,7 @@ Nuovo modulo che decide se il box può riprodurre, impostabile solo dalla web UI
 3. Ogni tentativo successivo (altra carta, stessa rimessa, tasti) → messaggio a volume basso, poi sleep.
 4. Togliere e rimettere la stessa carta *durante* la storia concessa non conta: riprende.
 5. A fine fascia il box torna normale.
-6. Una canzone (disco) conta come una storia.
+6. Una canzone conta come una storia.
 
 ## Requisiti
 - Regole e stato in memoria non volatile: spegnere e riaccendere non azzera il blocco.

@@ -4,7 +4,8 @@
 > verticale 100 × 40 × 140, vedi [`../docs/forma-del-box.md`](../docs/forma-del-box.md)).
 > Le righe di scocca, fondo, cursore e raccoglitori qui sotto valgono per i
 > pezzi superati: restano come riferimento di parametri di stampa finché i
-> pezzi nuovi non sono modellati. Provini, calibro e dischi sono ancora buoni.
+> pezzi nuovi non sono modellati. Restano buoni provino NFC e calibro; i
+> dischi della musica sono stati eliminati il 25 ottobre.
 
 Profilo di partenza: ugello 0,4 — altezza strato 0,2 mm — 3 perimetri.
 Stampante: Anycubic Kobra S2 / S3 Max (ci stanno tutti i pezzi in un pezzo solo).
@@ -13,7 +14,7 @@ Stampante: Anycubic Kobra S2 / S3 Max (ci stanno tutti i pezzi in un pezzo solo)
 | --- | --- | --- | --- | --- | --- |
 | `provino-nfc` | PLA o PETG | appoggiato | 20% | no | 30 min |
 | `calibro-parti-piccole` | PLA | in piedi | 20% | no | 1 h |
-| `vinile` (disco della musica) | PLA/PETG | appoggiato | 30% | no | 35 min |
+| ~~`vinile`~~ | — | **eliminato il 25 ottobre**: la musica sta su tessere | | | |
 | `scocca` | **PETG** | **capovolta**, coperchio sul piano | 25% | no | 10–14 h |
 | `fondo` | PETG | faccia esterna sul piano | 25% | no | 2 h |
 | `piatto-nfc` | PETG (altro colore) | appoggiato | 30% | no | 15 min |

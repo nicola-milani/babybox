@@ -17,7 +17,7 @@ Far sparire dalla pagina ciò che il firmware ha spento, usando il meccanismo
 ### 9b · La pagina "casa"
 Nuova pagina servita su `/`, pensata per il telefono: in alto il coperchio
 disegnato con lo stato reale (cosa suona, batteria, WiFi, ora), sotto quattro
-azioni — **nuova carta**, **nuovo disco**, **nanna**, **carica storie** —
+azioni — **nuova tessera storia**, **nuova tessera musica**, **nanna**, **carica storie** —
 e in fondo un link discreto alle impostazioni avanzate, che restano quelle di
 ESPuino.
 
@@ -48,7 +48,7 @@ non c'è altro modo di accorgersene.
 
 ## Accettazione
 - [ ] Una carta nuova si associa dal telefono in meno di 30 s
-- [ ] Un disco nuovo suona in meno di 60 s
+- [ ] Una tessera musica nuova suona in meno di 60 s
 - [ ] La pagina si apre e funziona con il telefono collegato alla rete del box,
       senza internet
 - [ ] Un genitore che non ha mai visto il box arriva in fondo al primo avvio
