@@ -122,11 +122,29 @@ ricaricare il firmware.
 
 ### Cosa deve far provare, in concreto
 
-Appoggiare e togliere una tessera; i tre tasti; la manopola fino al tetto messo
-dai genitori e non oltre; entrare in fascia di riposo e sentire il blocco col
-messaggio della nanna; la modalità configurazione col tasto genitori; la
-batteria che scende e l'annuncio vocale; il LED nei suoi stati; e dal telefono
-cambiare le regole e vedere il box obbedire al tentativo dopo.
+Appoggiare una tessera — **non toglierla**: dal 25 ottobre la tessera non resta
+dentro, si appoggia o si fa scorrere e poi torna nel portatessere, e la pausa
+la fa il tasto. I tre tasti; la manopola fino al tetto messo dai genitori e non
+oltre; entrare in fascia di riposo e sentire il blocco col messaggio della
+nanna; la modalità configurazione col tasto genitori; la batteria che scende e
+l'annuncio vocale; il LED nei suoi stati; e dal telefono cambiare le regole e
+vedere il box obbedire al tentativo dopo.
+
+### Comandi del banco (non sono parte del box: sono del simulatore)
+
+Servono a provare in due minuti cose che sul box vero richiedono ore.
+
+- **Orologio**: spostare l'ora a piacere, e un interruttore «**ora non
+  attendibile**» — è lo stato in cui il controllo genitori applica la regola
+  più restrittiva, e senza questo comando non si può provare.
+- **Batteria**: portarla al livello che si vuole, per sentire l'annuncio vocale.
+- **Addormentamento**: il box vero dorme dopo 10 minuti di inattività; nel
+  simulatore il tempo è regolabile e parte da 20 secondi, altrimenti il
+  risveglio non si prova.
+- **Ritardo di risveglio**: 1, 3, 5 secondi.
+- **Suono di conferma**: acceso/spento.
+- **Mappatura dei tasti**: più di una, da provare con le mani.
+- **Pannello dello stato interno**: spento per difetto (vedi anti-obiettivi).
 
 ---
 
@@ -164,6 +182,41 @@ cambiare le regole e vedere il box obbedire al tentativo dopo.
 - Il tetto di volume dei genitori va rispettato anche nel simulatore.
 
 ---
+
+## Scelte fatte da me, marcate come mie
+
+Chi legge può ribaltarle, ma sono già decise perché un builder non doveva
+restare fermo ad aspettarle.
+
+- **Il comportamento del box nel simulatore è codice nuovo**, non ESPuino. Il
+  solo pezzo di firmware vero che gira è il controllo genitori. Riprodurre il
+  resto di ESPuino sarebbe un secondo progetto, e non serve a rispondere alla
+  domanda per cui il simulatore esiste.
+- **Si parte dalla web UI che esiste oggi**, non dalla pagina «casa» del task 9,
+  che è ancora un mockup. Anzi: il simulatore diventa il banco su cui la pagina
+  casa viene costruita.
+- **La manopola si gira con la rotella del mouse o trascinandola**, uno scatto
+  per passo. **Il simulatore non può dire se la manopola è piacevole da
+  girare**: quella è una domanda per il pezzo vero, e va nei non obiettivi.
+- **L'audio riprende dal punto salvato**, come l'audiolibro sul box: senza, la
+  prova della pausa non significa niente.
+
+## Accettazione
+
+Il lavoro è finito quando, col simulatore aperto e **senza aprire nessun
+file**:
+
+- [ ] si appoggia una tessera e parte la storia, col ritardo scelto e il suono
+      di conferma se acceso;
+- [ ] i tre tasti fanno quello che dice la mappatura scelta;
+- [ ] la manopola non supera mai il tetto impostato dai genitori;
+- [ ] spostando l'orologio dentro una fascia di riposo, la storia successiva è
+      bloccata e si sente il messaggio della nanna;
+- [ ] con «ora non attendibile» acceso vale la regola più restrittiva;
+- [ ] cambiando una regola dalla web UI, il box obbedisce **al tentativo dopo**;
+- [ ] la web UI a destra è servita dalle pagine vere del fork e si naviga;
+- [ ] la console a sinistra è a 1:1 dopo la taratura col bancomat;
+- [ ] tutto funziona con il WiFi del Mac spento.
 
 ## Scelte lasciate a chi costruisce
 
