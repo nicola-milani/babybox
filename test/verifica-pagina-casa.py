@@ -126,12 +126,28 @@ def controlla_bersagli(t):
     if not blocco:
         errori.append("casa.html: non trovo la regola .azione, non posso misurare i bersagli")
         return
-    m = re.search(r"min-height\s*:\s*([\d.]+)rem", blocco.group(1))
+    m = re.search(r"min-height\s*:\s*([^;}]+)", blocco.group(1))
     if not m:
-        errori.append("casa.html: .azione non dichiara min-height in rem")
+        errori.append("casa.html: .azione non dichiara min-height")
         return
-    if float(m.group(1)) < BERSAGLIO_MIN_REM:
-        errori.append(f"casa.html: bersagli da {m.group(1)}rem, sotto il minimo di {BERSAGLIO_MIN_REM}rem")
+    valore = risolvi_rem(m.group(1).strip(), t)
+    if valore is None:
+        errori.append(f"casa.html: min-height di .azione non e' in rem né risolvibile ({m.group(1).strip()})")
+        return
+    if valore < BERSAGLIO_MIN_REM:
+        errori.append(f"casa.html: bersagli da {valore}rem, sotto il minimo di {BERSAGLIO_MIN_REM}rem")
+
+
+def risolvi_rem(valore, t):
+    """Segue una variabile CSS fino al numero: min-height: var(--tocco)."""
+    m = re.fullmatch(r"([\d.]+)rem", valore)
+    if m:
+        return float(m.group(1))
+    m = re.fullmatch(r"var\(\s*(--[\w-]+)\s*\)", valore)
+    if not m:
+        return None
+    d = re.search(rf"{re.escape(m.group(1))}\s*:\s*([\d.]+)rem", t)
+    return float(d.group(1)) if d else None
 
 
 def controlla_contenuti(t):

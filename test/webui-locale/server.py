@@ -28,6 +28,27 @@ RADICE = Path(__file__).resolve().parent.parent.parent
 HTML = RADICE / "firmware" / "ESPuino" / "html"
 PORTA = 8081
 
+# Quello che la pagina "casa" chiede a /stato sul box vero (task 9b).
+# Attenzione al nome: STATO, senza suffisso, e' gia' lo stato finto delle
+# impostazioni qui sotto.
+STATO_CASA = {
+    "nome": "babybox-cucina",
+    "suona": {
+        "attivo": True,
+        "inPausa": False,
+        "titolo": "La volpe e il bosco",
+        "traccia": 2,
+        "tracce": 5,
+        "volume": 6,
+        "volumeMassimo": 14,
+    },
+    "batteria": 74,
+    "batteriaBassa": False,
+    "rete": {"ssid": "WiFi casa", "rssi": -58},
+    "ora": {"testo": "14:32", "affidabile": True},
+    "riposoBloccato": False,
+}
+
 # Stato finto del box: basta a far vivere l'interfaccia.
 STATO = {
     "settings": {
@@ -161,15 +182,22 @@ class Finto(SimpleHTTPRequestHandler):
     def do_GET(self):
         percorso = self.path.split("?")[0]
         if percorso == "/":
+            # Come sul box vero dal task 9b: la radice e' la pagina "casa",
+            # le impostazioni di ESPuino stanno su /avanzate.
             self.send_response(302)
-            self.send_header("Location", "/management.html")
+            self.send_header("Location", "/casa.html")
             self.end_headers()
             return
-        if percorso.startswith("/api/") or percorso in ("/settings", "/info", "/genitori"):
+        if percorso == "/avanzate":
+            return self._servi_html("management.html")
+        if percorso.startswith("/api/") or percorso in ("/settings", "/info", "/genitori", "/stato"):
             return self._api_get(percorso)
-        # Il mockup della pagina "casa" sta nel nostro repository, non in
-        # quello di ESPuino: lo serviamo da qui.
-        if percorso in ("/casa", "/casa.html", "/mockup-casa.html"):
+        # La pagina "casa" ora vive nel fork (task 9b): si serve da li', cosi'
+        # qui si prova la pagina vera. Il mockup resta raggiungibile per
+        # confronto, ma non e' piu' lui la pagina del box.
+        if percorso in ("/casa", "/casa.html"):
+            return self._servi_html("casa.html")
+        if percorso == "/mockup-casa.html":
             return self._servi_file(Path(__file__).parent / "mockup-casa.html")
         if percorso.startswith("/font/"):
             carattere = Path(__file__).parent / percorso.lstrip("/")
@@ -180,6 +208,8 @@ class Finto(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def _api_get(self, percorso):
+        if percorso == "/stato":
+            return self._json(STATO_CASA)
         if "genitori" in percorso:
             return self._json(GENITORI)
         if "settings" in percorso:
