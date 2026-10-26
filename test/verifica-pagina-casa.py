@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""
+Verifica di accettazione del task 9b (pagina "casa" per i genitori).
+
+    python3 test/verifica-pagina-casa.py
+
+Le quattro righe di accettazione del task 9 non sono tutte automatiche:
+«un genitore che non ha mai visto il box arriva in fondo al primo avvio
+senza chiedere aiuto» si misura con un genitore, non con uno script.
+Quello che si puo' controllare da qui e' tutto cio' che, se sbagliato,
+rende impossibili quelle prove:
+
+ 1. La pagina esiste nel fork ed e' in italiano.
+ 2. **Niente arriva da internet.** E' il vincolo che non si negozia: al
+    primo avvio il telefono e' collegato alla rete del box, che internet
+    non ce l'ha. Un solo https:// in un href e la pagina si apre monca
+    proprio nel momento in cui serve.
+ 3. I caratteri stanno sul box, esistono, e sono **ritagliati**: un woff2
+    intero pesa centinaia di KB e finisce nella flash del firmware.
+ 4. I bersagli da toccare non scendono sotto 3,5 rem: si usa con una mano
+    sola, spesso con un bambino nell'altra.
+ 5. Le quattro azioni del task ci sono tutte, e c'e' la via d'uscita
+    verso le impostazioni avanzate.
+ 6. La pagina e' **davvero nel firmware**: dichiarata in processHtml.py e
+    servita da Web.cpp. Senza questi due, la pagina esiste solo sul Mac.
+
+Esce con codice 1 se qualcosa non va, cosi' si puo' mettere in CI.
+"""
+import re
+import sys
+from pathlib import Path
+
+RADICE = Path(__file__).resolve().parent.parent
+FORK = RADICE / "firmware" / "ESPuino"
+HTML = FORK / "html"
+PAGINA = HTML / "casa.html"
+
+# Limiti: il mockup sta in 36 KB di caratteri in tutto. Se li superiamo,
+# li stiamo ritagliando male.
+FONT_MAX_SINGOLO = 30 * 1024
+FONT_MAX_TOTALE = 48 * 1024
+GLIFI_MAX = 400  # un font intero ne ha migliaia
+BERSAGLIO_MIN_REM = 3.5
+
+errori = []
+avvisi = []
+
+
+def leggi(p):
+    return p.read_text(encoding="utf-8")
+
+
+def controlla_pagina():
+    if not PAGINA.is_file():
+        errori.append(f"manca {PAGINA.relative_to(RADICE)}: la pagina casa non esiste nel fork")
+        return None
+    t = leggi(PAGINA)
+    if 'lang="it"' not in t:
+        errori.append('casa.html: manca lang="it" sull\'elemento <html>')
+    return t
+
+
+def controlla_niente_internet(t):
+    """Il vincolo che non si negozia."""
+    if t is None:
+        return
+    # Si guardano solo gli attributi che fanno scaricare qualcosa, piu' url()
+    # dei CSS. Un https:// dentro un commento non e' una richiesta di rete.
+    senza_commenti = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+    senza_commenti = re.sub(r"/\*.*?\*/", "", senza_commenti, flags=re.S)
+    schemi = re.findall(
+        r"""(?:src|href|action)\s*=\s*["']\s*(https?:)?//[^"']+["']|url\(\s*["']?\s*(?:https?:)?//[^)]+\)""",
+        senza_commenti,
+        re.I,
+    )
+    for s in schemi:
+        errori.append(f"casa.html: risorsa dalla rete — {s if isinstance(s, str) else ''}".rstrip(" —"))
+    for parola in ("cdn.", "googleapis", "jsdelivr", "unpkg", "cloudflare"):
+        if parola in senza_commenti.lower():
+            errori.append(f"casa.html: compare «{parola}», che sa di CDN")
+
+
+def controlla_font(t):
+    if t is None:
+        return
+    riferiti = re.findall(r"""url\(\s*["']?([^"')]+\.woff2?)["']?\s*\)""", t, re.I)
+    if not riferiti:
+        errori.append("casa.html: nessun @font-face con un woff2 locale")
+        return
+    totale = 0
+    for rel in sorted(set(riferiti)):
+        f = (HTML / rel.lstrip("/")).resolve()
+        if not f.is_file():
+            errori.append(f"casa.html riferisce {rel}, che non esiste in html/")
+            continue
+        dim = f.stat().st_size
+        totale += dim
+        if dim > FONT_MAX_SINGOLO:
+            errori.append(f"{rel}: {dim // 1024} KB, oltre il limite di {FONT_MAX_SINGOLO // 1024} KB — va ritagliato")
+        n = glifi(f)
+        if n is None:
+            avvisi.append(f"{rel}: fontTools non disponibile, glifi non contati")
+        elif n > GLIFI_MAX:
+            errori.append(f"{rel}: {n} glifi, oltre {GLIFI_MAX} — non e' ritagliato all'italiano")
+    if totale > FONT_MAX_TOTALE:
+        errori.append(f"caratteri: {totale // 1024} KB in tutto, oltre {FONT_MAX_TOTALE // 1024} KB")
+
+
+def glifi(percorso):
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        return None
+    try:
+        with TTFont(str(percorso), lazy=True) as f:
+            return len(f.getGlyphOrder())
+    except Exception as e:  # font illeggibile: e' un problema, non un avviso
+        errori.append(f"{percorso.name}: non si riesce a leggerlo ({e})")
+        return None
+
+
+def controlla_bersagli(t):
+    if t is None:
+        return
+    blocco = re.search(r"\.azione\s*\{([^}]*)\}", t, re.S)
+    if not blocco:
+        errori.append("casa.html: non trovo la regola .azione, non posso misurare i bersagli")
+        return
+    m = re.search(r"min-height\s*:\s*([\d.]+)rem", blocco.group(1))
+    if not m:
+        errori.append("casa.html: .azione non dichiara min-height in rem")
+        return
+    if float(m.group(1)) < BERSAGLIO_MIN_REM:
+        errori.append(f"casa.html: bersagli da {m.group(1)}rem, sotto il minimo di {BERSAGLIO_MIN_REM}rem")
+
+
+def controlla_contenuti(t):
+    if t is None:
+        return
+    azioni = {
+        "storia": "nuova tessera storia",
+        "musica": "nuova tessera musica",
+        "nanna": "nanna",
+        "carica": "carica storie",
+    }
+    for chiave, nome in azioni.items():
+        if f'data-apre="{chiave}"' not in t:
+            errori.append(f'casa.html: manca l\'azione «{nome}» (data-apre="{chiave}")')
+    if "statuina" in t or "vinile" in t:
+        errori.append("casa.html: parla ancora di statuine o vinili, che non esistono piu'")
+    if not re.search(r"avanzate|impostazioni", t, re.I):
+        errori.append("casa.html: manca la via d'uscita verso le impostazioni avanzate")
+
+
+def controlla_firmware():
+    ph = FORK / "processHtml.py"
+    if not ph.is_file():
+        errori.append("manca processHtml.py nel fork")
+    else:
+        t = leggi(ph)
+        if 'Path("casa.html")' not in t:
+            errori.append("processHtml.py: casa.html non e' fra i BINARY_FILES, quindi non finisce nel firmware")
+        for f in ("HankenGrotesk.woff2", "Baloo2-600.woff2"):
+            if f not in t:
+                errori.append(f"processHtml.py: {f} non e' fra i BINARY_FILES")
+    web = FORK / "src" / "Web.cpp"
+    if not web.is_file():
+        errori.append("manca src/Web.cpp nel fork")
+        return
+    t = leggi(web)
+    if "casa_html_BIN" not in t:
+        errori.append("Web.cpp: casa_html_BIN non compare, la pagina non e' servita da nessuna rotta")
+    if not re.search(r'wServer\.on\(\s*"/avanzate"', t):
+        errori.append('Web.cpp: manca la rotta "/avanzate" per le impostazioni di ESPuino')
+
+
+def main():
+    if not FORK.is_dir():
+        print("Manca il fork: ./firmware/setup-fork.sh")
+        return 1
+    print("Pagina casa (task 9b)\n")
+    t = controlla_pagina()
+    controlla_niente_internet(t)
+    controlla_font(t)
+    controlla_bersagli(t)
+    controlla_contenuti(t)
+    controlla_firmware()
+
+    for a in avvisi:
+        print(f"  nota: {a}")
+    if errori:
+        print(f"\n{len(errori)} problemi:\n")
+        for e in errori:
+            print(f"  - {e}")
+        return 1
+    print("\nPagina casa: tutte le verifiche passate.")
+    print("Restano da provare con le mani: associare una tessera in meno di 30 s,")
+    print("una canzone in meno di 60, e il primo avvio con un genitore che non")
+    print("ha mai visto il box.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
