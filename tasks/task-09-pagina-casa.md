@@ -63,8 +63,18 @@ dalla microSD. Dettagli che contano:
 - Una tessera **già assegnata** viene segnalata prima di sovrascriverla:
   riassegnarla per sbaglio cancella una storia.
 
-**Resta da fare di 9b:** «carica storie» apre il foglio ma non carica niente;
-va agganciata all'esploratore dei file.
+**«Carica storie» carica davvero** (29 ottobre): prima dove — una cartella che
+c'è già o una storia nuova, basta il nome perché le cartelle mancanti le crea
+il firmware — poi quali file, con l'avanzamento. **Un file alla volta, in
+coda**: ESPuino ha un doppio buffer e un task di scrittura condivisi, e due
+caricamenti insieme si pestano i piedi. Alla fine propone di associare una
+tessera, che è il passo che serve davvero dopo.
+
+La nota del mockup diceva di togliere la microSD e copiare dal computer: non
+vale più, la scheda sta dietro le viti dal 25 ottobre. Ora dice che la prima
+volta conviene riempirla al computer **prima di chiudere il case**.
+
+**9b è completo.** Resta solo la prima accensione.
 
 **Tre difetti trovati provando la pagina col mouse**, che nessuna verifica
 automatica poteva vedere, e che valgono come lezione: la barra «casa / riposo /

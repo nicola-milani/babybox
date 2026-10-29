@@ -189,6 +189,30 @@ def controlla_associazione(t):
         errori.append("Web.cpp: /stato non dice quale tessera e' stata appoggiata")
 
 
+def controlla_caricamento(t):
+    """«Carica storie» deve caricare davvero."""
+    if t is None:
+        return
+    if not re.search(r'type="file"', t):
+        errori.append("casa.html: «carica storie» non ha un campo per scegliere i file")
+    if "audio/" not in t:
+        avvisi.append("casa.html: il campo file non filtra sui file audio")
+    if "application/octet-stream" not in t:
+        errori.append(
+            "casa.html: il caricamento non usa il corpo grezzo (application/octet-stream), "
+            "che e' come ESPuino vuole i file"
+        )
+    if "/explorer?path=" not in t:
+        errori.append("casa.html: il caricamento non manda il percorso di destinazione a /explorer")
+    if "multiple" in t and not re.search(r"uploadNext|unoAllaVolta|caricaProssimo", t):
+        errori.append(
+            "casa.html: piu' file selezionabili ma nessuna coda: ESPuino ne regge "
+            "uno alla volta, caricarli in parallelo li corrompe"
+        )
+    if not re.search(r"progress|avanzamento", t, re.I):
+        errori.append("casa.html: nessun avanzamento durante il caricamento (un MP3 da 20 MB non e' istantaneo)")
+
+
 def controlla_firmware():
     ph = FORK / "processHtml.py"
     if not ph.is_file():
@@ -273,6 +297,7 @@ def main():
     controlla_contenuti(t)
     controlla_telecomando(t)
     controlla_associazione(t)
+    controlla_caricamento(t)
     controlla_firmware()
     controlla_sfoltimento()
 
