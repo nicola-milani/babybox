@@ -74,7 +74,29 @@ La nota del mockup diceva di togliere la microSD e copiare dal computer: non
 vale più, la scheda sta dietro le viti dal 25 ottobre. Ora dice che la prima
 volta conviene riempirla al computer **prima di chiudere il case**.
 
-**9b è completo.** Resta solo la prima accensione.
+### Prima accensione — **fatta il 29 ottobre**
+
+`accesspoint.html` è la pagina che il box apre quando non conosce nessuna rete.
+È stata vestita coi colori del box, messa in italiano (`lang="it"`, e
+l'italiano aggiunto al selettore delle lingue, dove non c'era) e le è stato
+aggiunto il **fuso orario**.
+
+**Il fuso orario non era un menù da aggiungere: era una costante da liberare.**
+Fino al 29 ottobre stava in `settings.h` come `constexpr`, compilato nel
+firmware. Un box portato o regalato in un altro fuso aveva le fasce della nanna
+sfasate di ore, e non c'era modo di sistemarlo senza ricompilare. Ora sta in
+NVS (`System_GetTimeZone` / `System_SetTimeZone`), col valore compilato come
+ripiego, e si imposta da `POST /fuso`. Nello stesso passaggio i server NTP sono
+passati da tedeschi a italiani.
+
+**Resta volutamente leggera.** ESPuino serve questa pagina invece di
+`management.html` perché il portale captive di iOS e Android è un browser
+ristretto con un tempo di caricamento stretto: vestirla non vuol dire
+appesantirla.
+
+**Il task 9 è completo.** La schermata del primo avvio che stava in
+`casa.html` come eredità del mockup è stata tolta: era irraggiungibile da
+quando è sparita la barra del mockup, e pesava nella flash.
 
 **Tre difetti trovati provando la pagina col mouse**, che nessuna verifica
 automatica poteva vedere, e che valgono come lezione: la barra «casa / riposo /

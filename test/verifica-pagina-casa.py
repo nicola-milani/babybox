@@ -213,6 +213,37 @@ def controlla_caricamento(t):
         errori.append("casa.html: nessun avanzamento durante il caricamento (un MP3 da 20 MB non e' istantaneo)")
 
 
+def controlla_primo_avvio():
+    """9b, seconda metà: la pagina del primo avvio."""
+    ap = HTML / "accesspoint.html"
+    if not ap.is_file():
+        errori.append("manca accesspoint.html nel fork")
+        return
+    t = leggi(ap)
+    if 'lang="it"' not in t:
+        errori.append('accesspoint.html: non è in italiano (manca lang="it")')
+    if "/wifiscan" not in t or "/wificonfig" not in t:
+        errori.append("accesspoint.html: non usa più le chiamate WiFi di ESPuino")
+    if "fuso" not in t.lower():
+        errori.append("accesspoint.html: il primo avvio non chiede il fuso orario")
+    senza_commenti = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+    senza_commenti = re.sub(r"/\*.*?\*/", "", senza_commenti, flags=re.S)
+    if re.search(r"""(?:src|href)\s*=\s*["']\s*(https?:)?//""", senza_commenti, re.I):
+        errori.append("accesspoint.html: carica qualcosa dalla rete, e qui la rete non c'è per definizione")
+    # Il portale captive e' un browser ristretto con poca pazienza: la pagina
+    # deve restare leggera.
+    if len(t) > 60 * 1024:
+        errori.append(f"accesspoint.html: {len(t) // 1024} KB — troppo per un portale captive")
+
+    # Il fuso orario dev'essere modificabile davvero, non un menu finto.
+    web = FORK / "src" / "Web.cpp"
+    if web.is_file() and not re.search(r'wServer\.on\(\s*"/fuso"', leggi(web)):
+        errori.append('Web.cpp: manca la rotta "/fuso": il menu del fuso orario non salverebbe niente')
+    wlan = FORK / "src" / "Wlan.cpp"
+    if wlan.is_file() and "configTzTime(timeZone" in leggi(wlan):
+        errori.append("Wlan.cpp: il fuso orario è ancora quello compilato, non quello salvato")
+
+
 def controlla_firmware():
     ph = FORK / "processHtml.py"
     if not ph.is_file():
@@ -298,6 +329,7 @@ def main():
     controlla_telecomando(t)
     controlla_associazione(t)
     controlla_caricamento(t)
+    controlla_primo_avvio()
     controlla_firmware()
     controlla_sfoltimento()
 
