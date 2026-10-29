@@ -190,6 +190,56 @@ def controlla_firmware():
         errori.append('Web.cpp: manca la rotta "/avanzate" per le impostazioni di ESPuino')
 
 
+def controlla_sfoltimento():
+    """9a: la web UI di ESPuino e' fatta per chi costruisce il box."""
+    m = HTML / "management.html"
+    if not m.is_file():
+        errori.append("manca management.html nel fork")
+        return
+    t = leggi(m)
+    righe = re.findall(r'<a class="nav-item nav-link main-tab-item[^>]*id="(nav-[\w-]+-tab)"[^>]*>', t)
+    if not righe:
+        # l'attributo id puo' precedere la classe: si riprova piu' larghi
+        righe = re.findall(r'id="(nav-[\w-]+-tab)"', t)
+    nascoste = set(re.findall(r'id="(nav-[\w-]+-tab)"[^>]*data-visible="false"', t))
+    nascoste |= set(re.findall(r'data-visible="false"[^>]*id="(nav-[\w-]+-tab)"', t))
+    visibili = [r for r in dict.fromkeys(righe) if r not in nascoste]
+    if len(visibili) > 6:
+        errori.append(
+            f"management.html: {len(visibili)} linguette visibili, il task 9a ne chiede sei — "
+            + ", ".join(visibili)
+        )
+    for attesa in ("nav-control-tab", "nav-mediahub-tab", "nav-help-tab"):
+        if attesa not in nascoste:
+            errori.append(f"management.html: {attesa} dovrebbe avere data-visible=\"false\"")
+
+    it = HTML / "locales" / "it.json"
+    if it.is_file():
+        import json
+        d = json.loads(leggi(it))
+        voce = d.get("nav", {}).get("rfid", "")
+        if "statuin" in voce.lower():
+            errori.append(f'it.json: nav.rfid dice ancora «{voce}», e le statuine non esistono piu\'')
+
+
+def controlla_telecomando(t):
+    """I tre tasti disegnati devono comandare il box davvero."""
+    if t is None:
+        return
+    for id_tasto in ("tastoPlay", "tastoDaCapo", "tastoProssimo"):
+        if f'id="{id_tasto}"' not in t:
+            errori.append(f"casa.html: manca il tasto disegnato {id_tasto}")
+    if "/comando" not in t:
+        errori.append("casa.html: i tasti disegnati non chiamano /comando")
+    web = FORK / "src" / "Web.cpp"
+    if web.is_file():
+        w = leggi(web)
+        if not re.search(r'wServer\.on\(\s*"/comando"', w):
+            errori.append('Web.cpp: manca la rotta "/comando"')
+        elif "CMD_PLAYPAUSE" not in w:
+            errori.append("Web.cpp: /comando non conosce CMD_PLAYPAUSE")
+
+
 def main():
     if not FORK.is_dir():
         print("Manca il fork: ./firmware/setup-fork.sh")
@@ -200,7 +250,9 @@ def main():
     controlla_font(t)
     controlla_bersagli(t)
     controlla_contenuti(t)
+    controlla_telecomando(t)
     controlla_firmware()
+    controlla_sfoltimento()
 
     for a in avvisi:
         print(f"  nota: {a}")

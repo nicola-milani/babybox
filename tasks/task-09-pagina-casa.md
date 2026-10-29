@@ -2,24 +2,64 @@
 
 Nato dall'osservazione del 18 ottobre: la web UI di ESPuino ha 155 campi e 11
 linguette, ed è fatta per chi costruisce il box, non per chi mette a letto un
-bambino. Sei funzioni intere (LED, encoder, Bluetooth, MQTT, FTP, cuffie) sono
-mostrate anche se il nostro firmware le ha spente.
+bambino.
+
+> **Aggiornato il 29 ottobre.** La frase originale diceva che sei funzioni
+> erano spente nel firmware e mostrate lo stesso: non è più vero per due di
+> loro. **LED** (dal 18 ottobre, tolto il display) ed **encoder** (dal 25, la
+> manopola) adesso sono accesi e servono. Restano spente Bluetooth, MQTT, FTP
+> e cuffie — e quelle tre linguette ESPuino le nasconde già da sé.
 
 **Mockup già pronto e provabile:** `python3 test/webui-locale/server.py`, poi
 `http://localhost:8081/casa`. Da lì si copia struttura, testi e gesti.
 
 ## Due interventi, indipendenti
 
-### 9a · Sfoltire la web UI di ESPuino
-Far sparire dalla pagina ciò che il firmware ha spento, usando il meccanismo
-`data-visible` che ESPuino già usa per MQTT e FTP. Da 11 linguette a sei.
+### 9a · Sfoltire la web UI di ESPuino — **fatto il 29 ottobre**
+Fatto con lo stesso meccanismo `data-visible` che ESPuino usa per MQTT, FTP e
+Bluetooth, che restano nascoste da sé. Nascoste anche:
 
-### 9b · La pagina "casa"
+- **Comandi** — i comandi stanno sulla pagina casa, e i tre tasti disegnati
+  sul fronte si premono davvero;
+- **MediaHub** — funzione che questo box non usa;
+- **Aiuto** — è aiuto per chi costruisce il box, non per chi lo usa.
+
+Restano sei: Tessere, WiFi, Generale, Controllo genitori, Aggiornamenti,
+Strumenti. Nello stesso passaggio la linguetta «Statuine» è diventata
+**«Tessere»**, insieme a tutte le altre occorrenze nella traduzione.
+
+### 9b · La pagina "casa" — **fatta il 26-29 ottobre**
 Nuova pagina servita su `/`, pensata per il telefono: in alto il coperchio
 disegnato con lo stato reale (cosa suona, batteria, WiFi, ora), sotto quattro
 azioni — **nuova tessera storia**, **nuova tessera musica**, **nanna**, **carica storie** —
 e in fondo un link discreto alle impostazioni avanzate, che restano quelle di
 ESPuino.
+
+Fatto: la pagina è servita su `/` (le impostazioni complete su `/avanzate`),
+disegna il fronte verticale coi colori decisi, e prende i dati veri da un
+endpoint nuovo `/stato` — una chiamata sola ogni tre secondi, perché il box ha
+un core occupato a decodificare MP3. I tre tasti disegnati comandano il box
+tramite `/comando`, che accetta una lista chiusa di tre comandi e **rispetta il
+controllo genitori**: in fascia di riposo risponde 409, perché altrimenti la
+nanna sarebbe un suggerimento.
+
+**«Nanna» funziona davvero** (29 ottobre): i quattro tempi e «togli il blocco»
+chiamano `/genitori`, e «fino al mattino» manda `nannaMinuti: 0`, che è il
+valore che il firmware stesso documenta nel suo log.
+
+**Resta da fare di 9b:** «nuova tessera storia», «nuova tessera musica» e
+«carica storie» aprono il foglio ma dentro c'è ancora il contenuto del mockup —
+il pulsante dice «finta lettura». Vanno agganciate al flusso di associazione
+vero e all'esploratore dei file.
+
+**Tre difetti trovati provando la pagina col mouse**, che nessuna verifica
+automatica poteva vedere, e che valgono come lezione: la barra «casa / riposo /
+primo avvio» era un comando del mockup ed era rimasta nella pagina del box; il
+riquadro dello stato nella schermata di riposo mostrava dati inventati
+(«riprende alle 15:30», batteria 61 %) perché aggiornavo solo la schermata
+casa; e l'aggiornamento automatico ogni tre secondi chiamava `vai()`, che
+chiama `chiudi()` — quindi chiudeva il foglio sotto le dita, e nessun foglio
+riusciva a restare aperto.
 
 Serve anche la **prima accensione**: scelta del WiFi, nome del box, lingua,
 fuso orario, ora. ESPuino ha già la pagina dell'access point: va rivestita.

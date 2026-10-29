@@ -229,7 +229,35 @@ class Finto(SimpleHTTPRequestHandler):
     def do_POST(self):
         lunghezza = int(self.headers.get("Content-Length", 0) or 0)
         corpo = self.rfile.read(lunghezza) if lunghezza else b""
+        percorso = self.path.split("?")[0]
+        query = self.path.split("?")[1] if "?" in self.path else ""
         print(f"  POST {self.path}: {corpo[:160].decode('utf-8', 'replace')}")
+
+        # I tre tasti disegnati sulla pagina "casa": si fa finta che il box
+        # obbedisca, cosi' premendoli sul Mac si vede muovere qualcosa.
+        if percorso == "/comando":
+            s = STATO_CASA["suona"]
+            if "c=playpausa" in query:
+                s["inPausa"] = not s["inPausa"]
+            elif "c=prossimo" in query:
+                s["traccia"] = s["traccia"] % max(1, s["tracce"]) + 1
+            elif "c=dacapo" in query:
+                s["traccia"] = 1
+            self.send_response(204)
+            self.end_headers()
+            return
+
+        # "Nanna adesso" e "togli il blocco" passano da /genitori.
+        if percorso == "/genitori" and corpo:
+            try:
+                d = json.loads(corpo)
+            except ValueError:
+                d = {}
+            if d.get("annullaNanna"):
+                STATO_CASA["riposoBloccato"] = False
+            elif "nannaMinuti" in d:
+                STATO_CASA["riposoBloccato"] = True
+
         self._json({"ok": True})
 
     do_PUT = do_POST
