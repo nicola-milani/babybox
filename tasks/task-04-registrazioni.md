@@ -35,7 +35,13 @@ collega il telefono».
 >    diverso. Senza, una tessera non associata è indistinguibile da una
 >    lettura fallita, e il bambino non sa se insistere.
 >
-> **Lato firmware serve un aggancio che ESPuino non ha.** Il meccanismo c'è
+> **Aggancio fatto il 29 ottobre.** I due file si chiamano
+> `/sistema/tessera-ok.mp3` e `/sistema/tessera-sconosciuta.mp3`, si
+> accendono dalla web UI (Generale → LED, accanto al lampo verde) e hanno
+> un tempo morto di 3 secondi perché non diventino il gioco. Restano da
+> **registrare**.
+>
+> **Lato firmware serviva un aggancio che ESPuino non ha.** Il meccanismo c'è
 > già — `AudioPlayer_PlayAnnouncement()`, lo stesso che usa l'avviso di
 > batteria scarica: punta il decoder su un altro file e poi riprende da dove
 > era. Quello che manca è la chiamata al momento del riconoscimento del tag,

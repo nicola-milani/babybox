@@ -224,6 +224,25 @@ def controlla_tipo_tessera(t):
         errori.append("casa.html: non distingue una canzone da una storia")
 
 
+def controlla_dissolvenza():
+    """La dissolvenza è promessa nella web UI dal task 6: dev'essere vera."""
+    g = FORK / "src" / "ControlloGenitoriBox.cpp"
+    if not g.is_file():
+        errori.append("manca ControlloGenitoriBox.cpp")
+        return
+    t = leggi(g)
+    if "dissolvenzaFinale" not in t:
+        errori.append(
+            "ControlloGenitoriBox.cpp: non legge mai dissolvenzaFinale — la logica la "
+            "calcola, la web UI la offre, e il box non la fa"
+        )
+    if "ControlloGenitoriBox_Cyclic" not in t:
+        errori.append("ControlloGenitoriBox.cpp: senza un Cyclic la dissolvenza non può sfumare niente")
+    m = FORK / "src" / "main.cpp"
+    if m.is_file() and "ControlloGenitoriBox_Cyclic();" not in leggi(m):
+        errori.append("main.cpp: ControlloGenitoriBox_Cyclic non è chiamato nel loop")
+
+
 def controlla_backup():
     """Task 7: esportazione e importazione della configurazione."""
     web = FORK / "src" / "Web.cpp"
@@ -362,6 +381,7 @@ def main():
     controlla_tipo_tessera(t)
     controlla_primo_avvio()
     controlla_backup()
+    controlla_dissolvenza()
     controlla_firmware()
     controlla_sfoltimento()
 

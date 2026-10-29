@@ -122,6 +122,7 @@ M3 (firmware) e M4 (case) vanno in parallelo dalla settimana 2.
 | | Cosa | Serve hardware? | Quando |
 | --- | --- | --- | --- |
 | 1 | **Task 1**: manopola, tre tasti, deep sleep, taratura della batteria (la lettura del cursore non si scrive più) | sì | sett. 2 |
+| — | ~~Pagina casa, sfoltimento, primo avvio (task 9)~~ · ~~musica (task 8)~~ · ~~export/import (task 7)~~ · ~~dissolvenza~~ · ~~suono di conferma~~ | **fatti il 26–29 ottobre** | — |
 | 2 | **Pagina "casa"** dal mockup, e sfoltire la web UI di ESPuino | no | sett. 1 |
 | 2b | **Colori del LED per la nanna**: ESPuino non ha questo stato, va aggiunto | no | sett. 3 |
 | 3 | **Fuso orario in memoria** (oggi è compilato nel firmware) e primo avvio | no | sett. 1 |

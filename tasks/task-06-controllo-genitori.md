@@ -65,3 +65,21 @@ impostazioni. Rotte `/genitori` (GET e POST) in `Web.cpp`.
   spostato in memoria non volatile ed esposto nella pagina, altrimenti le fasce
   orarie di un box spostato di fuso restano sbagliate e il primo avvio non può
   chiederlo.
+
+
+## La dissolvenza, fatta il 29 ottobre
+
+Era il buco più imbarazzante del task 6: la logica pura **calcolava**
+`dissolvenzaFinale` (è una delle 47 verifiche), la web UI **offriva**
+l'impostazione in secondi, e il livello di innesto non leggeva mai quel campo.
+Il box non sfumava niente. Una promessa fatta ai genitori e non mantenuta.
+
+Ora `ControlloGenitoriBox_Cyclic()`, chiamato dal loop, guarda quanto manca
+alla fine della traccia e cala il volume linearmente negli ultimi
+`dissolvenzaSecondi`. Due cautele che contano più del calcolo:
+
+- **Il volume si rimette com'era** alla fine della storia e all'inizio della
+  successiva. Uscire dalla dissolvenza col volume a zero lascerebbe il box
+  muto per sempre, e sembrerebbe rotto.
+- **Se la durata del file è sconosciuta non si sfuma.** Meglio una storia che
+  finisce di colpo che una che si abbassa a caso.
