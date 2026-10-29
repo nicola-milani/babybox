@@ -47,10 +47,24 @@ nanna sarebbe un suggerimento.
 chiamano `/genitori`, e «fino al mattino» manda `nannaMinuti: 0`, che è il
 valore che il firmware stesso documenta nel suo log.
 
-**Resta da fare di 9b:** «nuova tessera storia», «nuova tessera musica» e
-«carica storie» aprono il foglio ma dentro c'è ancora il contenuto del mockup —
-il pulsante dice «finta lettura». Vanno agganciate al flusso di associazione
-vero e all'esploratore dei file.
+**«Nuova tessera storia» e «nuova tessera musica» funzionano** (29 ottobre),
+in tre passi: si apre il foglio, si appoggia la tessera, si sceglie la cartella
+dalla microSD. Dettagli che contano:
+
+- Il box dice quale tessera è stata appoggiata tramite `ultimaTessera` in
+  `/stato`, e la pagina la guarda ogni 700 ms **solo mentre il foglio è
+  aperto**. Si confronta con la tessera che c'era all'apertura, altrimenti si
+  «assocerebbe» quella che sta suonando in quel momento.
+- Le cartelle arrivano da `/explorer`, l'associazione si salva con
+  `POST /rfid`.
+- **I due modi non sono intercambiabili**: una storia è `AUDIOBOOK` (3) e
+  riprende da dove era rimasta, una canzone è `ALL_TRACKS_OF_DIR_SORTED` (5) e
+  riparte dall'inizio. È la differenza che il task 8 chiede.
+- Una tessera **già assegnata** viene segnalata prima di sovrascriverla:
+  riassegnarla per sbaglio cancella una storia.
+
+**Resta da fare di 9b:** «carica storie» apre il foglio ma non carica niente;
+va agganciata all'esploratore dei file.
 
 **Tre difetti trovati provando la pagina col mouse**, che nessuna verifica
 automatica poteva vedere, e che valgono come lezione: la barra «casa / riposo /

@@ -47,7 +47,16 @@ STATO_CASA = {
     "rete": {"ssid": "WiFi casa", "rssi": -58},
     "ora": {"testo": "14:32", "affidabile": True},
     "riposoBloccato": False,
+    # Quale tessera e' stata appoggiata per ultima. Sul banco si "appoggia"
+    # una tessera chiamando /finta-tessera?id=...
+    "ultimaTessera": "",
+    "ultimaTesseraNota": False,
 }
+
+# Le cartelle finte della microSD, per la scelta nell'associazione.
+ASSEGNATE = {}
+
+CARTELLE = ["Cappuccetto Rosso", "I tre porcellini", "Il brutto anatroccolo", "Ninne nanne"]
 
 # Stato finto del box: basta a far vivere l'interfaccia.
 STATO = {
@@ -190,6 +199,16 @@ class Finto(SimpleHTTPRequestHandler):
             return
         if percorso == "/avanzate":
             return self._servi_html("management.html")
+        if percorso == "/explorer":
+            return self._json([{"name": c, "dir": True} for c in CARTELLE])
+        if percorso == "/finta-tessera":
+            # Solo sul banco: fa finta che un bambino abbia appoggiato una
+            # tessera, cosi' il flusso di associazione si prova senza lettore.
+            query = self.path.split("?")[1] if "?" in self.path else ""
+            ident = query.split("id=")[-1] if "id=" in query else "04A219B7"
+            STATO_CASA["ultimaTessera"] = ident
+            STATO_CASA["ultimaTesseraNota"] = ident in ASSEGNATE
+            return self._json({"ok": True, "tessera": ident})
         if percorso.startswith("/api/") or percorso in ("/settings", "/info", "/genitori", "/stato"):
             return self._api_get(percorso)
         # La pagina "casa" ora vive nel fork (task 9b): si serve da li', cosi'
@@ -245,6 +264,17 @@ class Finto(SimpleHTTPRequestHandler):
                 s["traccia"] = 1
             self.send_response(204)
             self.end_headers()
+            return
+
+        # L'associazione di una tessera.
+        if percorso == "/rfid" and corpo:
+            try:
+                d = json.loads(corpo)
+            except ValueError:
+                d = {}
+            ASSEGNATE[d.get("id", "")] = (d.get("fileOrUrl"), d.get("playMode"))
+            print(f"  tessera {d.get('id')} -> {d.get('fileOrUrl')} (modo {d.get('playMode')})")
+            self._json({"ok": True})
             return
 
         # "Nanna adesso" e "togli il blocco" passano da /genitori.

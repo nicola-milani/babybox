@@ -168,6 +168,27 @@ def controlla_contenuti(t):
         errori.append("casa.html: manca la via d'uscita verso le impostazioni avanzate")
 
 
+def controlla_associazione(t):
+    """Le due azioni "nuova tessera" devono associare davvero."""
+    if t is None:
+        return
+    if re.search(r"finta lettura|è un mockup|e' un mockup", t, re.I):
+        errori.append("casa.html: i fogli delle tessere contengono ancora i finti del mockup")
+    for chiamata, perche in (
+        ("/explorer", "serve a scegliere la cartella sulla microSD"),
+        ("/rfid", "serve a salvare l'associazione"),
+    ):
+        if chiamata not in t:
+            errori.append(f"casa.html: non chiama {chiamata}, che {perche}")
+    # I due modi di riproduzione non sono intercambiabili: una storia riprende
+    # da dove era, una canzone riparte dall'inizio.
+    if "playMode" not in t:
+        errori.append("casa.html: non manda playMode, quindi storie e musica si comporterebbero uguale")
+    web = FORK / "src" / "Web.cpp"
+    if web.is_file() and "ultimaTessera" not in leggi(web):
+        errori.append("Web.cpp: /stato non dice quale tessera e' stata appoggiata")
+
+
 def controlla_firmware():
     ph = FORK / "processHtml.py"
     if not ph.is_file():
@@ -251,6 +272,7 @@ def main():
     controlla_bersagli(t)
     controlla_contenuti(t)
     controlla_telecomando(t)
+    controlla_associazione(t)
     controlla_firmware()
     controlla_sfoltimento()
 
