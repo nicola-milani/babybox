@@ -213,6 +213,36 @@ def controlla_caricamento(t):
         errori.append("casa.html: nessun avanzamento durante il caricamento (un MP3 da 20 MB non e' istantaneo)")
 
 
+def controlla_tipo_tessera(t):
+    """Task 8: storia e musica devono distinguersi anche nella web UI."""
+    if t is None:
+        return
+    web = FORK / "src" / "Web.cpp"
+    if web.is_file() and '"tipo"' not in leggi(web):
+        errori.append("Web.cpp: /stato non dice se sta suonando una storia o una canzone")
+    if "musica" not in t:
+        errori.append("casa.html: non distingue una canzone da una storia")
+
+
+def controlla_backup():
+    """Task 7: esportazione e importazione della configurazione."""
+    web = FORK / "src" / "Web.cpp"
+    if web.is_file():
+        w = leggi(web)
+        for rotta in ('"/esporta"', '"/importa"'):
+            if rotta not in w:
+                errori.append(f"Web.cpp: manca la rotta {rotta}")
+        if "BOX_FORMATO_ESPORTAZIONE" not in w:
+            errori.append("Web.cpp: il backup non porta un numero di formato")
+    m = HTML / "management.html"
+    if m.is_file():
+        h = leggi(m)
+        if "/esporta" not in h or "/importa" not in h:
+            errori.append("management.html: non c'e' modo di esportare o importare dalla web UI")
+        if "boxAnteprima" not in h:
+            errori.append("management.html: l'importazione non mostra cosa cambierebbe prima di applicare")
+
+
 def controlla_primo_avvio():
     """9b, seconda metà: la pagina del primo avvio."""
     ap = HTML / "accesspoint.html"
@@ -329,7 +359,9 @@ def main():
     controlla_telecomando(t)
     controlla_associazione(t)
     controlla_caricamento(t)
+    controlla_tipo_tessera(t)
     controlla_primo_avvio()
+    controlla_backup()
     controlla_firmware()
     controlla_sfoltimento()
 

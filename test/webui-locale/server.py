@@ -199,6 +199,15 @@ class Finto(SimpleHTTPRequestHandler):
             return
         if percorso == "/avanzate":
             return self._servi_html("management.html")
+        if percorso == "/esporta":
+            return self._json({
+                "formato": 1, "box": "babybox-cucina",
+                "fuso": "CET-1CEST,M3.5.0,M10.5.0/3",
+                "esportato": "29/10/2026 23:30",
+                "tessere": [{"id": k, "valore": "#/%s#0#%d#0" % (v[0], v[1])}
+                            for k, v in ASSEGNATE.items()],
+                "genitori": {"volumeMassimoNormale": 14, "giorni": [[] for _ in range(7)]},
+            })
         if percorso == "/explorer":
             return self._json([{"name": c, "dir": True} for c in CARTELLE])
         if percorso == "/finta-tessera":
@@ -264,6 +273,14 @@ class Finto(SimpleHTTPRequestHandler):
                 s["traccia"] = 1
             self.send_response(204)
             self.end_headers()
+            return
+
+        if percorso == "/importa":
+            try:
+                d = json.loads(corpo)
+            except ValueError:
+                d = {}
+            self._json({"tessere": len(d.get("tessere", []))})
             return
 
         # L'associazione di una tessera.
