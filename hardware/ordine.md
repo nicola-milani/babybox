@@ -153,18 +153,13 @@ Col filamento regalato il principio «sotto 60 € per box» è **vicino ma non
 raggiunto**: mancano una ventina di euro, e i pezzi più cari sono quelli su cui
 non si risparmia — la scheda, il lettore NFC e la cella.
 
-Numeri ricalcolati voce per voce da `bom.csv` il 25 ottobre: erano in giro
-quattro totali diversi in tre documenti. **Questa tabella è l'unica buona**,
-gli altri file la citano. Il massimo della forbice suppone di comprare anche
-il PLA (C3), che probabilmente hai già, e l'opzione più cara ovunque.
+I numeri non si scrivono più a mano: li ricalcola `test/verifica-distinta.py`
+da `bom.csv` e controlla che i tre documenti dicano la stessa cosa. Erano
+arrivati a essere quattro totali diversi per lo stesso ordine. Il massimo
+della forbice suppone l'opzione più cara ovunque.
 
-**Quanto costa un box**, cioè i soli pezzi che ci finiscono dentro, confezioni
-spalmate: **70–110 €**. Il principio scritto a inizio progetto diceva «sotto
-60 € per box» e **non è rispettato** — va rivisto il principio o tolto
-qualcosa.
-
-Comprando tutto su Amazon erano 190–245 €: si risparmiano **45–55 €** senza
-mettere la data in mano alla dogana.
+Comprando tutto su Amazon invece che su AliExpress si spenderebbero 40–55 €
+in più, con in cambio 48 ore invece di una settimana.
 
 ## Attrezzi che servono davvero
 
