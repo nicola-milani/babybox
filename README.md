@@ -5,7 +5,7 @@ Box audio per bambini dai 2 anni, open source e a batteria. Si appoggia nello **
 **Forma:** box verticale **100 × 40 × 140 mm**, angoli morbidi, tre tasti e una manopola a scatti → [`docs/forma-del-box.md`](docs/forma-del-box.md).
 
 - **Firmware:** fork di [ESPuino](https://github.com/biologist79/ESPuino) (PlatformIO) su ESP32-S3 N16R8, con controllo genitori e italiano.
-- **Hardware:** PN5180, MAX98357A, DS3231, cella 18650 sostituibile con ricarica USB-C. Nessuno schermo: lo stato si legge dalla web UI. Costo dei pezzi che finiscono in un box: 70–110 €.
+- **Hardware:** PN5180, MAX98357A, DS3231, cella 18650 sostituibile con ricarica USB-C. Nessuno schermo: lo stato si legge dalla web UI. Costo dei pezzi che finiscono in un box: 65–105 € (il filamento è stato regalato).
 - **Gestione:** web UI da browser su `nomebox.local`, nessuna app.
 - **Case, cappucci dei tasti e portatessere:** stampati in 3D, sorgenti parametrici nel repository. Le tessere si comprano già fatte, storie e musica allo stesso modo.
 

@@ -26,8 +26,8 @@ B15,box,Viti di sicurezza,Torx pin o triwing M2.5x8,4,conf. da 20,3-5,AliExpress
 B16,box,Orologio,Modulo RTC DS3231 con pila CR2032,1,1,2,AliExpress,Senza di lui un box riacceso lontano dal WiFi parte con l'ora non attendibile e il controllo genitori applica la regola piu' restrittiva
 B17,riserva,Lettore NFC dalla Cina,PN5180 NFC module ISO15693 con antenna,0,1,5-8,AliExpress,Secondo PN5180 a meta' prezzo come scorta. Arriva tardi: si prende solo se si vuole il ricambio
 B18,box,Altoparlante,4 ohm 3W diametro 40 mm ULTRASOTTILE spessore 5-6 mm,1,1,3-6,AliExpress,E' QUESTO il pezzo buono. Limite 10 mm: non per ingombro - la batteria sta sotto la cassa non dietro - ma per lasciare volume alla camera chiusa
-C1,box,Filamento PETG,PETG bianco per scocca fondo cappucci e portatessere,~190 g,1 kg,25,negozio o Amazon,Dalla Cina non conviene: pesa e la spedizione si mangia il risparmio
-C3,box,Filamento PLA,PLA per provino NFC e calibro,~30 g,se gia in casa,0-20,,Non critico: va bene qualsiasi avanzo
+C1,box,Filamento PETG,PETG bianco per scocca fondo cappucci e portatessere,~190 g,gia' in casa,0,regalato,Passato da un amico il 31 ottobre: non si paga. Un box ne usa ~190 g - scocca fondo quattro cappucci e portatessere
+C3,box,Filamento PLA,PLA per provino NFC e calibro,~30 g,gia' in casa,0,regalato,Passato insieme al PETG: non si paga
 B2,fuori,Tag per i dischi,NTAG213 adesivi 25 mm,0,0,0,,Eliminato il 26 ottobre coi dischi stampati: la musica sta su tessere CR80 che il tag ce l'hanno gia' dentro
 C2,fuori,Filamento TPU,TPU 95A,0,0,0,,Eliminato il 25 ottobre: gli angoli raccordati in PETG fanno il lavoro dei paracolpi
 C4,fuori,Portatessere,Pezzo stampato - nessun acquisto,0,0,0,,Non e' un acquisto: si stampa col PETG di C1. Resta qui perche' non si pensi che manchi

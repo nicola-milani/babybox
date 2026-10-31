@@ -229,8 +229,8 @@ risparmio.
 | --- | --- |
 | A · Amazon | 65–95 € |
 | B · AliExpress | 40–68 € |
-| C · filamento | 25–45 € |
-| **Tutto** | **118–202 €** |
+| C · filamento | 0 € (passato) |
+| **Tutto** | **93–157 €** |
 
 ## Appena arriva la parte A
 

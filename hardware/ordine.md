@@ -118,11 +118,14 @@ per 8–14 € invece che per 4–7.
 Il filamento dalla Cina non conviene: pesa, e il risparmio se lo mangia la
 spedizione.
 
-- **C1 — PETG bianco, 1 kg** (~25 €). Un box ne usa circa **190 g**: scocca,
-  fondo, i quattro cappucci e il portatessere. Un chilo fa cinque box, quindi
-  dei 25 € in un singolo dispositivo ne finiscono **meno di cinque**.
-- **C3 — PLA** per provino NFC e calibro (~30 g): va bene qualsiasi avanzo.
-  Se non ne hai in casa, 0–20 €.
+**Il filamento non si compra: ce l'hanno passato** (31 ottobre). Resta in
+distinta perché il box è fatto anche di quello, ma a costo zero.
+
+- **C1 — PETG bianco.** Un box ne usa circa **190 g**: scocca, fondo, i quattro
+  cappucci e il portatessere. Un chilo fa cinque box.
+- **C3 — PLA** per provino NFC e calibro, ~30 g.
+
+Restano da comprare solo stagno, flussante e termorestringente, se non ci sono.
 - ~~**C2 — TPU 95A**~~ **non serve più** (25 ottobre): gli angoli del box
   verticale sono ampiamente raccordati in PETG e fanno il lavoro dei
   paracolpi. **−15 €.**
@@ -136,19 +139,19 @@ spedizione.
 | --- | --- |
 | A · Amazon, il necessario | 55–90 € |
 | B · AliExpress, il necessario | 38–67 € |
-| C · filamento | 25–45 € |
-| **Totale per un solo dispositivo** | **118–202 €** |
-| Con le tre riserve (A2b, A10, B17) | 137–230 € |
+| C · filamento | **0 €** — passato da un amico |
+| **Totale per un solo dispositivo** | **93–157 €** |
+| Con le tre riserve (A2b, A10, B17) | 112–185 € |
 
-**Due numeri diversi, e vanno tenuti separati.** I 118–202 € sono quanto
-**spendi** per costruire il primo box, confezioni comprese: il chilo di PETG,
-i venti microinterruttori, le dieci tessere, i cinque TP4056. Quello che
-finisce **dentro** un box vale circa **70–110 €**, ed è il numero che conta
-se un giorno se ne fa un secondo — per quello servirebbero solo i pezzi
-singoli, non le confezioni.
+**Due numeri diversi, e vanno tenuti separati.** I 93–157 € sono quanto
+**spendi** per costruire il primo box, confezioni comprese: i venti
+microinterruttori, le dieci tessere, i cinque TP4056, i cinque LDO. Quello che
+finisce **dentro** un box vale circa **65–105 €**, ed è il numero che conta se
+un giorno se ne fa un secondo — per quello servirebbero solo i pezzi singoli.
 
-Il principio scritto a inizio progetto diceva «sotto 60 € per box»: **non è
-rispettato in nessuna delle due letture**, e va rivisto o va tolto qualcosa.
+Col filamento regalato il principio «sotto 60 € per box» è **vicino ma non
+raggiunto**: mancano una ventina di euro, e i pezzi più cari sono quelli su cui
+non si risparmia — la scheda, il lettore NFC e la cella.
 
 Numeri ricalcolati voce per voce da `bom.csv` il 25 ottobre: erano in giro
 quattro totali diversi in tre documenti. **Questa tabella è l'unica buona**,

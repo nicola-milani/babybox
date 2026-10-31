@@ -11,7 +11,7 @@ Forma e misure: [`forma-del-box.md`](forma-del-box.md) — box verticale 100 × 
 Le tessere stanno in un **portatessere esterno** stampato: la collezione resta in vista e il bambino sceglie guardando.
 
 Principi:
-- **Componenti comuni ed economici** (Amazon, AliExpress, negozi di elettronica). Il principio diceva «sotto 60 € per box»: **il conto vero al 25 ottobre è 70–110 €** e il principio non è rispettato — va rivisto o va tolto qualcosa.
+- **Componenti comuni ed economici** (Amazon, AliExpress, negozi di elettronica). Il principio diceva «sotto 60 € per box»: **il conto vero al 31 ottobre è 65–105 €** per box, col filamento regalato: il principio non è ancora rispettato, ma per una ventina di euro.
 - **Batteria 18650 sostituibile con ricarica USB-C**, livello di carica visibile, almeno 10 ore di ascolto.
 - **Gestione via WiFi** da browser: caricamento audio e associazione tag, senza app.
 - **Case, cappucci dei tasti e portatessere stampati in 3D**, adatti dai 2 anni: nessuna parte piccola staccabile, comandi grandi, volume massimo limitato da firmware.
