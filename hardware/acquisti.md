@@ -167,7 +167,7 @@ quella su cui sono disegnate le culle.
 Va bene anche un pezzo di striscia tagliato a un LED. Serve alla misura di
 M2, che chiede il deep sleep **col LED alimentato**.
 
-**Totale A: 67–110 €.**
+**Totale A, il necessario: 55–90 €.**
 
 ---
 
@@ -206,7 +206,7 @@ Attenzione su tre voci:
 - **B6** niente moduli con **AMS1117 + 74LVC125**: sono per 5 V e rovinano
   i livelli dell'ESP32.
 
-**Totale B: 43–75 €.**
+**Totale B, il necessario: 38–67 €.**
 
 ---
 
@@ -230,7 +230,7 @@ risparmio.
 | A · Amazon | 65–95 € |
 | B · AliExpress | 40–68 € |
 | C · filamento | 25–45 € |
-| **Tutto** | **135–230 €** |
+| **Tutto** | **118–202 €** |
 
 ## Appena arriva la parte A
 

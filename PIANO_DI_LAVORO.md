@@ -68,7 +68,7 @@ il firmware della settimana 1 è slittato.
 
 ### Non fatto, e blocca tutto
 
-- [ ] **Ordinare i componenti — in ritardo di cinque giorni** (`hardware/ordine.md`). Lista per **un pezzo solo**, divisa per conseguenza del guasto: nove voci su Amazon (percorso critico delle settimane 1–2, più batteria e microSD dove il rischio è sicurezza e dati), il resto su AliExpress filtrando i venditori con magazzino in Europa. **139–236 € in tutto**, filamento compreso, ricalcolato voce per voce il 25 ottobre. La lista non dipende dalla scelta fra cubo e console: ferrite e TPU sono gli unici pezzi della sola console
+- [ ] **Ordinare i componenti — in ritardo di cinque giorni** (`hardware/ordine.md`). Lista per **un pezzo solo**, divisa per conseguenza del guasto: nove voci su Amazon (percorso critico delle settimane 1–2, più batteria e microSD dove il rischio è sicurezza e dati), il resto su AliExpress filtrando i venditori con magazzino in Europa. **118–202 € in tutto** per il primo box, confezioni comprese; 137–230 € se si prendono anche le tre riserve. La lista non dipende dalla scelta fra cubo e console: ferrite e TPU sono gli unici pezzi della sola console
 - [ ] Stampare provino NFC e calibro parti piccole
 - [ ] Confermare l'elenco delle 5 storie e 3 canzoni
 - [ ] Installare l'estensione PlatformIO in VS Code (per compilare senza riga di comando)

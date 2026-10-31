@@ -1,31 +1,33 @@
-rif,componente,modello_consigliato,qta_per_box,qta_da_ordinare,prezzo_indicativo_eur,fornitore,note
-A1,Microcontrollore,ESP32-S3-DevKitC-1 N16R8 (16MB flash 8MB PSRAM octal),1,1,12-20,Amazon,Se e' morto o e' la sigla sbagliata non parte niente; verificare N16R8 e PSRAM octal
-A2,Lettore NFC,PN5180 SPI con antenna sul PCB,1,1,9-14,Amazon,Il pezzo piu' incerto: va provato in settimana 1 perche' il piano B (RC522) si decide in settimana 2. Case disegnato su 58x47x8
-A3,Batteria,18650 Samsung 35E (3500) o 30Q (3000) o 29E (2900) nuova - non reclaimed,1,1,4-14,nkon.nl o Amazon,Cella nuda da mettere nel portabatteria, non un pacco precablato. Con il carico su OUT+/OUT- del TP4056 la protezione c'e' comunque; protetta e' cintura e bretelle. Non si compra in Cina
-A4,MicroSD,32 GB classe 10,1,1,6-9,Amazon,Le contraffatte dichiarano 32 GB e ne hanno 8; formattare FAT32
-A5,Altoparlante,4 ohm 3W diametro 40 mm altezza max 6 mm,1,1,6-10,Amazon,Spessore max 10 (meglio 5-6): non per ingombro - la batteria sta sotto la cassa, non dietro - ma per lasciare volume alla camera chiusa. Riserva da 48 ore; il pezzo buono e' B18. Misurare appena arriva
-A6,Amplificatore,MAX98357A I2S 3W,1,1,6-10,Amazon,Senza non si sente niente in settimana 1; alimentato da VBAT non da 3V3
-A7,Regolatore 3.3V,ME6211C33 o AP2112K-3.3 (500-600 mA),1,conf. da 5,5-8,Amazon,Serve a M2: il deep sleep sotto 1 mA non si misura sulla DevKit alimentata da USB. Evitare AMS1117 e HT7333
-A8,Portabatteria,Supporto 18650 contatti a molla,1,conf. da 2-5,5-7,Amazon,Serve al test di autonomia della settimana 2; alla cella non si salda mai direttamente. Culle disegnate su 24x78x20
-A9,LED di stato,WS2812B singolo su breakout o striscia da tagliare,1,1,6-8,Amazon,M2 chiede il deep sleep col LED alimentato: senza non vale la misura. Alimentato da GPIO
-B1,Tessere,Carte PVC CR80 con NTAG213 (85.6x54),1 per storia o canzone,10,4-7,AliExpress,Dal 25 ottobre valgono sia per le storie sia per la musica: 5 storie + 3 canzoni = 8, dieci bastano. Se si vuole un paracadute sui tempi si prendono su Amazon a 8-14
-B2,Tag per i dischi,NON SERVE PIU,0,0,0,,Eliminato il 25 ottobre insieme ai dischi stampati: la musica sta su tessere CR80 che il tag ce l hanno gia dentro. Risparmiati 4-6 euro
-B3,Modulo carica,TP4056 USB-C 6 pin con protezione DW01,1,conf. da 5,2-4,AliExpress,USB-C non micro-USB; la versione a 6 pin ha la protezione
-B4,Manopola volume,Encoder rotativo EC11 **con scatti** (detent) albero 15-20 mm,1,conf. da 5,2-4,AliExpress,Sostituisce il potenziometro a slitta (25 ottobre): ESPuino legge nativamente un encoder, il cursore no. Cappuccio stampato da noi. Deve avere i detent, non liscio
-B5,Tasti,Microinterruttori tattili 12 x 12 mm bassa forza,3,conf. da 20,2-4,AliExpress,Niente arcade (25 ottobre): la flangia da 28-35 mm era cio che impediva di scendere a 100 mm di larghezza. Cappucci stampati da noi (gonna di guida); foro = diametro cappuccio + 0.5. I 6x6 hanno 0.25 mm di corsa: troppo poco per un bambino
-B6,Lettore microSD,Modulo microSD 3.3V nativo o portacard nudo,1,conf. da 5,2-3,AliExpress,NON i moduli con AMS1117 + 74LVC125 (sono per 5V)
-B7,Interruttore,Slitta da pannello SS12D00,1,conf. da 10,1-3,AliExpress,Interruttore da viaggio: incassato sul retro, cablato su OUT+ del TP4056 cosi il box si carica anche spento
-B8,Ferrite schermante,Foglio di ferrite flessibile adesivo 60x60 mm sp. 0.3-0.5 mm,1,1,2-4,AliExpress,Serve: dietro l'antenna passa la culla della 18650 (sovrapposizione di ~9 mm) e il barattolo metallico della cella assorbe il campo. Va fra il PN5180 e l'interno, ritagliato 5-10 mm piu' grande della spira per lato. Il motivo del 18 ottobre (non leggere le tessere riposte dentro) e' decaduto; questo l'ha sostituito
-B9,Tasto genitori,Micropulsante 6x6 mm,1,conf. da 20,1-2,AliExpress,Incassato in un pozzetto da 6 mm
-B10,Passivi,100k 1% / 100 nF / 10 uF / 220 uF / 10k,1 set,kit,3-5,AliExpress,Partitore batteria pull-up SD e condensatori di serbatoio
-B11,Basetta,Millefori 70x90 mm doppia faccia,1,conf. da 5,2-4,AliExpress,L'interno del box verticale (100x40x140) ne ospita una da 70x90 abbondante
-B12,Minuteria,Inserti a caldo M2.5 e viti M2.5,1 set,kit,4-6,AliExpress,Servono dalla settimana 3
-B13,Cablaggio,Cavetto siliconico 26 AWG e connettori JST-XH,1 set,kit,3-5,AliExpress,
-B14,Varie,Rete anti-polvere e biadesivo 3M VHB,1 set,1,2-3,AliExpress,Rete dietro la griglia dell'altoparlante
-B15,Viti di sicurezza,Torx pin o triwing M2.5x8,4,conf. da 20,3-5,AliExpress,Se tardano si usano le M2.5 del kit B12
-B16,Orologio,Modulo RTC DS3231,1,1,2,AliExpress,Opzionale: ESPuino usa l'RTC interno via NTP
-C1,Filamento,PETG bianco per il case,~150 g,1 kg,25,negozio o Amazon,Dalla Cina non conviene: pesa e la spedizione si mangia il risparmio
-B18,Altoparlante ultrasottile,4 ohm 3W diametro 40 mm spessore 5-6 mm,1,1,3-6,AliExpress,E QUESTO il pezzo buono: su Amazon i D40 sono alti 18-20 mm. A5 resta come riserva. Era citato in ordine.md ma non aveva una riga: rischiava di non essere ordinato
-C2,Filamento TPU,TPU 95A,0,0,0,,NON SERVE PIU dal 25 ottobre: gli angoli ampiamente raccordati in PETG fanno il lavoro dei paracolpi. Risparmiati 15 euro
-C3,Filamento PLA,PLA per provino NFC e calibro,~30 g,se gia in casa,0-20,,Non critico: va bene qualsiasi avanzo. I dischi non si stampano piu dal 25 ottobre
-C4,Portatessere,Portatessere esterno stampato in PETG,1,~40 g,0,,Nuovo dal 25 ottobre: le tessere stanno fuori dal box. NON va attaccato al retro del box, finirebbe sopra l antenna del lettore
+rif,tipo,componente,modello_consigliato,qta_per_box,qta_da_ordinare,prezzo_indicativo_eur,fornitore,note
+A1,box,Microcontrollore,ESP32-S3-DevKitC-1 N16R8 (16MB flash 8MB PSRAM octal),1,1,12-20,Amazon,Verificare la sigla N16R8 e la PSRAM octal: con N8R2 o N8R8 la build non parte
+A2,box,Lettore NFC,PN5180 SPI con antenna sul PCB,1,1,9-14,Amazon,Il pezzo piu' incerto del progetto. Ingombro 58x47x8 dietro lo scanso. Va provato per primo
+A2b,riserva,Lettore NFC di scorta,RC522 RFID 13.56 MHz (MFRC522),0,1,8-10,Amazon,Piano B. Legge le stesse tessere e si sceglie dalla web UI ma NON ha l'LPCD: col solo RC522 il box non si sveglia all'appoggio e il bambino deve premere un tasto
+A3,box,Batteria,18650 Samsung 35E (3500) o 30Q (3000) nuova - non reclaimed,1,1,6-14,nkon.nl o Amazon,Cella nuda per il portabatteria. Non si compra in Cina: le celle sfuse spesso non partono e il mercato e' pieno di riciclate rimarchiate
+A4,box,MicroSD,32 GB classe 10,1,1,6-9,Amazon,Le contraffatte dichiarano 32 GB e ne hanno 8. Formattare FAT32 e riempirla al computer PRIMA di chiudere il case: dentro il box non si raggiunge
+A6,box,Amplificatore,MAX98357A I2S 3W,1,1,6-10,Amazon,Alimentato da VBAT non da 3V3
+A7,box,Regolatore 3.3V,ME6211C33 o AP2112K-3.3 (500-600 mA),1,conf. da 5,5-8,Amazon,Serve a M2: il deep sleep sotto 1 mA non si misura sulla DevKit alimentata da USB. Evitare AMS1117 (caduta 1.1 V) e HT7333 (250 mA)
+A8,box,Portabatteria,Supporto 18650 contatti a molla,1,conf. da 2-5,5-7,Amazon,24x78x20: montato in piedi la sua profondita' e' 20. Alla cella non si salda mai direttamente
+A9,box,LED di stato,WS2812B singolo su breakout,1,1,6-8,Amazon,Alimentato da GPIO: un WS2812 assorbe ~1 mA anche spento e il deep sleep deve stare sotto il milliampere
+A10,riserva,Altoparlante di scorta,4 ohm 3W diametro 40 mm,0,1,6-10,Amazon,Assicurazione da 48 ore sul pezzo del percorso critico. Il pezzo buono e' B18: su Amazon i D40 sono alti 18-20 mm
+B1,box,Tessere,Carte PVC CR80 con NTAG213 (85.6x54),8,10,4-7,AliExpress,Valgono sia per le storie sia per la musica: cambia solo il disegno. 5 storie + 3 canzoni = 8
+B3,box,Modulo carica,TP4056 USB-C 6 pin con protezione DW01,1,conf. da 5,2-4,AliExpress,USB-C non micro-USB; la versione a 6 pin ha la protezione. Il carico esce da OUT+/OUT-
+B4,box,Manopola volume,Encoder rotativo EC11 con scatti (detent) albero 6 mm fresatura a D,1,conf. da 5,2-4,AliExpress,Deve avere i detent non liscio: ogni scatto un passo di volume. Il cappuccio lo stampiamo noi
+B5,box,Tasti,Microinterruttori tattili 12 x 12 mm bassa forza,3,conf. da 20,2-4,AliExpress,Niente arcade: la flangia da 28-35 mm impediva di scendere a 100 mm di larghezza. I 6x6 hanno 0.25 mm di corsa - troppo poco perche' un bambino senta di aver premuto
+B6,box,Lettore microSD,Modulo microSD 3.3V nativo o portacard nudo,1,conf. da 5,2-3,AliExpress,NON i moduli con AMS1117 + 74LVC125 (sono per 5V)
+B7,box,Interruttore,Slitta da pannello SS12D00,1,conf. da 10,1-3,AliExpress,Interruttore da viaggio sul retro cablato su OUT+ del TP4056: il box si carica anche spento
+B8,box,Ferrite schermante,Foglio di ferrite flessibile adesivo 60x60 mm sp. 0.3-0.5 mm,1,1,2-4,AliExpress,Dietro l'antenna passa la culla della 18650 (~9 mm di sovrapposizione) e il barattolo metallico della cella assorbe il campo. Ritagliare 5-10 mm piu' grande della spira per lato
+B9,box,Tasto genitori,Micropulsante 6x6 mm,1,conf. da 20,1-2,AliExpress,Incassato in un pozzetto da 6 mm sul retro: ci arriva il polpastrello di un adulto
+B10,box,Passivi,100k 1% / 100 nF / 10 uF / 220 uF / 10k,1 set,kit,3-5,AliExpress,Partitore batteria pull-up SD e condensatori di serbatoio
+B11,box,Basette,Millefori doppia faccia 50x70 e 30x70,2,conf. da 5,2-4,AliExpress,NON una 70x90: nel box verticale non entra in nessun orientamento. DevKit su strip femmina piu' due basette piccole
+B12,box,Minuteria,Inserti a caldo M2.5 viti M2.5 e grani M3,1 set,kit,4-6,AliExpress,I grani M3 servono a fermare il cappuccio della manopola sull'albero
+B13,box,Cablaggio,Cavetto siliconico 26 AWG e connettori JST-XH,1 set,kit,3-5,AliExpress,Coppia intrecciata per l'altoparlante lontana dai fili della manopola
+B14,box,Varie,Rete anti-polvere e biadesivo 3M VHB,1 set,1,2-3,AliExpress,Rete dietro la griglia dell'altoparlante
+B15,box,Viti di sicurezza,Torx pin o triwing M2.5x8,4,conf. da 20,3-5,AliExpress,Un bambino non le apre. Sono anche la via d'ingresso se l'OTA fallisce: la chiave va tenuta col cavo di ricarica
+B16,box,Orologio,Modulo RTC DS3231 con pila CR2032,1,1,2,AliExpress,Senza di lui un box riacceso lontano dal WiFi parte con l'ora non attendibile e il controllo genitori applica la regola piu' restrittiva
+B17,riserva,Lettore NFC dalla Cina,PN5180 NFC module ISO15693 con antenna,0,1,5-8,AliExpress,Secondo PN5180 a meta' prezzo come scorta. Arriva tardi: si prende solo se si vuole il ricambio
+B18,box,Altoparlante,4 ohm 3W diametro 40 mm ULTRASOTTILE spessore 5-6 mm,1,1,3-6,AliExpress,E' QUESTO il pezzo buono. Limite 10 mm: non per ingombro - la batteria sta sotto la cassa non dietro - ma per lasciare volume alla camera chiusa
+C1,box,Filamento PETG,PETG bianco per scocca fondo cappucci e portatessere,~190 g,1 kg,25,negozio o Amazon,Dalla Cina non conviene: pesa e la spedizione si mangia il risparmio
+C3,box,Filamento PLA,PLA per provino NFC e calibro,~30 g,se gia in casa,0-20,,Non critico: va bene qualsiasi avanzo
+B2,fuori,Tag per i dischi,NTAG213 adesivi 25 mm,0,0,0,,Eliminato il 26 ottobre coi dischi stampati: la musica sta su tessere CR80 che il tag ce l'hanno gia' dentro
+C2,fuori,Filamento TPU,TPU 95A,0,0,0,,Eliminato il 25 ottobre: gli angoli raccordati in PETG fanno il lavoro dei paracolpi
+C4,fuori,Portatessere,Pezzo stampato - nessun acquisto,0,0,0,,Non e' un acquisto: si stampa col PETG di C1. Resta qui perche' non si pensi che manchi
