@@ -22,6 +22,10 @@ Controlla:
  4. **I totali dei documenti coincidono con la somma vera** delle righe.
  5. Le righe superate (quantita' 0) lo dicono nelle note, cosi' chi
     legge sa che non e' una dimenticanza.
+ 6. **Ogni riga della distinta e' citata nel manuale di assemblaggio.**
+    Il manuale e' la controprova dell'ordine: un pezzo che nessun passo
+    nomina e' un pezzo di cui nessuno sa cosa fare, e uno che il manuale
+    nomina senza avere una riga non arriva.
 
 Esce con codice 1 se qualcosa non va.
 """
@@ -136,6 +140,30 @@ def controlla_ordine(righe):
     return t
 
 
+def controlla_manuale(righe):
+    """Il manuale e' la controprova dell'ordine: deve nominare ogni pezzo.
+
+    Serve nei due versi. Una riga che nessun passo nomina e' un pezzo
+    comprato senza sapere dove va; un riferimento nel manuale che in
+    distinta non esiste e' un pezzo che al montaggio non ci sara'.
+    """
+    manuale = RADICE / "docs" / "manuale-assemblaggio.md"
+    if not manuale.is_file():
+        errori.append("manca docs/manuale-assemblaggio.md")
+        return
+    t = leggi(manuale)
+    sigle_distinta = {r["rif"] for r in righe}
+    citate = set(re.findall(r"`([ABC]\d{1,2}[a-z]?)`", t))
+    for s in sorted(citate - sigle_distinta):
+        errori.append(f"il manuale cita {s}, che in bom.csv non esiste")
+    for r in righe:
+        if r["rif"] not in citate and r.get("tipo") in ("box", "riserva"):
+            errori.append(
+                f"bom.csv ha {r['rif']} ({r['componente']}) ma nessun passo "
+                f"del manuale di assemblaggio lo nomina"
+            )
+
+
 def somma(righe, tipi):
     lo = hi = 0
     for r in righe:
@@ -196,6 +224,7 @@ def main():
     controlla_superate(righe)
     controlla_pinout(righe)
     testo_ordine = controlla_ordine(righe)
+    controlla_manuale(righe)
     controlla_totali(righe, testo_ordine)
 
     for a in avvisi:
