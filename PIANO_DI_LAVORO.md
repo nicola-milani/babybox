@@ -1,7 +1,8 @@
 # Piano di lavoro — consegna venerdì 20 novembre 2026
 
-Partenza: sabato 17 ottobre 2026. Aggiornato **sabato 25 ottobre**: mancano
-**26 giorni**. L'ordine, previsto per martedì 20, **non è ancora partito**.
+Partenza: sabato 17 ottobre 2026. Aggiornato **sabato 31 ottobre**: mancano
+**20 giorni**. L'ordine, previsto per martedì 20 ottobre, **non è ancora
+partito**: undici giorni di ritardo.
 
 ## Cosa significa "pronto" il 20 novembre
 
@@ -27,6 +28,19 @@ La settimana 1 non ha prodotto il firmware che era in programma: ha prodotto un
 grandezza naturale sullo schermo. Non è tempo perso — è il genere di scoperta
 che a case stampato costa dieci volte tanto — ma va contato per quello che è:
 il firmware della settimana 1 è slittato.
+
+La settimana 1b (26 ott–1 nov) quel firmware l'ha recuperato, e ha preso anche
+quello di dopo. In due serate — 26 e 29 ottobre — sono chiusi **task 9**
+(pagina casa, sfoltimento, prima accensione, fuso orario in memoria),
+**task 8** (tessere della musica), **task 7** (export/import), **task 5**
+(allineamento) e la **dissolvenza**: cioè il firmware che era in calendario
+per le settimane 3 e 4. Il 31 ottobre la **distinta** è stata rifatta per un
+solo dispositivo, con una verifica che ricalcola i totali da `bom.csv`.
+
+Due cose però non sono state fatte, e vanno dette: **l'ordine** — sempre lui —
+e il **simulatore del box**, che era il lavoro firmware previsto per la 1b.
+Del simulatore esiste solo la specifica; al suo posto è stato scritto il
+firmware vero. Se serve ancora è una decisione aperta, più sotto.
 
 ### Deciso il 25 ottobre
 
@@ -54,13 +68,13 @@ il firmware della settimana 1 è slittato.
 | Firmware | **Compila** per ESP32-S3 N16R8: RAM 15,4 %, flash 46,7 %, zero avvisi |
 | Task 3 · italiano | **Finito** (era previsto per la settimana 1): 0 etichette non tradotte su 2426 |
 | Task 6 · controllo genitori | **Software finito** (era previsto per la settimana 3): logica con 47 verifiche, innesto nel firmware, pagina web. Manca la prova sul box |
-| Modelli 3D | 18 STL erano pronti il 18 ottobre. Il 25 la forma è cambiata: **di quelli restano buoni solo disco, provino NFC e calibro**; scocca, fondo, raccoglitori e console sono da rimodellare |
+| Modelli 3D | 18 STL erano pronti il 18 ottobre. Il 25 la forma è cambiata: **di quelli restano buoni solo provino NFC e calibro** — il disco è uscito coi dischi stampati; scocca, fondo, raccoglitori e console sono da rimodellare, e al 31 ottobre nessuno di loro è stato ancora rifatto |
 | Console v2 | **Completa e alla pari col cubo** (18 ott, sera): sostegni interni, sede della ferrite, paracolpi in TPU, interruttore e tasto genitori sul retro, porticina USB sua, carta che entra tutta con la tacca di estrazione. `verifica-ingombri.py` confronta 21 volumi e dà zero collisioni |
 | Progetto elettrico | Lista d'ordine, schema di cablaggio, pinout chiuso |
 | Banco di prova | Verifiche che girano sul Mac in un secondo; web UI navigabile senza hardware |
 | Mockup | Pagina "casa" per i genitori, provabile dal telefono |
 | Display | **Tolto** (18 ott): −12/18 € per box, −1 settimana di lavoro, +6 GPIO liberi, fronte del case chiuso |
-| Carte | **Statuine → carte CR80 comprate** (18 ott): niente stampa, niente pausa M600, niente tag da incollare. Vassoio del coperchio rifatto rettangolare, 88 × 62, accetta carta e disco |
+| Carte | **Statuine → carte CR80 comprate** (18 ott): niente stampa, niente pausa M600, niente tag da incollare. ~~Vassoio del coperchio rettangolare 88 × 62~~: superato il 25 ottobre, col coperchio e col disco |
 | Retro | microSD **dentro** il case; fuori resta la USB-C dietro una **porticina scorrevole** che non si sfila |
 | ~~Raccoglitori~~ | Superati il 25 ottobre: le tessere stanno in un **portatessere esterno**, staccato dal box e non agganciato al retro (ci finirebbe sopra l'antenna) |
 | LED di stato | **Un WS2812** dietro una finestrella da 0,8 mm: batteria, WiFi, modo. ESPuino lo pilota già; alimentato da GPIO per non rovinare il deep sleep |
@@ -68,23 +82,24 @@ il firmware della settimana 1 è slittato.
 
 ### Non fatto, e blocca tutto
 
-- [ ] **Ordinare i componenti — in ritardo di cinque giorni** (`hardware/ordine.md`). Lista per **un pezzo solo**, divisa per conseguenza del guasto: nove voci su Amazon (percorso critico delle settimane 1–2, più batteria e microSD dove il rischio è sicurezza e dati), il resto su AliExpress filtrando i venditori con magazzino in Europa. **93–157 € in tutto** per il primo box, confezioni comprese; 112–185 € con le tre riserve. Il filamento non si paga: è stato regalato. La lista non dipende dalla scelta fra cubo e console: ferrite e TPU sono gli unici pezzi della sola console
+- [ ] **Ordinare i componenti — in ritardo di undici giorni** (`hardware/ordine.md`). Lista per **un pezzo solo**, divisa per conseguenza del guasto: nove voci su Amazon (percorso critico della settimana 2, più batteria e microSD dove il rischio è sicurezza e dati), il resto su AliExpress filtrando i venditori con magazzino in Europa. **93–157 € in tutto** per il primo box, confezioni comprese; 112–185 € con le tre riserve. Il filamento non si paga: è stato regalato. La lista non dipende dalla scelta fra cubo e console: ferrite e TPU sono gli unici pezzi della sola console
 - [ ] Stampare provino NFC e calibro parti piccole
 - [ ] Confermare l'elenco delle 5 storie e 3 canzoni
 - [ ] Installare l'estensione PlatformIO in VS Code (per compilare senza riga di comando)
 
 ## Il rischio principale: l'ordine non è ancora partito
 
-Era il rischio numero uno del piano e **si è avverato**. Oggi, 25 ottobre, è in
-ritardo di cinque giorni sulla data prevista, e ogni giorno in più si somma
-direttamente alla fine.
+Era il rischio numero uno del piano e **si è avverato**. Oggi, 31 ottobre, è in
+ritardo di undici giorni sulla data prevista, e ogni giorno in più si somma
+direttamente alla fine. Alla consegna mancano venti giorni.
 
-- **Amazon** (parte A: scheda, lettore, batteria, microSD, altoparlante, amplificatore, regolatore, portabatteria, LED): ordinando lunedì 19 arrivano **mercoledì 21 o giovedì 22**. Con questi soli si fanno tutte le prove delle settimane 1 e 2, M2 compresa.
-- **AliExpress** (parte B: tessere, tag, TP4056, manopola, tasti, altoparlante sottile, minuteria, ferrite): 3–7 giorni dai venditori con magazzino in Europa, 10–30 dalla Cina. Serve dalla **settimana 3**, quando si monta davvero. Se tarda oltre il 10 novembre si monta lo stesso: i tasti si simulano con un filo, la cella si carica a parte, le viti di sicurezza si rimpiazzano con le M2,5 del kit. L'unica voce senza rimpiazzo sono le carte — se si vuole un paracadute, quelle si prendono su Amazon per 8–14 € invece che per 4–7.
+- **Amazon** (parte A: scheda, lettore, batteria, microSD, altoparlante, amplificatore, regolatore, portabatteria, LED): ordinando **lunedì 2 novembre** arrivano **mercoledì 4 o giovedì 5**. Con questi soli si fanno tutte le prove della settimana 2, M2 compresa. Oltre quella data la settimana 2 comincia senza pezzi e M2 scivola nella 3, dove c'è già il blocco nanna.
+- **AliExpress** (parte B: tessere, TP4056, manopola, tasti, altoparlante sottile, minuteria, ferrite): 3–7 giorni dai venditori con magazzino in Europa, 10–30 dalla Cina. Serve dalla **settimana 3**, lunedì 9. Ordinando il 2 novembre, dall'Europa arriva in tempo; **dalla Cina no**, e questo il ritardo l'ha deciso al posto nostro: scegliere adesso un venditore cinese vuol dire rinunciare al pezzo. Se tarda comunque, si monta lo stesso: i tasti si simulano con un filo, la cella si carica a parte, le viti di sicurezza si rimpiazzano con le M2,5 del kit. L'unica voce senza rimpiazzo sono le carte — se si vuole un paracadute, quelle si prendono su Amazon per 8–14 € invece che per 4–7.
 
-**Se l'ordine slitta di una settimana**, M1 slitta con lui e il piano perde il
-suo margine: resta la 1.0, ma senza test di autonomia e senza il secondo giro
-di stampa del case.
+**Il margine è già stato speso.** L'ordine ha slittato di una settimana e
+mezza, e la settimana 5 — che era il cuscino del piano — non esiste più. Se
+slitta di un'altra settimana resta la 1.0, ma senza test di autonomia e senza
+il secondo giro di stampa del case.
 
 ## Settimana per settimana (riscritto)
 
@@ -97,13 +112,31 @@ di stampa del case.
 | --- | --- | --- | --- | --- |
 | ~~0 · 17–18 ott~~ | ~~fork, compilazione~~ **+ task 3 e 6** | ordine **da fare** | elenco **da fare** | ✅ firmware compila |
 | ~~1 · 19–25 ott~~ | ~~pagina casa, web UI, fuso orario, DS3231~~ **slittate** | **ordine non fatto**; al suo posto il **ridisegno della forma** (25 ott) | elenco **da fare** | ❌ M1 non tentabile senza pezzi |
-| **1b · 26 ott–1 nov** | **Simulatore del box** (`docs/superpowers/specs/2026-10-25-simulatore-box-design.md`); pagina "casa"; fuso orario in memoria | **Ordine, appena possibile.** Rimodellare il case sulla forma nuova; stampa provino NFC e calibro | Elenco definitivo; registrare 2 storie | Simulatore provabile; **M1 appena arrivano i pezzi** |
-| **2 · 2–8 nov** | Task 1: manopola, tasti, deep sleep, taratura batteria. Prova dell'LPCD e della modalità configurazione | Alimentazione su breadboard; stampa del case v1 e del portatessere | Altre 2 storie; suoni di sistema, compresa «modalità configurazione» | **M2:** sleep < 1 mA **col LED alimentato da GPIO**, batteria ±3 punti. **Avviare il test di autonomia** |
-| **3 · 9–15 nov** | Task 8 (tessere della musica); prova sul banco del task 6 + dissolvenza; annuncio vocale della batteria; colori del LED | Correzioni → case v2; dischi col tag (pausa M600); adesivi sulle carte | 5ª storia; 3 canzoni; messaggi della nanna | Blocco nanna vero sul box |
-| **4 · 16–20 nov** | Task 7 (export/import); task 5 (allineamento ESPuino); OTA | Montaggio su millefori dentro il case; verifiche del prototipo | Normalizzazione a −16 LUFS | **M3 + M4:** carta associata dal telefono in 30 s; verifiche superate |
-| **5** | *scomparsa*: lo slittamento di una settimana se l'è mangiata. **Freeze mercoledì 18**, correzioni e test con un bambino entro il 20 | | | **M5:** release venerdì 20 |
+| ~~1b · 26 ott–1 nov~~ | ~~simulatore del box~~ **non fatto**; al suo posto **task 9, 8, 7, 5 e dissolvenza** (26 e 29 ott) e la distinta rifatta (31 ott) | **ordine non fatto**; case non rimodellato; provino NFC non stampato | elenco **da fare** | ⚠️ firmware avanti di due settimane, **M1 ancora non tentabile** |
+| **2 · 2–8 nov** | Task 1: manopola, tasti, deep sleep, taratura batteria. Prova dell'LPCD e della modalità configurazione. DS3231 | **L'ordine, lunedì.** Case v1 e portatessere da modellare e stampare; alimentazione su breadboard | **Elenco definitivo**, in ritardo di due settimane; le prime 2 storie | **M1 appena arrivano i pezzi**, poi **M2:** sleep < 1 mA **col LED alimentato da GPIO**, batteria ±3 punti. **Avviare il test di autonomia** |
+| **3 · 9–15 nov** | Prova sul banco del task 6; annuncio vocale della batteria; colori del LED per la nanna. ~~Task 8~~ e ~~dissolvenza~~ già fatti | Correzioni → case v2; adesivi sulle carte (il cerchio della musica ben diverso) | Storie 3, 4 e 5; 3 canzoni; messaggi della nanna — **è qui che i contenuti si giocano la 1.0** | Blocco nanna vero sul box |
+| **4 · 16–20 nov** | OTA sul box. ~~Task 7~~ e ~~task 5~~ già fatti | Montaggio su millefori dentro il case; verifiche del prototipo | Normalizzazione a −16 LUFS | **M3 + M4:** carta associata dal telefono in 30 s; verifiche superate |
+| **5** | *scomparsa*: lo slittamento dell'ordine se l'è mangiata. **Freeze mercoledì 18**, correzioni e test con un bambino entro il 20 | | | **M5:** release venerdì 20 |
 
-M3 (firmware) e M4 (case) vanno in parallelo dalla settimana 2.
+M3 (firmware) e M4 (case) vanno in parallelo dalla settimana 2. I dischi
+stampati non compaiono più in nessuna settimana: sono stati eliminati il 25
+ottobre, la musica sta su tessere.
+
+### Il simulatore: serve ancora?
+
+Era il lavoro firmware della 1b e non è stato fatto. Esiste la specifica
+([`docs/superpowers/specs/2026-10-25-simulatore-box-design.md`](docs/superpowers/specs/2026-10-25-simulatore-box-design.md))
+e nient'altro. Doveva far provare la UX prima di spendere sull'hardware; nel
+frattempo il firmware vero delle settimane 3 e 4 è stato scritto, e il banco
+locale (`test/webui-locale/server.py`) già fa provare la pagina casa dal
+telefono.
+
+Di quello che il simulatore doveva coprire resta scoperto poco: la **latenza
+del risveglio** dal deep sleep e il gesto di appoggiare la tessera. Sono le due
+cose che i pezzi, quando arrivano, dicono meglio di qualunque finzione sullo
+schermo. **Decisione da prendere:** costruirlo adesso ruba giorni all'ordine e
+al case; non costruirlo vuol dire che il primo giudizio sulla UX arriva col
+prototipo in mano.
 
 ## Cosa dice lo stato del box, adesso che non c'è lo schermo
 
@@ -119,20 +152,27 @@ M3 (firmware) e M4 (case) vanno in parallelo dalla settimana 2.
 
 ## Lavoro firmware rimasto, in ordine di priorità
 
+Delle dieci voci del 25 ottobre ne restano **cinque**, e quattro su cinque
+vogliono i pezzi in mano: da qui in avanti il firmware non può più correre
+avanti da solo.
+
 | | Cosa | Serve hardware? | Quando |
 | --- | --- | --- | --- |
 | 1 | **Task 1**: manopola, tre tasti, deep sleep, taratura della batteria (la lettura del cursore non si scrive più) | sì | sett. 2 |
-| — | ~~Pagina casa, sfoltimento, primo avvio (task 9)~~ · ~~musica (task 8)~~ · ~~export/import (task 7)~~ · ~~dissolvenza~~ · ~~suono di conferma~~ | **fatti il 26–29 ottobre** | — |
-| 2 | **Pagina "casa"** dal mockup, e sfoltire la web UI di ESPuino | no | sett. 1 |
-| 2b | **Colori del LED per la nanna**: ESPuino non ha questo stato, va aggiunto | no | sett. 3 |
-| 3 | **Fuso orario in memoria** (oggi è compilato nel firmware) e primo avvio | no | sett. 1 |
-| 4 | **Modulo DS3231**: ESPuino non lo supporta, usa l'RTC interno via NTP | si scrive senza, si prova con | sett. 1–2 |
-| 5 | ~~Task 2: display e-paper~~ **annullato il 18 ottobre** | — | — |
-| 6 | **Task 8**: tipo del tag e flusso "nuova tessera musica" | no (era "in parte": serviva il disco stampato) | sett. 3 |
-| 7 | **Dissolvenza** negli ultimi 30 s: il controllo genitori la chiede già, il player non la fa | sì | sett. 3 |
-| 8 | **Task 7**: esporta e importa la configurazione in JSON | no | sett. 4 |
-| 9 | **Task 5**: primo allineamento col master di ESPuino | no | sett. 4 |
-| 10 | **OTA**: aggiornamento dal browser | sì | sett. 4 |
+| 2 | **Modulo DS3231**: ESPuino non lo supporta, usa l'RTC interno via NTP | si scrive senza, si prova con | sett. 2 |
+| 3 | **Prova sul banco del task 6** (controllo genitori): il software è finito dal 18 ottobre, sul box non ha mai girato | sì | sett. 3 |
+| 4 | **Colori del LED per la nanna**: ESPuino non ha questo stato, va aggiunto | no | sett. 3 |
+| 5 | **OTA**: aggiornamento dal browser | sì | sett. 4 |
+
+### Fatto, e non torna in lista
+
+| Quando | Cosa |
+| --- | --- |
+| 17–18 ott | Fork che compila; **task 3** (italiano, 0 etichette non tradotte su 2426); **task 6** (software del controllo genitori, 47 verifiche) |
+| 26 ott | Verifiche di accettazione della pagina casa, scritte prima del codice; banco locale allineato |
+| 29 ott | **Task 9**: pagina casa, sfoltimento della web UI, prima accensione vestita in italiano, **fuso orario spostato in NVS** (era un `constexpr` compilato: un box in un altro fuso aveva la nanna sfasata di ore) · **task 8** tessere della musica · **task 7** export/import · **task 5** allineamento, che non aveva niente da fare · **dissolvenza** negli ultimi 30 s · suono di conferma della tessera |
+| 31 ott | Distinta per un solo dispositivo e `test/verifica-distinta.py`, che ricalcola i totali da `bom.csv` e li confronta coi documenti |
+| annullati | ~~Task 2: display e-paper~~ (18 ott) · ~~lettura del cursore a slitta~~ (25 ott) |
 
 ## Una forma sola, decisa il 25 ottobre
 
@@ -160,4 +200,4 @@ attraverso la parete dello scanso, e che la corsa dei microinterruttori
 - ~~Se l'e-paper slitta~~: non serve più un piano B, il display è stato tolto dal progetto (vedi `tasks/task-02-display-epaper.md`).
 - Se il DS3231 non arriva in tempo: si resta sull'RTC interno con NTP. Il controllo genitori funziona lo stesso, ma un box riacceso lontano dal WiFi parte con la regola più restrittiva.
 - Se il test di autonomia (10 h) non è chiuso: va comunque avviato in settimana 2, perché richiede una giornata intera.
-- Se i contenuti sono in ritardo: la 1.0 può uscire con 3 storie invece di 5. È l'unico taglio che non tocca il firmware né il case.
+- Se i contenuti sono in ritardo: la 1.0 può uscire con 3 storie invece di 5. **Al 31 ottobre questo è il secondo rischio vivo**: non è stata registrata nessuna storia e l'elenco non è chiuso, quindi le cinque storie vanno tutte nelle settimane 2 e 3. È l'unico taglio che non tocca il firmware né il case.
