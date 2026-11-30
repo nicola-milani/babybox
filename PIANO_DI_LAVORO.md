@@ -1,5 +1,12 @@
 # Piano di lavoro — consegna venerdì 20 novembre 2026
 
+> **30 novembre 2026 — cambio di rotta.** Il 20 novembre è passato senza il
+> box. Prima arriva una **versione 0** costruita col kit TonUINO e soli pezzi
+> Amazon: tessere NFC, cinque tasti arcade, cassa, batteria 18650 ricaricabile. Niente web UI.
+> Tutto in [`docs/v0-tonuino.md`](docs/v0-tonuino.md). Il piano qui sotto,
+> quello della 1.0 su ESPuino, resta valido ma riparte dopo la v0. Le date
+> che contiene sono quelle vecchie.
+
 Partenza: sabato 17 ottobre 2026. Aggiornato **sabato 31 ottobre**: mancano
 **20 giorni**. L'ordine, previsto per martedì 20 ottobre, **non è ancora
 partito**: undici giorni di ritardo.

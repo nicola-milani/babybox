@@ -8,6 +8,7 @@ Lingua del progetto: italiano (commenti, documentazione, messaggi della web UI).
 - Pin: `hardware/pinout.md` (unica fonte di verità per i GPIO)
 - Task firmware: `tasks/task-0N-*.md` — ognuno ha "Accettazione": **scrivi prima i test/verifiche di accettazione, poi il codice**.
 - Piano e scadenze: `PIANO_DI_LAVORO.md`
+- **Versione 0 (dal 30 novembre 2026)**: kit TonUINO (Arduino Nano + DFPlayer + RC522) con soli pezzi Amazon, in attesa della 1.0 su ESPuino: `docs/v0-tonuino.md`.
 
 ## Regole del fork
 - Il codice ESPuino vive in `firmware/ESPuino/` (submodule del nostro fork). Branch `main` allineato periodicamente al master di ESPuino.
