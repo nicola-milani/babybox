@@ -1,76 +1,80 @@
-# Versione 0 — un box con il kit TonUINO, solo pezzi Amazon
+# Versione 0 — un box su ESP32 con ESPuino, coi pezzi che arrivano subito
 
-Decisa il 30 novembre 2026. La consegna del 20 novembre è passata e l'ordine
-dei pezzi della 1.0 non è mai partito per intero. Serve un box che funzioni
-**adesso**, con pezzi che arrivano in 48 ore e quasi senza saldare.
+**7 dicembre 2026: niente TonUINO, solo ESP32.** Il 30 novembre la v0 era
+nata sul kit TonUINO (Nano + DFPlayer), con un ESP32 in parallelo per
+provare ESPuino. Prima che partisse l'ordine si è scelto un solo
+percorso: l'ESP32, perché è l'hardware che arriva alla 1.0 aggiornando il
+software. Il rischio è accettato: ESPuino non l'abbiamo ancora fatto
+girare, e se si blocca a Natale il box potrebbe non essere pronto.
 
-La 1.0 su ESPuino non si butta: resta il progetto, e riprende dopo. La v0 è
-un ponte, non una deviazione.
+Le sezioni su collegamenti, firmware, menu genitori e microSD più sotto
+sono ancora quelle di TonUINO: si riscrivono quando la Freenove è sul banco.
 
 ## Cosa resta e cosa no
 
-| | v0 (TonUINO) | 1.0 (ESPuino) |
+| | v0 (ESP32, RC522) | 1.0 |
 | --- | --- | --- |
 | Tessere NFC | **sì** — il cuore del box | sì |
 | Play/pausa, avanti, indietro | tre tasti, pressione breve | tre tasti |
 | Volume | due tasti, pressione breve | manopola a scatti |
-| Volume massimo dei genitori | sì, dal menu genitori | sì, dalla web UI |
+| Volume massimo dei genitori | sì, dalla web UI | sì, dalla web UI |
 | Batteria e ricarica | 18650 + TP4056 USB-C + elevatore a 5 V | 18650 + TP4056 |
-| Stato della batteria | «pling» quando è scarica, spegnimento quando è vuota, LED rosso/verde in carica | LED, voce, web UI |
-| Accensione | interruttore a slitta | il bambino, appoggiando la tessera (LPCD) |
-| Web UI, controllo genitori a orari, OTA | **no** | sì |
+| Stato della batteria | partitore sul GPIO 7, web UI; LED rosso/verde del TP4056 in carica | LED, voce, web UI |
+| Accensione | interruttore a slitta | il bambino, appoggiando la tessera (LPCD, serve il PN5180) |
+| Web UI, OTA | **sì**, sono di ESPuino | sì |
+| Controllo genitori a orari | solo con l'ora dalla rete WiFi | sì, anche senza WiFi (DS3231) |
 | Forma | il cubo del 18 ottobre (130 × 130 × 100), stampato, col fronte rifatto | box verticale 100 × 40 × 140 stampato |
+
+Per arrivare alla 1.0 si **aggiunge** hardware, senza buttare niente:
+PN5180 al posto dell'RC522, DS3231, manopola del volume, tasto genitori.
 
 ## I pezzi — Amazon e Omega
 
-Due fornitori, divisi così: **su Amazon i moduli**, che in negozio non ci
-sono, **da Omega a Verona i pezzi minuti**, che lì si comprano sfusi a pochi
-centesimi e si portano a casa subito. Prezzi letti il 30 novembre 2026 (su
-Amazon in settimana di Black Friday).
+**Su Amazon i moduli**, che in negozio non ci sono, **da Omega a Verona i
+pezzi minuti**, sfusi a pochi centesimi e subito. Prezzi letti il 6 dicembre
+2026.
 
 ### Amazon
 
-Il TonUINO Set su amazon.it **non c'è**: si prendono i pezzi singoli.
-
 | # | Articolo | € | Note |
 | --- | --- | --- | --- |
-| V1a | Nano V3 USB-C, 2 pezzi — Binghe, `B0DKJMJ147` | 13,99 | Il secondo è la scorta. Chip CH340 |
-| V1b | DFPlayer Mini con altoparlante tondo 2 W 8 Ω — KeeYees, `B07X2CZZDJ` | 9,44 | 360 recensioni. L'altoparlante incluso basta per la v0 |
-| V1c | Kit RC522, 2 pezzi — Binghe, `B0D622MFK1` | 7,99 | Con una tessera e un portachiavi ciascuno. I pin di solito vanno saldati |
-| V1d | Tessere RFID **MIFARE Classic 1K (S50)** bianche, 10 pezzi — BABIQT, `B0GJK6BJ4S` | 14,99 | S50, il tipo che TonUINO usa da sempre. **Non le NTAG215 «amiibo»**, che escono per prime nella ricerca. Da 30: `B0GJKB7BFY`, 21,95 € |
-| V4 | Pulsanti arcade 24 mm con microinterruttore, 10 pezzi — EG Starts, `B01N0GYUZ8` | 14,00 | Fili saldati sulle linguette, oppure faston (da Omega) |
-| V5b | TP4056 USB-C con protezione, 10 pezzi — ARCELI, `B0D46FNYYN` | 7,99 | Carica a 4,2 V e protezione contro sovraccarica, scarica eccessiva e sovracorrente (scritto nell'inserzione). I due LED dicono «in carica» e «carica» |
-| V5c | Elevatore MT3608, 5 pezzi — `B07G4KWV6S` | 12,02 | Porta i 3–4,2 V della cella ai 5 V del Nano e del DFPlayer |
-| V8 | Cavetti dupont ELEGOO, 120 pezzi (40 F-F, 40 M-F, 40 M-M) — `B01N40EK6M` | 9,49 | Nel catalogo di Omega non ci sono. Si taglia un'estremità e si salda il filo dove serve; la femmina va sui pin |
+| E1 | ESP32-S3 Freenove WROOM **Lite**, 2 pezzi — `B0FRRJCDHF` | 24,95 | Modulo WROOM-1 **N16R8**, come la DevKitC-1: stessi GPIO da evitare. Il 48 è il suo LED WS2812, il 2 il LED blu. Lo slot microSD non c'è (ce l'ha la versione CAM). La seconda è la scorta |
+| E2 | Amplificatore MAX98357A I2S, 3 pezzi — `B0HJ2RP7YQ` | 10,99 | |
+| E3 | Lettore microSD 3,3 V, 10 pezzi — Create idea, `B0DRWPJ1T5` | 13,58 | Solo zoccolo, **senza** regolatore né 74LVC125: quelli «per Arduino» a 5 V in SD_MMC non vanno. Arriva il 14: nell'attesa basta un adattatore microSD→SD con 6 fili saldati |
+| E4 | Altoparlante 4 Ω 3 W, 2 pezzi — `B098TN7115` | 11,49 | Era in «Salva per dopo»: quello del DFPlayer è andato via col DFPlayer |
+| V1c | Kit RC522, 2 pezzi — Binghe, `B0D622MFK1` | 7,99 | ESPuino lo legge: `RFID_READER_TYPE_RUNTIME` = 1 (MFRC522 SPI). Niente LPCD. I pin di solito vanno saldati |
+| V1d | Tessere RFID **MIFARE Classic 1K (S50)** bianche, 10 pezzi — BABIQT, `B0GJK6BJ4S` | 14,99 | **Non le NTAG215 «amiibo»**, che escono per prime nella ricerca. Da 30: `B0GJKB7BFY`, 21,95 € |
+| V4 | Pulsanti tondi da 12 mm, momentanei, 12 pezzi in 6 colori — GTIWUNG | 12,99 | Fili da 12 cm già saldati, si fissano col dado. Presi il 5 dicembre al posto degli arcade EG Starts da 24 mm (`B01N0GYUZ8`), che arrivavano l'11. Durata dichiarata oltre 10.000 pressioni: i 7 di scorta servono a cambiare play e avanti quando cedono |
+| V5b | TP4056 USB-C con protezione, 10 pezzi — ARCELI, `B0D46FNYYN` | 7,99 | Carica a 4,2 V e protezione contro sovraccarica, scarica eccessiva e sovracorrente. I due LED dicono «in carica» e «carica» |
+| V5c | Elevatore MT3608, 5 pezzi — `B07G4KWV6S` | 12,52 | Porta la cella ai 5 V del pin 5V della Freenove. **Serve**: il regolatore della scheda (SOT-223, probabilmente un AMS1117: sigla da leggere) vuole circa 4,4 V in ingresso, e dalla cella diretta l'ESP32 si riavvierebbe |
 
-**Totale Amazon: 89,91 €.** Più 16,99 € se la cella si prende qui (V5a, sotto).
+**Totale Amazon: 117,49 €.** Tolti rispetto al 6 dicembre: Nano
+(`B0DKJMJ147`, 13,99 €) e DFPlayer (`B07X2CZZDJ`, 9,44 €).
+
+Attrezzi: **multimetro** (senza non si tara l'elevatore) e saldatore. Se in
+casa non ci sono, il kit saldatore `B0D6YPJ6LC` (27,99 €) ha tutti e due,
+più il filo di stagno.
 
 ### Omega, Verona — omegavr.it
 
-Lun–ven 8:30–12:30 e 14:00–18:00. Codici letti dal loro catalogo online: al banco conviene ricontrollarli.
+Lun–ven 8:30–12:30 e 14:00–18:00 (l'8 dicembre, Immacolata, probabilmente
+chiuso). Codici letti dal loro catalogo online: al banco conviene
+ricontrollarli.
 
 | # | Articolo | € | Note |
 | --- | --- | --- | --- |
-| V2 | Micro SD 32 GB Kingston — `MICROSD32GB` | 10,22 | Contro i 20 € della SanDisk su Amazon. **Non più di 32 GB**: il DFPlayer legge solo FAT32 |
-| V5a | Cella 18650 **Samsung**, a testa piatta, + portabatteria (`BH-C-18650-1`, 1,51 €) | da chiedere | La marca che la distinta della 1.0 voleva. Il prezzo online non l'ho visto. In alternativa Alcapower 2600 mAh «polo consumer», cioè senza lamelle (`ALC-202820`, 6,32 €): quella con le lamelle (`ALC-202819`) è da saldare e nel portabatteria non va. Le loro celle sono «senza circuito»: la protezione la fa il TP4056 |
-| V6 | Interruttore a slitta piccolo | ~1–2 | Online non trovato «a slitta»: chiederlo al banco. In mancanza, il deviatore a bilanciere `ALP-325-013` (2,11 €) fa lo stesso lavoro. Va su OUT+ del TP4056: il box si carica anche spento |
-| V8b | Resistenze 1/4 W: 1 × 1 kΩ, 2 × 100 kΩ, 3 × 10 kΩ | ~0,20 | Sfuse, 0,03 € l'una. 1 kΩ per il DFPlayer, 100 kΩ per il partitore della batteria, 10 kΩ per i pull-up del lettore microSD dell'ESP32 (prova di ESPuino in parallelo) |
-| V7 | Viti autofilettanti per plastica 2,5 × 10, testa svasata | ~1 | 4 per il fondo, più un paio di scorta. La scatola si stampa: vedi «La scatola», sotto |
-| — | Faston femmina, termorestringente, colla a caldo | — | Solo quello che in casa manca. Lo stagno no: è nel kit saldatore |
+| V2 | Micro SD 32 GB Kingston — `MICROSD32GB` | 10,22 | Contro i 20 € della SanDisk su Amazon. 32 GB si formattano FAT32 senza storie |
+| V5a | Cella 18650 **Samsung**, a testa piatta, + portabatteria (`BH-C-18650-1`, 1,51 €) | da chiedere | In alternativa Alcapower 2600 mAh «polo consumer», cioè senza lamelle (`ALC-202820`, 6,32 €): quella con le lamelle (`ALC-202819`) è da saldare e nel portabatteria non va. Le loro celle sono «senza circuito»: la protezione la fa il TP4056 |
+| V6 | Interruttore a slitta piccolo | ~1–2 | Con l'RC522 il box non si accende appoggiando la tessera: si accende a mano. In mancanza, il deviatore a bilanciere `ALP-325-013` (2,11 €). Va su OUT+ del TP4056: il box si carica anche spento |
+| V8b | Resistenze 1/4 W: 3 × 10 kΩ, 2 × 100 kΩ | ~0,20 | 10 kΩ per i pull-up della microSD (SD_MMC), 100 kΩ per il partitore della batteria sul GPIO 7 |
+| V8c | Condensatore ceramico 100 nF | ~0,10 | Col partitore della batteria, verso GND |
+| V8d | Filo unipolare sottile, due o tre colori | ~2 | Al posto dei cavetti dupont, tolti dall'ordine: si salda direttamente sui pin |
+| V7 | Viti autofilettanti per plastica 2,5 × 10, testa svasata | ~1 | 4 per il fondo, più un paio di scorta |
+| — | Termorestringente, colla a caldo | — | Solo quello che in casa manca. I faston non servono: i tasti hanno già i fili |
 
 **Se la cella non si trova da Omega** si torna alla cella già cablata su
 Amazon: `B0CHY872T5`, 2600 mAh con spina XH2.54, 16,99 €. Si taglia la spina
 e i due fili vanno sul TP4056.
-
-### Facoltativo
-
-| # | Cosa | Note |
-| --- | --- | --- |
-| V3 | Altoparlante 4 Ω 3 W, Ø40–57 mm | Solo se quello del DFPlayer suona male. È la A10 della 1.0 |
-
-Attrezzi che servono: **multimetro** (senza non si tara l'elevatore) e
-saldatore. Tutti e due sono nel kit saldatore preso su Amazon
-(`B0D6YPJ6LC`, 26,59 €), insieme al filo di stagno.
 
 ## La scatola — si stampa
 
@@ -116,9 +120,10 @@ Nessun supporto.
 **Prima di lanciare la scocca, col calibro sui pezzi arrivati** (i valori
 stanno in `parametri-v0.scad`, marcati `[VERIFICARE]`):
 
-- [ ] tasto arcade: diametro del foro (24 o 24,5), flangia, **spessore di
-      pannello che le alette agganciano** (la parete è assottigliata a 2,0)
-- [ ] altoparlante del DFPlayer: diametro e altezza
+- [ ] tasto da 12 mm: diametro del filetto (foro da 12 a 12,5), diametro
+      della testa (deve coprire la punta della goccia, 0,8 mm oltre il
+      foro), ingombro del dado e profondità dietro il pannello
+- [ ] altoparlante 4 Ω (`B098TN7115`): diametro e altezza
 - [ ] portabatteria di Omega: larghezza e lunghezza
 - [ ] TP4056: larghezza, lunghezza, altezza della USB-C sopra la basetta
 - [ ] interruttore di Omega: foro e interasse delle viti (`SW_*` in
@@ -126,6 +131,11 @@ stanno in `parametri-v0.scad`, marcati `[VERIFICARE]`):
 
 Conviene stampare **prima il fondo** (2 ore) e provarci sopra portabatteria,
 TP4056 e interruttore: se torna, si lancia la scocca.
+
+> **Superato il 7 dicembre.** Da qui in giù (collegamenti, firmware, menu
+> genitori, batteria, microSD, vincoli) il testo descrive ancora la v0 su
+> TonUINO. Resta come riferimento finché non si riscrive per l'ESP32 con
+> ESPuino: i pin veri sono in `hardware/pinout.md`.
 
 ## Collegamenti (TonUINO Classic, 5 tasti)
 
