@@ -13,15 +13,19 @@
 // Vedi docs/v0-tonuino.md.
 // ============================================================
 
-// ---------- Tasti arcade 24 mm sul fronte ----------
-// EG Starts B01N0GYUZ8, cloni dei Sanwa OBSF-24: si fissano a scatto.
-ARC_FORO      = 24.0;  // foro del pannello [VERIFICARE: alcuni cloni vogliono 24,5]
-ARC_FLANGIA   = 28;    // diametro della flangia a vista [VERIFICARE]
-ARC_PANNELLO  = 2.0;   // spessore che le alette a scatto riescono ad agganciare
-                       // [VERIFICARE]: la parete e' 2,4, attorno al foro si
-                       // assottiglia dall'interno fino a questo valore
-ARC_SVASO_D   = 34;    // diametro dell'assottigliamento interno
-ARC_PROF      = 34;    // ingombro dietro il pannello, microinterruttore compreso [VERIFICARE]
+// ---------- Tasti da 12 mm sul fronte ----------
+// GTIWUNG, 12 pezzi in 6 colori, fili gia' saldati: corpo filettato
+// che si stringe col dado da dietro. Presi il 5 dicembre al posto degli
+// arcade EG Starts da 24 mm, che arrivavano l'11. Col dado lo spessore
+// della parete conta poco: niente assottigliamento attorno al foro.
+ARC_FORO      = 12.0;  // foro del pannello [VERIFICARE: filetto M12, foro da 12 a 12,5]
+ARC_FLANGIA   = 15;    // diametro della testa a vista [VERIFICARE]
+ARC_PANNELLO  = PARETE;// nessun assottigliamento
+ARC_SVASO_D   = 0;
+ARC_DADO      = 18;    // ingombro del dado ai vertici, dentro il box [VERIFICARE]
+ARC_PROF      = 22;    // ingombro dietro il pannello, fili esclusi [VERIFICARE]
+ARC_PUNTA     = 0.8;   // quanto la punta della goccia sporge dal cerchio:
+                       // deve restare sotto la testa del tasto
 
 // Posizioni sul fronte: X dal centro, Z dal fondo.
 // Fila alta: indietro, play/pausa, avanti. Fila bassa: volume - e +,

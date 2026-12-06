@@ -4,7 +4,7 @@
 // Il cubo del 18 ottobre, con il fronte rifatto:
 //   - sopra:  la vaschetta della tessera, chiusa dal piatto-nfc
 //             (sotto ci sta incollato l'RC522);
-//   - fronte: tre tasti arcade in fila (indietro, play, avanti)
+//   - fronte: tre tasti da 12 mm in fila (indietro, play, avanti)
 //             e i due del volume ai lati dell'altoparlante;
 //   - retro:  la USB-C del TP4056 dietro la porticina scorrevole;
 //   - fondo:  pezzo separato, fondo-v0.scad.
@@ -13,7 +13,7 @@
 //
 // STAMPA: capovolta, coperchio sul piano. Nessun supporto: i fori
 // dei tasti sono a goccia troncata, con la punta verso il fondo
-// del box (che in stampa e' l'alto), e la flangia del tasto la copre.
+// del box (che in stampa e' l'alto), e la testa del tasto la copre.
 //
 // Riferimento come scocca.scad: origine al centro della pianta,
 // z = 0 sotto, z = BOX_Z sopra, fronte verso -Y.
@@ -93,8 +93,8 @@ module tagli_frontale() {
             rotate([-90, 0, 0])
                 linear_extrude(height = PARETE + 0.2)
                     goccia(ARC_FORO + GIOCO_FORO);
-        // assottigliamento dall'interno, fino allo spessore che le
-        // alette a scatto riescono ad agganciare
+        // assottigliamento dall'interno (era per gli arcade a scatto;
+        // coi tasti a dado ARC_PANNELLO = PARETE e non si fa)
         if (PARETE > ARC_PANNELLO)
         translate([p[0], -BOX_Y/2 + ARC_PANNELLO, p[1]])
             rotate([-90, 0, 0])
@@ -115,8 +115,8 @@ module tagli_frontale() {
 
 // Cerchio con la punta a 45 gradi verso +Y del 2D. Con rotate([-90,0,0])
 // il +Y del 2D diventa -Z, cioe' il fondo del box: in stampa (scocca
-// capovolta) e' l'alto, e la punta evita il ponte. Troncata a 1,5 mm
-// dal cerchio, cosi' resta sotto la flangia.
+// capovolta) e' l'alto, e la punta evita il ponte. Troncata ad ARC_PUNTA
+// dal cerchio, cosi' resta sotto la testa del tasto.
 module goccia(d) {
     r = d/2;
     intersection() {
@@ -124,7 +124,7 @@ module goccia(d) {
             circle(d = d);
             translate([0, r * sqrt(2)]) square(0.01, center = true);
         }
-        translate([-d, -2*d]) square([2*d, 2*d + r + 1.5]);
+        translate([-d, -2*d]) square([2*d, 2*d + r + ARC_PUNTA]);
     }
 }
 
