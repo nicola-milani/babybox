@@ -19,7 +19,7 @@ un ponte, non una deviazione.
 | Stato della batteria | «pling» quando è scarica, spegnimento quando è vuota, LED rosso/verde in carica | LED, voce, web UI |
 | Accensione | interruttore a slitta | il bambino, appoggiando la tessera (LPCD) |
 | Web UI, controllo genitori a orari, OTA | **no** | sì |
-| Forma | scatola comprata e forata | box verticale 100 × 40 × 140 stampato |
+| Forma | il cubo del 18 ottobre (130 × 130 × 100), stampato, col fronte rifatto | box verticale 100 × 40 × 140 stampato |
 
 ## I pezzi — Amazon e Omega
 
@@ -54,9 +54,9 @@ Lun–ven 8:30–12:30 e 14:00–18:00. Codici letti dal loro catalogo online: a
 | V2 | Micro SD 32 GB Kingston — `MICROSD32GB` | 10,22 | Contro i 20 € della SanDisk su Amazon. **Non più di 32 GB**: il DFPlayer legge solo FAT32 |
 | V5a | Cella 18650 **Samsung**, a testa piatta, + portabatteria (`BH-C-18650-1`, 1,51 €) | da chiedere | La marca che la distinta della 1.0 voleva. Il prezzo online non l'ho visto. In alternativa Alcapower 2600 mAh «polo consumer», cioè senza lamelle (`ALC-202820`, 6,32 €): quella con le lamelle (`ALC-202819`) è da saldare e nel portabatteria non va. Le loro celle sono «senza circuito»: la protezione la fa il TP4056 |
 | V6 | Interruttore a slitta piccolo | ~1–2 | Online non trovato «a slitta»: chiederlo al banco. In mancanza, il deviatore a bilanciere `ALP-325-013` (2,11 €) fa lo stesso lavoro. Va su OUT+ del TP4056: il box si carica anche spento |
-| V8b | Resistenze 1/4 W: 1 × 1 kΩ, 2 × 100 kΩ | ~0,10 | Sfuse, 0,03 € l'una |
-| V7 | Scatola in plastica, ~150 × 100 × 70 | da vedere | Scelta dal vivo. Plastica, mai metallo: dietro la parete c'è l'antenna. In alternativa si stampa col PETG |
-| — | Faston femmina, stagno, termorestringente, colla a caldo | — | Solo quello che in casa manca |
+| V8b | Resistenze 1/4 W: 1 × 1 kΩ, 2 × 100 kΩ, 3 × 10 kΩ | ~0,20 | Sfuse, 0,03 € l'una. 1 kΩ per il DFPlayer, 100 kΩ per il partitore della batteria, 10 kΩ per i pull-up del lettore microSD dell'ESP32 (prova di ESPuino in parallelo) |
+| V7 | Viti autofilettanti per plastica 2,5 × 10, testa svasata | ~1 | 4 per il fondo, più un paio di scorta. La scatola si stampa: vedi «La scatola», sotto |
+| — | Faston femmina, termorestringente, colla a caldo | — | Solo quello che in casa manca. Lo stagno no: è nel kit saldatore |
 
 **Se la cella non si trova da Omega** si torna alla cella già cablata su
 Amazon: `B0CHY872T5`, 2600 mAh con spina XH2.54, 16,99 €. Si taglia la spina
@@ -69,7 +69,63 @@ e i due fili vanno sul TP4056.
 | V3 | Altoparlante 4 Ω 3 W, Ø40–57 mm | Solo se quello del DFPlayer suona male. È la A10 della 1.0 |
 
 Attrezzi che servono: **multimetro** (senza non si tara l'elevatore) e
-saldatore.
+saldatore. Tutti e due sono nel kit saldatore preso su Amazon
+(`B0D6YPJ6LC`, 26,59 €), insieme al filo di stagno.
+
+## La scatola — si stampa
+
+Deciso il 1° dicembre: niente scatola comprata, si stampa col PETG che c'è.
+Si riusa il **case a cubo del 18 ottobre** (130 × 130 × 100), che era nato
+proprio per tasti arcade e tessera appoggiata sopra. Cambia il fronte.
+
+```
+   vista dall'alto          vista di fronte
+ ┌────────────────┐    ┌────────────────┐
+ │  ┌──────────┐  │    │ (⏮)  (▶)  (⏭) │
+ │  │ tessera  │  │    │                │
+ │  └──────────┘  │    │ (−)  ░░░░  (+) │
+ │                │    │      ░░░░      │
+ └────────────────┘    └────────────────┘
+```
+
+- **Sopra:** la vaschetta della tessera, chiusa dal `piatto-nfc`. Sotto il
+  piatto si incolla l'RC522.
+- **Fronte:** in alto indietro, play, avanti; in basso volume − e + ai lati
+  dell'altoparlante. Fori a goccia troncata, così si stampano senza supporti;
+  la punta resta sotto la flangia del tasto.
+- **Retro:** la USB-C del TP4056 dietro la porticina scorrevole, un
+  forellino per vedere i LED di carica, gli sfiati.
+- **Fondo:** interruttore, sponde del portabatteria, una torretta che porta
+  il TP4056 alla quota della presa. Niente sportellino: alla cella e alla
+  microSD si arriva svitando il fondo (4 viti).
+
+Sorgenti in `modelli-3d/v0/sorgenti/`, STL in `modelli-3d/v0/stl/`, misure in
+`parametri-v0.scad`. Si rigenera con `./modelli-3d/genera-stl.sh`.
+
+| Pezzo | File | Orientamento | Tempo ~ |
+| --- | --- | --- | --- |
+| Scocca | `v0/stl/scocca-v0.stl` | **capovolta**, coperchio sul piano | 10–14 h |
+| Fondo | `v0/stl/fondo-v0.stl` | faccia esterna sul piano | 2 h |
+| Piatto della tessera | `case/stl/piatto-nfc.stl` | appoggiato | 15 min |
+| Porticina USB | `case/stl/sportello-usb.stl` | appoggiato, bottoncino in alto | 5 min |
+| Camera dell'altoparlante | `v0/stl/camera-altoparlante-v0.stl` | fondo chiuso sul piano | 35 min |
+
+PETG, ugello 0,4, strato 0,2, 3 perimetri, 25 % (come in `modelli-3d/stampa.md`).
+Nessun supporto.
+
+**Prima di lanciare la scocca, col calibro sui pezzi arrivati** (i valori
+stanno in `parametri-v0.scad`, marcati `[VERIFICARE]`):
+
+- [ ] tasto arcade: diametro del foro (24 o 24,5), flangia, **spessore di
+      pannello che le alette agganciano** (la parete è assottigliata a 2,0)
+- [ ] altoparlante del DFPlayer: diametro e altezza
+- [ ] portabatteria di Omega: larghezza e lunghezza
+- [ ] TP4056: larghezza, lunghezza, altezza della USB-C sopra la basetta
+- [ ] interruttore di Omega: foro e interasse delle viti (`SW_*` in
+      `sorgenti/parametri.scad`)
+
+Conviene stampare **prima il fondo** (2 ore) e provarci sopra portabatteria,
+TP4056 e interruttore: se torna, si lancia la scocca.
 
 ## Collegamenti (TonUINO Classic, 5 tasti)
 

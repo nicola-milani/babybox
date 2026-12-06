@@ -1,0 +1,184 @@
+// ============================================================
+// scocca-v0.scad — pareti + coperchio della versione 0
+// ------------------------------------------------------------
+// Il cubo del 18 ottobre, con il fronte rifatto:
+//   - sopra:  la vaschetta della tessera, chiusa dal piatto-nfc
+//             (sotto ci sta incollato l'RC522);
+//   - fronte: tre tasti arcade in fila (indietro, play, avanti)
+//             e i due del volume ai lati dell'altoparlante;
+//   - retro:  la USB-C del TP4056 dietro la porticina scorrevole;
+//   - fondo:  pezzo separato, fondo-v0.scad.
+// Spariti rispetto al cubo: cursore, tasti sul coperchio, LED,
+// code di rondine dei raccoglitori.
+//
+// STAMPA: capovolta, coperchio sul piano. Nessun supporto: i fori
+// dei tasti sono a goccia troncata, con la punta verso il fondo
+// del box (che in stampa e' l'alto), e la flangia del tasto la copre.
+//
+// Riferimento come scocca.scad: origine al centro della pianta,
+// z = 0 sotto, z = BOX_Z sopra, fronte verso -Y.
+// ============================================================
+include <../../sorgenti/libreria.scad>
+include <parametri-v0.scad>
+
+scocca_v0();
+
+Y_INT = -(BOX_Y/2 - PARETE);          // faccia interna della parete frontale
+
+module scocca_v0() {
+    difference() {
+        union() {
+            difference() {
+                scatola_arrotondata(BOX_X, BOX_Y, BOX_Z, RAGGIO_VERT, RAGGIO_TOP);
+                cavita_interna();
+            }
+            tubo_altoparlante();
+            pad_sportello();
+        }
+        vaschetta_tessera();
+        tagli_frontale();
+        tagli_retro();
+    }
+    appoggio_fondo();
+    pilastrini_fondo();
+}
+
+module cavita_interna() {
+    translate([0, 0, -1])
+        piastra(BOX_X - 2*PARETE, BOX_Y - 2*PARETE,
+                BOX_Z - TOP_SP + 1, RAGGIO_VERT - PARETE);
+}
+
+// ---------- coperchio: solo la vaschetta della tessera ----------
+// Identica al cubo: foro passante che si restringe verso il basso,
+// chiuso dal piatto-nfc che entra da sotto e non si puo' spingere dentro.
+module vaschetta_tessera() {
+    lx = NFC_X_LUNG + GIOCO_FORO;
+    ly = NFC_Y_LARG + GIOCO_FORO;
+    translate([NFC_X, NFC_Y, BOX_Z - NFC_PROF])
+        piastra(lx, ly, NFC_PROF + 0.1, NFC_RAGGIO);
+    translate([NFC_X, NFC_Y, BOX_Z - TOP_SP - 0.01])
+        hull() {
+            piastra(lx - 0.9, ly - 0.9, 0.02, NFC_RAGGIO - 0.45);
+            translate([0, 0, TOP_SP - NFC_PROF])
+                piastra(lx, ly, 0.02, NFC_RAGGIO);
+        }
+    // tacche per sollevare la tessera con un dito
+    for (sy = [-1, 1])
+        translate([NFC_X, NFC_Y + sy * ly/2, BOX_Z - NFC_PROF])
+            cylinder(h = NFC_PROF + 0.1, d = NFC_TACCA_D);
+    // smusso di invito
+    translate([NFC_X, NFC_Y, BOX_Z - 0.9])
+        hull() {
+            piastra(lx, ly, 0.02, NFC_RAGGIO);
+            translate([0, 0, 1.0])
+                piastra(lx + 1.6, ly + 1.6, 0.02, NFC_RAGGIO + 0.8);
+        }
+}
+
+// ---------- fronte: tasti e altoparlante ----------
+module tubo_altoparlante() {
+    translate([0, Y_INT + ALT_TUBO_LUNG/2, ALT_Z]) rotate([90, 0, 0])
+        cylinder(h = ALT_TUBO_LUNG, d = ALT_TUBO_OD, center = true);
+}
+
+function posizioni_tasti() =
+    concat([for (x = ARC_FILA_ALTA_X)  [x, ARC_FILA_ALTA_Z]],
+           [for (x = ARC_FILA_BASSA_X) [x, ARC_FILA_BASSA_Z]]);
+
+module tagli_frontale() {
+    for (p = posizioni_tasti()) {
+        // foro passante a goccia troncata
+        translate([p[0], -BOX_Y/2 - 0.1, p[1]])
+            rotate([-90, 0, 0])
+                linear_extrude(height = PARETE + 0.2)
+                    goccia(ARC_FORO + GIOCO_FORO);
+        // assottigliamento dall'interno, fino allo spessore che le
+        // alette a scatto riescono ad agganciare
+        if (PARETE > ARC_PANNELLO)
+        translate([p[0], -BOX_Y/2 + ARC_PANNELLO, p[1]])
+            rotate([-90, 0, 0])
+                cylinder(h = PARETE - ARC_PANNELLO + 0.1, d = ARC_SVASO_D);
+    }
+
+    // sede dell'altoparlante, appoggiato contro la parete
+    sede = ALT_ALT + 1;
+    translate([0, Y_INT + sede/2 - 0.05, ALT_Z]) rotate([90, 0, 0])
+        cylinder(h = sede + 0.1, d = ALT_D + GIOCO_FORO, center = true);
+    // controforo in cui si innesta la camera chiusa
+    translate([0, Y_INT + sede + (ALT_TUBO_LUNG - sede)/2, ALT_Z]) rotate([90, 0, 0])
+        cylinder(h = ALT_TUBO_LUNG - sede + 0.2, d = ALT_CAMERA_SEDE, center = true);
+    // griglia
+    translate([0, -BOX_Y/2 - 0.1, ALT_Z]) rotate([-90, 0, 0])
+        griglia_tonda(ALT_D - 4, PARETE + 0.4);
+}
+
+// Cerchio con la punta a 45 gradi verso +Y del 2D. Con rotate([-90,0,0])
+// il +Y del 2D diventa -Z, cioe' il fondo del box: in stampa (scocca
+// capovolta) e' l'alto, e la punta evita il ponte. Troncata a 1,5 mm
+// dal cerchio, cosi' resta sotto la flangia.
+module goccia(d) {
+    r = d/2;
+    intersection() {
+        hull() {
+            circle(d = d);
+            translate([0, r * sqrt(2)]) square(0.01, center = true);
+        }
+        translate([-d, -2*d]) square([2*d, 2*d + r + 1.5]);
+    }
+}
+
+// ---------- retro: USB-C dietro la porticina, sfiati ----------
+// Copiato dal cubo: la porticina (case/stl/sportello-usb.stl) e' la stessa.
+PAD_SPORT_SP = 3.4;
+
+module pad_sportello() {
+    lung = SPORT_CORSA_X2 - SPORT_CORSA_X1 + 12;
+    translate([(SPORT_CORSA_X1 + SPORT_CORSA_X2)/2,
+               BOX_Y/2 - PARETE - PAD_SPORT_SP/2, USB_Z])
+        cube([lung, PAD_SPORT_SP, SPORT_GOLA + 10], center = true);
+}
+
+module tagli_retro() {
+    centro = (SPORT_CORSA_X1 + SPORT_CORSA_X2) / 2;
+    corsa = SPORT_CORSA_X2 - SPORT_CORSA_X1;
+    translate([centro, BOX_Y/2 - SPORT_PROF_GOLA/2 + 0.01, USB_Z])
+        cube([corsa, SPORT_PROF_GOLA, SPORT_GOLA], center = true);
+    translate([centro, BOX_Y/2 - SPORT_PROF_APE/2 + 0.01, USB_Z])
+        cube([corsa, SPORT_PROF_APE + 0.1, SPORT_APERTURA], center = true);
+    translate([USB_X, BOX_Y/2 - PARETE - PAD_SPORT_SP/2, USB_Z])
+        cava_y(USB_W, USB_H, PARETE + PAD_SPORT_SP + 1, r = 1.2);
+    // forellino accanto alla presa: si vedono i LED di carica del TP4056
+    translate([USB_X, BOX_Y/2 - PARETE/2, USB_Z + 9])
+        cava_y(3, 3, PARETE + PAD_SPORT_SP + 1, r = 1.4);
+    for (i = [0 : 4])
+        translate([-24 + i * 12, BOX_Y/2 - PARETE/2 - 0.1, 48])
+            cava_y(6, 22, PARETE + 1, r = 2);
+}
+
+// ---------- appoggio e viti del fondo ----------
+BOSS_POS_X = BOX_X/2 - RAGGIO_VERT;
+BOSS_POS_Y = BOX_Y/2 - RAGGIO_VERT;
+
+module pilastrini_fondo() {
+    for (sx = [-1, 1], sy = [-1, 1])
+        translate([sx * BOSS_POS_X, sy * BOSS_POS_Y, FONDO_SP])
+            boss_fondo(12);
+}
+
+module appoggio_fondo() {
+    lar = 3;
+    alt = 5;
+    difference() {
+        translate([0, 0, FONDO_SP])
+            hull() {
+                piastra(BOX_X - 2*PARETE, BOX_Y - 2*PARETE, 0.02, RAGGIO_VERT - PARETE);
+                translate([0, 0, alt])
+                    piastra(BOX_X - 2*PARETE - 2*lar, BOX_Y - 2*PARETE - 2*lar,
+                            0.02, max(RAGGIO_VERT - PARETE - lar, 0.6));
+            }
+        translate([0, 0, FONDO_SP - 0.1])
+            piastra(BOX_X - 2*PARETE - 2*lar, BOX_Y - 2*PARETE - 2*lar,
+                    alt + 0.2, max(RAGGIO_VERT - PARETE - lar, 0.6));
+    }
+}

@@ -42,6 +42,10 @@ echo "Console v2 (variante):"
 for n in scocca-v2 retro-v2 coperchio-vano paracolpi-v2 sportello-usb-v2; do
   genera v2-console "$n"; done
 
+echo "Versione 0 (dicembre 2026, kit TonUINO - questi SI' stampano):"
+for n in scocca-v0 fondo-v0 camera-altoparlante-v0; do genera v0 "$n"; done
+# piatto-nfc e sportello-usb della v0 sono quelli del cubo: case/stl/.
+
 echo "Provini:"
 for n in provino-nfc calibro-parti-piccole; do genera provini "$n"; done
 echo "Fatto."
