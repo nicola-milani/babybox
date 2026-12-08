@@ -23,10 +23,14 @@ sono ancora quelle di TonUINO: si riscrivono quando la Freenove è sul banco.
 | Accensione | interruttore a slitta | il bambino, appoggiando la tessera (LPCD, serve il PN5180) |
 | Web UI, OTA | **sì**, sono di ESPuino | sì |
 | Controllo genitori a orari | solo con l'ora dalla rete WiFi | sì, anche senza WiFi (DS3231) |
+| Cuffie | **sì**: jack da 3,5 mm, PCM5102A sugli stessi pin I2S (4, 5, 6), rilevamento del jack sul GPIO 16, volume massimo separato | come la v0 |
 | Forma | il cubo del 18 ottobre (130 × 130 × 100), stampato, col fronte rifatto | box verticale 100 × 40 × 140 stampato |
 
 Per arrivare alla 1.0 si **aggiunge** hardware, senza buttare niente:
 PN5180 al posto dell'RC522, DS3231, manopola del volume, tasto genitori.
+Il jack delle cuffie entra nella v0, se i pezzi arrivano in tempo. Le cuffie USB-C
+sono state scartate: ESPuino non sa fare da host audio USB, e il box avrebbe
+due prese USB-C da confondere. Il Bluetooth non c'è: l'ESP32-S3 ha solo il BLE.
 
 ## I pezzi — Amazon e Omega
 
@@ -42,13 +46,14 @@ pezzi minuti**, sfusi a pochi centesimi e subito. Prezzi letti il 6 dicembre
 | E2 | Amplificatore MAX98357A I2S, 3 pezzi — `B0HJ2RP7YQ` | 10,99 | |
 | E3 | Lettore microSD 3,3 V, 10 pezzi — Create idea, `B0DRWPJ1T5` | 13,58 | Solo zoccolo, **senza** regolatore né 74LVC125: quelli «per Arduino» a 5 V in SD_MMC non vanno. Arriva il 14: nell'attesa basta un adattatore microSD→SD con 6 fili saldati |
 | E4 | Altoparlante 4 Ω 3 W, 2 pezzi — `B098TN7115` | 11,49 | Era in «Salva per dopo»: quello del DFPlayer è andato via col DFPlayer |
+| E5 | Convertitore PCM5102A I2S (modulo viola «GY-PCM5102»), per le cuffie | ~6–10 | Da scegliere fra quelli che arrivano prima. Sul retro i quattro ponticelli vanno saldati (1 basso, 2 basso, 3 alto, 4 basso): su molti moduli arrivano aperti |
 | V1c | Kit RC522, 2 pezzi — Binghe, `B0D622MFK1` | 7,99 | ESPuino lo legge: `RFID_READER_TYPE_RUNTIME` = 1 (MFRC522 SPI). Niente LPCD. I pin di solito vanno saldati |
 | V1d | Tessere RFID **MIFARE Classic 1K (S50)** bianche, 10 pezzi — BABIQT, `B0GJK6BJ4S` | 14,99 | **Non le NTAG215 «amiibo»**, che escono per prime nella ricerca. Da 30: `B0GJKB7BFY`, 21,95 € |
 | V4 | Pulsanti tondi da 12 mm, momentanei, 12 pezzi in 6 colori — GTIWUNG | 12,99 | Fili da 12 cm già saldati, si fissano col dado. Presi il 5 dicembre al posto degli arcade EG Starts da 24 mm (`B01N0GYUZ8`), che arrivavano l'11. Durata dichiarata oltre 10.000 pressioni: i 7 di scorta servono a cambiare play e avanti quando cedono |
 | V5b | TP4056 USB-C con protezione, 10 pezzi — ARCELI, `B0D46FNYYN` | 7,99 | Carica a 4,2 V e protezione contro sovraccarica, scarica eccessiva e sovracorrente. I due LED dicono «in carica» e «carica» |
 | V5c | Elevatore MT3608, 5 pezzi — `B07G4KWV6S` | 12,52 | Porta la cella ai 5 V del pin 5V della Freenove. **Serve**: il regolatore della scheda (SOT-223, probabilmente un AMS1117: sigla da leggere) vuole circa 4,4 V in ingresso, e dalla cella diretta l'ESP32 si riavvierebbe |
 
-**Totale Amazon: 117,49 €.** Tolti rispetto al 6 dicembre: Nano
+**Totale Amazon: circa 125 €** (117,49 € più il PCM5102A). Tolti rispetto al 6 dicembre: Nano
 (`B0DKJMJ147`, 13,99 €) e DFPlayer (`B07X2CZZDJ`, 9,44 €).
 
 Attrezzi: **multimetro** (senza non si tara l'elevatore) e saldatore. Se in
@@ -67,6 +72,8 @@ ricontrollarli.
 | V5a | Cella 18650 **Samsung**, a testa piatta, + portabatteria (`BH-C-18650-1`, 1,51 €) | da chiedere | In alternativa Alcapower 2600 mAh «polo consumer», cioè senza lamelle (`ALC-202820`, 6,32 €): quella con le lamelle (`ALC-202819`) è da saldare e nel portabatteria non va. Le loro celle sono «senza circuito»: la protezione la fa il TP4056 |
 | V6 | Interruttore a slitta piccolo | ~1–2 | Con l'RC522 il box non si accende appoggiando la tessera: si accende a mano. In mancanza, il deviatore a bilanciere `ALP-325-013` (2,11 €). Va su OUT+ del TP4056: il box si carica anche spento |
 | V8b | Resistenze 1/4 W: 3 × 10 kΩ, 2 × 100 kΩ | ~0,20 | 10 kΩ per i pull-up della microSD (SD_MMC), 100 kΩ per il partitore della batteria sul GPIO 7 |
+| V9 | Jack stereo 3,5 mm da pannello **con interruttore** — `ELC-04/03106-00` | 0,33 | Quello a 5 piedini. L'interruttore dice a ESPuino che le cuffie sono inserite |
+| V10 | Basetta millefori, circa 5 × 7 cm | ~2 | Linee comuni di GND, 3V3 e 5V |
 | V8c | Condensatore ceramico 100 nF | ~0,10 | Col partitore della batteria, verso GND |
 | V8d | Filo unipolare sottile, due o tre colori | ~2 | Al posto dei cavetti dupont, tolti dall'ordine: si salda direttamente sui pin |
 | V7 | Viti autofilettanti per plastica 2,5 × 10, testa svasata | ~1 | 4 per il fondo, più un paio di scorta |
