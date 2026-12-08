@@ -42,9 +42,8 @@ pezzi minuti**, sfusi a pochi centesimi e subito. Prezzi letti il 6 dicembre
 
 | # | Articolo | € | Note |
 | --- | --- | --- | --- |
-| E1 | ESP32-S3 Freenove WROOM **Lite**, 2 pezzi — `B0FRRJCDHF` | 24,95 | Modulo WROOM-1 **N16R8**, come la DevKitC-1: stessi GPIO da evitare. Il 48 è il suo LED WS2812, il 2 il LED blu. Lo slot microSD non c'è (ce l'ha la versione CAM). La seconda è la scorta |
+| E1 | ESP32-S3 Freenove WROOM **CAM**, 16 MB (FNK0085B) — `B0F48DV38M` | ~20–25 | Modulo WROOM-1 16 MB flash + 8 MB PSRAM, cioè N16R8 come la DevKitC-1: stessi GPIO da evitare. **Slot microSD sulla scheda, già collegato ai GPIO 38/39/40** del nostro firmware: niente fili né lettore. La fotocamera si stacca dal connettore piatto, perché usa gli stessi GPIO di audio, RC522 e tasti (4–18); il connettore resta vuoto. Il 48 è il LED WS2812, il 2 il LED blu. Sul pettine c'è un solo pin 5V, un solo GND, un solo 3V3: da qui la millefori. Riserva: la versione 8 MB (`B0BMQ8F7FN`), con un'altra tabella delle partizioni. Presa l'8 dicembre al posto della Lite (`B0FRRJCDHF`), che lo slot non ce l'ha |
 | E2 | Amplificatore MAX98357A I2S, 3 pezzi — `B0HJ2RP7YQ` | 10,99 | |
-| E3 | Lettore microSD 3,3 V, 10 pezzi — Create idea, `B0DRWPJ1T5` | 13,58 | Solo zoccolo, **senza** regolatore né 74LVC125: quelli «per Arduino» a 5 V in SD_MMC non vanno. Arriva il 14: nell'attesa basta un adattatore microSD→SD con 6 fili saldati |
 | E4 | Altoparlante 4 Ω 3 W, 2 pezzi — `B098TN7115` | 11,49 | Era in «Salva per dopo»: quello del DFPlayer è andato via col DFPlayer |
 | E5 | Convertitore PCM5102A I2S (modulo viola «GY-PCM5102»), per le cuffie | ~6–10 | Da scegliere fra quelli che arrivano prima. Sul retro i quattro ponticelli vanno saldati (1 basso, 2 basso, 3 alto, 4 basso): su molti moduli arrivano aperti |
 | V1c | Kit RC522, 2 pezzi — Binghe, `B0D622MFK1` | 7,99 | ESPuino lo legge: `RFID_READER_TYPE_RUNTIME` = 1 (MFRC522 SPI). Niente LPCD. I pin di solito vanno saldati |
@@ -53,7 +52,7 @@ pezzi minuti**, sfusi a pochi centesimi e subito. Prezzi letti il 6 dicembre
 | V5b | TP4056 USB-C con protezione, 10 pezzi — ARCELI, `B0D46FNYYN` | 7,99 | Carica a 4,2 V e protezione contro sovraccarica, scarica eccessiva e sovracorrente. I due LED dicono «in carica» e «carica» |
 | V5c | Elevatore MT3608, 5 pezzi — `B07G4KWV6S` | 12,52 | Porta la cella ai 5 V del pin 5V della Freenove. **Serve**: il regolatore della scheda (SOT-223, probabilmente un AMS1117: sigla da leggere) vuole circa 4,4 V in ingresso, e dalla cella diretta l'ESP32 si riavvierebbe |
 
-**Totale Amazon: circa 125 €** (117,49 € più il PCM5102A). Tolti rispetto al 6 dicembre: Nano
+**Totale Amazon: circa 110 €**, senza il kit saldatore. Tolti rispetto al 6 dicembre: Nano
 (`B0DKJMJ147`, 13,99 €) e DFPlayer (`B07X2CZZDJ`, 9,44 €).
 
 Attrezzi: **multimetro** (senza non si tara l'elevatore) e saldatore. Se in
@@ -71,7 +70,7 @@ ricontrollarli.
 | V2 | Micro SD 32 GB Kingston — `MICROSD32GB` | 10,22 | Contro i 20 € della SanDisk su Amazon. 32 GB si formattano FAT32 senza storie |
 | V5a | Cella 18650 **Samsung**, a testa piatta, + portabatteria (`BH-C-18650-1`, 1,51 €) | da chiedere | In alternativa Alcapower 2600 mAh «polo consumer», cioè senza lamelle (`ALC-202820`, 6,32 €): quella con le lamelle (`ALC-202819`) è da saldare e nel portabatteria non va. Le loro celle sono «senza circuito»: la protezione la fa il TP4056 |
 | V6 | Interruttore a slitta piccolo | ~1–2 | Con l'RC522 il box non si accende appoggiando la tessera: si accende a mano. In mancanza, il deviatore a bilanciere `ALP-325-013` (2,11 €). Va su OUT+ del TP4056: il box si carica anche spento |
-| V8b | Resistenze 1/4 W: 3 × 10 kΩ, 2 × 100 kΩ | ~0,20 | 10 kΩ per i pull-up della microSD (SD_MMC), 100 kΩ per il partitore della batteria sul GPIO 7 |
+| V8b | Resistenze 1/4 W: 2 × 100 kΩ | ~0,05 | Partitore della batteria sul GPIO 7. Le 10 kΩ della microSD non servono più: lo slot è sulla scheda |
 | V9 | Jack stereo 3,5 mm da pannello **con interruttore** — `ELC-04/03106-00` | 0,33 | Quello a 5 piedini. L'interruttore dice a ESPuino che le cuffie sono inserite |
 | V10 | Basetta millefori, circa 5 × 7 cm | ~2 | Linee comuni di GND, 3V3 e 5V |
 | V8c | Condensatore ceramico 100 nF | ~0,10 | Col partitore della batteria, verso GND |
