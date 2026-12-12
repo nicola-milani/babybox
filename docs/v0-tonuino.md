@@ -35,52 +35,60 @@ due prese USB-C da confondere. Il Bluetooth non c'è: l'ESP32-S3 ha solo il BLE.
 ## I pezzi — Amazon e Omega
 
 **Su Amazon i moduli**, che in negozio non ci sono, **da Omega a Verona i
-pezzi minuti**, sfusi a pochi centesimi e subito. Prezzi letti il 6 dicembre
-2026.
+pezzi minuti**. Stato all'11 dicembre 2026: **ordine Amazon partito**, pezzi di Omega sul
+tavolo. Da qui l'hardware della v0 è fissato: davanti a un attrito si
+adatta il firmware, non i pezzi.
 
-### Amazon
+### Amazon — ordine dell'11 dicembre
 
-| # | Articolo | € | Note |
-| --- | --- | --- | --- |
-| E1 | ESP32-S3 Freenove WROOM **CAM**, 16 MB (FNK0085B) — `B0F48DV38M` | ~20–25 | Modulo WROOM-1 16 MB flash + 8 MB PSRAM, cioè N16R8 come la DevKitC-1: stessi GPIO da evitare. **Slot microSD sulla scheda, già collegato ai GPIO 38/39/40** del nostro firmware: niente fili né lettore. La fotocamera si stacca dal connettore piatto, perché usa gli stessi GPIO di audio, RC522 e tasti (4–18); il connettore resta vuoto. Il 48 è il LED WS2812, il 2 il LED blu. Sul pettine c'è un solo pin 5V, un solo GND, un solo 3V3: da qui la millefori. Riserva: la versione 8 MB (`B0BMQ8F7FN`), con un'altra tabella delle partizioni. Presa l'8 dicembre al posto della Lite (`B0FRRJCDHF`), che lo slot non ce l'ha |
-| E2 | Amplificatore MAX98357A I2S, 3 pezzi — `B0HJ2RP7YQ` | 10,99 | |
-| E4 | Altoparlante 4 Ω 3 W, 2 pezzi — `B098TN7115` | 11,49 | Era in «Salva per dopo»: quello del DFPlayer è andato via col DFPlayer |
-| E5 | Convertitore PCM5102A I2S (modulo viola «GY-PCM5102»), per le cuffie | ~6–10 | Da scegliere fra quelli che arrivano prima. Sul retro i quattro ponticelli vanno saldati (1 basso, 2 basso, 3 alto, 4 basso): su molti moduli arrivano aperti |
-| V1c | Kit RC522, 2 pezzi — Binghe, `B0D622MFK1` | 7,99 | ESPuino lo legge: `RFID_READER_TYPE_RUNTIME` = 1 (MFRC522 SPI). Niente LPCD. I pin di solito vanno saldati |
-| V1d | Tessere RFID **MIFARE Classic 1K (S50)** bianche, 10 pezzi — BABIQT, `B0GJK6BJ4S` | 14,99 | **Non le NTAG215 «amiibo»**, che escono per prime nella ricerca. Da 30: `B0GJKB7BFY`, 21,95 € |
-| V4 | Pulsanti tondi da 12 mm, momentanei, 12 pezzi in 6 colori — GTIWUNG | 12,99 | Fili da 12 cm già saldati, si fissano col dado. Presi il 5 dicembre al posto degli arcade EG Starts da 24 mm (`B01N0GYUZ8`), che arrivavano l'11. Durata dichiarata oltre 10.000 pressioni: i 7 di scorta servono a cambiare play e avanti quando cedono |
-| V5b | TP4056 USB-C con protezione, 10 pezzi — ARCELI, `B0D46FNYYN` | 7,99 | Carica a 4,2 V e protezione contro sovraccarica, scarica eccessiva e sovracorrente. I due LED dicono «in carica» e «carica» |
-| V5c | Elevatore MT3608, 5 pezzi — `B07G4KWV6S` | 12,52 | Porta la cella ai 5 V del pin 5V della Freenove. **Serve**: il regolatore della scheda (SOT-223, probabilmente un AMS1117: sigla da leggere) vuole circa 4,4 V in ingresso, e dalla cella diretta l'ESP32 si riavvierebbe |
+| # | Articolo | € | Arriva | Note |
+| --- | --- | --- | --- | --- |
+| E1 | ESP32-S3 Freenove WROOM **CAM**, 16 MB (FNK0085B), con microSD da 1 GB — `B0F48DV38M` | 22,95 | 12 dic | Modulo WROOM-1 16 MB flash + 8 MB PSRAM, cioè N16R8 come la DevKitC-1: stessi GPIO da evitare. **Slot microSD sulla scheda, già collegato ai GPIO 38/39/40** del nostro firmware: niente fili né lettore. La fotocamera si stacca dal connettore piatto, perché usa gli stessi GPIO di audio, RC522 e tasti (4–18); il connettore resta vuoto. Il 48 è il LED WS2812, il 2 il LED blu. Sul pettine c'è un solo pin 5V, un solo GND, un solo 3V3: da qui la millefori. Presa l'8 dicembre al posto della Lite (`B0FRRJCDHF`), che lo slot non ce l'ha |
+| E2 | Amplificatore MAX98357A I2S, 3 pezzi — Hailege | 10,99 | 12 dic | Stesso chip e stessi pin (LRC, BCLK, DIN, GAIN, SD, GND, VIN) del `B0HJ2RP7YQ`, che era slittato al 17. Pin da saldare; GAIN scollegato = 9 dB |
+| E4 | Altoparlante 4 Ω 3 W, 2 pezzi — Tyenaza, `B098TN7115` | 11,49 | 12 dic | |
+| E5 | Convertitore PCM5102A I2S «GY-PCM5102» — Youmile, con cavo audio da 3,5 mm | 15,89 | 13 dic | Per le cuffie. Sul retro i quattro ponticelli vanno saldati (1 basso, 2 basso, 3 alto, 4 basso): su molti moduli arrivano aperti. Il jack della scheda non ha l'interruttore: le cuffie vanno sul PJ-392 (V9) |
+| V1c | Kit RC522, 2 pezzi — Binghe, `B0D622MFK1` | 7,99 | 14 dic | ESPuino lo legge: `RFID_READER_TYPE_RUNTIME` = 1 (MFRC522 SPI). Niente LPCD. I pin di solito vanno saldati. Nel kit ci sono una tessera bianca e un portachiavi: bastano per le prime prove |
+| V1d | Tessere RFID **MIFARE Classic 1K (S50)** bianche, 10 pezzi — BABIQT, `B0GJK6BJ4S` | 14,99 | 15 dic | **Non le NTAG215 «amiibo»**, che escono per prime nella ricerca |
+| V4 | Pulsanti tondi da 12 mm, momentanei, 12 pezzi in 6 colori — GTIWUNG | 12,99 | 12 dic | Fili da 12 cm già saldati, si fissano col dado. Presi il 5 dicembre al posto degli arcade EG Starts da 24 mm (`B01N0GYUZ8`), che arrivavano l'11. Durata dichiarata oltre 10.000 pressioni: i 7 di scorta servono a cambiare play e avanti quando cedono |
+| V5b | TP4056 USB-C con protezione, 10 pezzi — ARCELI, `B0D46FNYYN` | 7,99 | 12 dic | Carica a 4,2 V e protezione contro sovraccarica, scarica eccessiva e sovracorrente. I due LED dicono «in carica» e «carica» |
+| V5c | Elevatore MT3608, 5 pezzi — `B07G4KWV6S` | 12,52 | 12 dic | Porta la cella ai 5 V del pin 5V della Freenove. **Serve**: il regolatore della scheda (SOT-223, probabilmente un AMS1117: sigla da leggere) vuole circa 4,4 V in ingresso, e dalla cella diretta l'ESP32 si riavvierebbe |
+| V10 | Basetta millefori 50 × 70 mm — POPESQ | 7,36 | 13 dic | Da Omega non c'era. Linee comuni di GND, 3V3 e 5V |
+| — | Kit saldatore 60 W con multimetro e stagno — `B0D6YPJ6LC` | 27,99 | 12 dic | Il multimetro serve a tarare l'elevatore |
 
-**Totale Amazon: circa 110 €**, senza il kit saldatore. Tolti rispetto al 6 dicembre: Nano
-(`B0DKJMJ147`, 13,99 €) e DFPlayer (`B07X2CZZDJ`, 9,44 €).
+**Totale Amazon: 153,15 €**, 125,16 € senza il kit saldatore. Il box può
+suonare dal **14 dicembre**, quando arriva l'RC522.
 
-Attrezzi: **multimetro** (senza non si tara l'elevatore) e saldatore. Se in
-casa non ci sono, il kit saldatore `B0D6YPJ6LC` (27,99 €) ha tutti e due,
-più il filo di stagno.
+**La microSD (V2) non si compra**: per cominciare basta quella da 1 GB che
+arriva con la Freenove, una decina abbondante di ore di MP3.
 
 ### Omega, Verona — omegavr.it
 
-Lun–ven 8:30–12:30 e 14:00–18:00 (l'8 dicembre, Immacolata, probabilmente
-chiuso). Codici letti dal loro catalogo online: al banco conviene
-ricontrollarli.
+Presi l'11 dicembre:
+
+| # | Articolo | Note |
+| --- | --- | --- |
+| V5a | Cella 18650 blu e portabatteria singolo coi fili | **[DA LEGGERE]** il modello sulla cella. Provare col multimetro che il + della cella tocchi la lamella del portabatteria: su alcune celle a testa piatta il bordo di plastica lo impedisce. Le celle di Omega sono senza circuito: la protezione la fa il TP4056 |
+| V6 | Interruttore a slitta da pannello, doppio (6 piedini), con due alette a vite | Se ne usa una metà. **[DA LEGGERE]** la corrente sul fianco: sta prima dell'elevatore, porta la corrente della cella, fino a 1 A col volume alto. Va su OUT+ del TP4056: il box si carica anche spento. Viti non ce ne sono: si incolla sul fondo con la colla a caldo, i fori delle alette restano vuoti |
+| V8b | Resistenze, 5 pezzi | Per il partitore servono 2 × 100 kΩ (marrone-nero-giallo): **misurarle**, dalla foto i colori non si leggono |
+| V8c | Condensatore a film, scatolino blu | Al posto del ceramico: sul partitore va bene uguale. Controllare la sigla: 100 nF è `104` o `0.1` |
+
+Da andare a prendere:
 
 | # | Articolo | € | Note |
 | --- | --- | --- | --- |
-| V2 | Micro SD 32 GB Kingston — `MICROSD32GB` | 10,22 | Contro i 20 € della SanDisk su Amazon. 32 GB si formattano FAT32 senza storie |
-| V5a | Cella 18650 **Samsung**, a testa piatta, + portabatteria (`BH-C-18650-1`, 1,51 €) | da chiedere | In alternativa Alcapower 2600 mAh «polo consumer», cioè senza lamelle (`ALC-202820`, 6,32 €): quella con le lamelle (`ALC-202819`) è da saldare e nel portabatteria non va. Le loro celle sono «senza circuito»: la protezione la fa il TP4056 |
-| V6 | Interruttore a slitta piccolo | ~1–2 | Con l'RC522 il box non si accende appoggiando la tessera: si accende a mano. In mancanza, il deviatore a bilanciere `ALP-325-013` (2,11 €). Va su OUT+ del TP4056: il box si carica anche spento |
-| V8b | Resistenze 1/4 W: 2 × 100 kΩ | ~0,05 | Partitore della batteria sul GPIO 7. Le 10 kΩ della microSD non servono più: lo slot è sulla scheda |
-| V9 | Jack stereo 3,5 mm da pannello **con interruttore** — `ELC-04/03106-00` | 0,33 | Quello a 5 piedini. L'interruttore dice a ESPuino che le cuffie sono inserite |
-| V10 | Basetta millefori, circa 5 × 7 cm | ~2 | Linee comuni di GND, 3V3 e 5V |
-| V8c | Condensatore ceramico 100 nF | ~0,10 | Col partitore della batteria, verso GND |
-| V8d | Filo unipolare sottile, due o tre colori | ~2 | Al posto dei cavetti dupont, tolti dall'ordine: si salda direttamente sui pin |
-| V7 | Viti autofilettanti per plastica 2,5 × 10, testa svasata | ~1 | 4 per il fondo, più un paio di scorta |
-| — | Termorestringente, colla a caldo | — | Solo quello che in casa manca. I faston non servono: i tasti hanno già i fili |
+| V9 | Jack stereo 3,5 mm da pannello **con interruttore**, PJ-392 — `ELC-04/03106-00` | 0,33 | Contare i piedini: **5**. Quello da 3 non ha l'interruttore, e senza ESPuino non sa che le cuffie sono inserite |
+| — | Nastro isolante | — | Solo se in casa manca |
 
-**Se la cella non si trova da Omega** si torna alla cella già cablata su
-Amazon: `B0CHY872T5`, 2600 mAh con spina XH2.54, 16,99 €. Si taglia la spina
-e i due fili vanno sul TP4056.
+**Non si comprano:**
+
+- **Filo (V8d):** si usa un vecchio cavo di rete (UTP): dentro ci sono 8 fili
+  rigidi da 24 AWG di colori diversi. In mancanza, i fili dei tasti di
+  scorta. I ponticelli corti sulla millefori si fanno coi reofori tagliati
+  delle resistenze.
+- **Guaina termorestringente:** le saldature dei fili della batteria sono
+  sulle piazzole del TP4056, non sulla cella. Quelle scoperte si coprono
+  con nastro isolante o una goccia di colla a caldo.
+- **Viti (V7):** il fondo è a incastro, vedi sotto.
 
 ## La scatola — si stampa
 
@@ -107,7 +115,14 @@ proprio per tasti arcade e tessera appoggiata sopra. Cambia il fronte.
   forellino per vedere i LED di carica, gli sfiati.
 - **Fondo:** interruttore, sponde del portabatteria, una torretta che porta
   il TP4056 alla quota della presa. Niente sportellino: alla cella e alla
-  microSD si arriva svitando il fondo (4 viti).
+  microSD si arriva togliendo il fondo.
+- **Fondo a incastro, senza viti** (11 dicembre): quattro alette a scatto,
+  una per lato, entrano in una gola dei rinforzi della scocca. Il dente
+  tiene con una faccia a 45 gradi: a mano il fondo non si tira, perché
+  non c'è niente da afferrare. Si apre infilando un cacciavite piatto
+  nella tacca sotto il bordo, accanto a un'aletta, e facendo leva.
+  Dentro c'è una cella al litio: un bambino non deve poterlo aprire.
+  Misure in `AGG_*` di `parametri-v0.scad`, profilo in `aggancio-v0.scad`.
 
 Sorgenti in `modelli-3d/v0/sorgenti/`, STL in `modelli-3d/v0/stl/`, misure in
 `parametri-v0.scad`. Si rigenera con `./modelli-3d/genera-stl.sh`.
@@ -118,7 +133,7 @@ Sorgenti in `modelli-3d/v0/sorgenti/`, STL in `modelli-3d/v0/stl/`, misure in
 | Fondo | `v0/stl/fondo-v0.stl` | faccia esterna sul piano | 2 h |
 | Piatto della tessera | `case/stl/piatto-nfc.stl` | appoggiato | 15 min |
 | Porticina USB | `case/stl/sportello-usb.stl` | appoggiato, bottoncino in alto | 5 min |
-| Camera dell'altoparlante | `v0/stl/camera-altoparlante-v0.stl` | fondo chiuso sul piano | 35 min |
+| Camera dell'altoparlante | `v0/stl/camera-altoparlante-v0.stl` | fondo chiuso sul piano, innesto in alto | 30 min |
 
 PETG, ugello 0,4, strato 0,2, 3 perimetri, 25 % (come in `modelli-3d/stampa.md`).
 Nessun supporto.
@@ -126,17 +141,34 @@ Nessun supporto.
 **Prima di lanciare la scocca, col calibro sui pezzi arrivati** (i valori
 stanno in `parametri-v0.scad`, marcati `[VERIFICARE]`):
 
-- [ ] tasto da 12 mm: diametro del filetto (foro da 12 a 12,5), diametro
-      della testa (deve coprire la punta della goccia, 0,8 mm oltre il
-      foro), ingombro del dado e profondità dietro il pannello
-- [ ] altoparlante 4 Ω (`B098TN7115`): diametro e altezza
-- [ ] portabatteria di Omega: larghezza e lunghezza
-- [ ] TP4056: larghezza, lunghezza, altezza della USB-C sopra la basetta
-- [ ] interruttore di Omega: foro e interasse delle viti (`SW_*` in
-      `sorgenti/parametri.scad`)
+- [x] tasto da 12 mm (12 dicembre): filetto 12, testa 15, dado 19 ai
+      vertici, 7 mm dietro la testa, circa 6,5 mm di filetto. Niente
+      guarnizione: testa, parete, rondella spaccata, dado. Prima di
+      stampare, provare che il dado prenda un paio di giri pieni su
+      2,4 mm di spessore; se no, via la rondella e una goccia di colla
+- [x] altoparlante 4 Ω (`B098TN7115`, 12 dicembre): 38 mm di diametro,
+      circa 16 mm d'altezza. Tubo allungato a 22 mm, camera girata (fondo
+      chiuso dalla parte opposta all'altoparlante) e accorciata a 8 mm
+      per non toccare il portabatteria
+- [x] portabatteria di Omega (12 dicembre): 19 × 73, alto 16
+- [x] Freenove ESP32-S3 CAM (12 dicembre): basetta 26 × 48, 55 con l'antenna
+      del modulo che sporge in cima. Due USB-C sul lato corto opposto
+- [x] TP4056 (12 dicembre): basetta 15 × 25, USB-C alta 3 che sborda di
+      ~1 mm. Il bordo della basetta entra per 1,5 mm in un incasso del
+      retro: così la presa sta a ridosso della porticina e la spina entra
+      fino in fondo (col retro spesso 5,8 mm non ci arrivava)
+- [x] interruttore di Omega (12 dicembre): levetta 1 × 3 che sporge 3,5,
+      corsa ~1 mm, alette a 18 mm. La levetta è più lunga dei 3 mm del
+      fondo: l'interruttore sta su due rialzi da 0,8 sotto le alette e la
+      punta resta 0,3 mm dentro l'incasso. Si incolla, i fori delle alette
+      fanno da presa per la colla (`SW_*` in `parametri-v0.scad`)
+- [ ] jack PJ-392: diametro del filetto. **Nella scocca il foro non c'è
+      ancora**: va aggiunto prima di stampare la scocca
 
 Conviene stampare **prima il fondo** (2 ore) e provarci sopra portabatteria,
-TP4056 e interruttore: se torna, si lancia la scocca.
+TP4056 e interruttore: se torna, si lancia la scocca. Le alette si provano
+solo con la scocca: se il fondo esce troppo facilmente si alza `AGG_DENTE`,
+se non entra o un'aletta si rompe si allunga `AGG_LUNG`.
 
 > **Superato il 7 dicembre.** Da qui in giù (collegamenti, firmware, menu
 > genitori, batteria, microSD, vincoli) il testo descrive ancora la v0 su
