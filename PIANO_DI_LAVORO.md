@@ -1,11 +1,76 @@
-# Piano di lavoro — consegna venerdì 20 novembre 2026
+# Piano di lavoro — la v0 a dicembre, poi la 1.0
 
-> **30 novembre 2026 — cambio di rotta.** Il 20 novembre è passato senza il
-> box. Prima arriva una **versione 0** costruita col kit TonUINO e soli pezzi
-> Amazon: tessere NFC, cinque tasti arcade, cassa, batteria 18650 ricaricabile. Niente web UI.
-> Tutto in [`docs/v0-tonuino.md`](docs/v0-tonuino.md). Il piano qui sotto,
-> quello della 1.0 su ESPuino, resta valido ma riparte dopo la v0. Le date
-> che contiene sono quelle vecchie.
+## Versione 0 — stato al 12 dicembre 2026, sera
+
+La v0 è il box su ESP32 con ESPuino, RC522 e tasti, nel cubo stampato
+(TonUINO scartato il 7 dicembre). Tutto in [`docs/v0-tonuino.md`](docs/v0-tonuino.md).
+Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
+
+**Dove siamo:**
+
+- **Pezzi:** ordine Amazon partito l'11 dicembre, quasi tutto in casa.
+  Mancano PCM5102A e millefori (domenica 13) e la parte NFC (lunedì 14).
+  Da Omega cella, portabatteria, interruttore, condensatore, resistenze;
+  il jack PJ-392 va preso o confermato.
+- **Modelli 3D:** misure prese col calibro su tasti, altoparlante,
+  portabatteria, TP4056, interruttore e Freenove. Fondo a incastro, senza
+  viti. **La scocca è pronta tranne il foro del jack.**
+- **Stampa:** **il fondo è in stampa** sulla Kobra 2 Neo (2 h 12 min).
+  Il gcode si rifà con `./modelli-3d/slicer/slica.sh <stl>`.
+- **Firmware:** il fork di ESPuino è configurato per la 1.0 (PN5180,
+  manopola, LED sul 12). **Per la v0 mancano i pin**: RC522, tasti del
+  volume, jack sul 16; e sulla Freenove il 48 è il suo LED WS2812, non un
+  pin libero.
+
+### Mentre stampa il fondo — le prossime due ore
+
+Due binari in parallelo: al banco i lavori a mano che non aspettano niente,
+al computer la configurazione della v0. Si ritrovano alla fine col primo
+avvio della Freenove.
+
+**Al banco** (in quest'ordine, circa 1 ora e mezza):
+
+| | Cosa | ~ | Fatto quando |
+| --- | --- | --- | --- |
+| 1 | **Staccare la fotocamera** dalla Freenove: si alza la levetta del connettore piatto e si sfila il cavo | 2 min | Connettore vuoto, levetta abbassata |
+| 2 | **Tarare l'MT3608.** Fili del portabatteria su B+ (rosso) e B− del TP4056; OUT+ e OUT− sull'ingresso dell'MT3608; cella nel portabatteria. All'uscita dell'MT3608 **niente**, solo il multimetro. Trimmer in senso antiorario, anche parecchi giri | 20 min | 5,0 V ± 0,05 sull'uscita |
+| 3 | **Letture rimaste:** sigla della cella, corrente scritta sul fianco dell'interruttore, le due 100 kΩ misurate col multimetro, sigla del condensatore | 10 min | Quattro valori scritti |
+| 4 | **Saldare i pin a un MAX98357** Hailege | 10 min | Pin dritti, saldature lucide |
+| 5 | **Prova del dado del tasto** su un ritaglio spesso 2,4 mm, con la rondella | 5 min | Il dado prende almeno due giri pieni (se no: via la rondella, colla sul dado) |
+| 6 | **Cavo di rete:** un metro, via la guaina, otto fili separati | 5 min | Fili pronti |
+| 7 | **Jack PJ-392**, se c'è: diametro del filetto, e su che lato del cubo | 5 min | Misura e lato decisi |
+| 8 | **MicroSD da 1 GB:** formattata FAT32, con una cartella e due o tre MP3 di prova | 10 min | File sulla scheda |
+
+**Al computer** (Claude):
+
+| | Cosa | Fatto quando |
+| --- | --- | --- |
+| A | **Pinout della v0** in `hardware/pinout.md`: RC522 sul bus SPI 8/9/10/11 col RST lontano dal 48, volume − e + come tasti dove la 1.0 ha la manopola (14, 15), jack sul 16 | Tabella scritta, nessun pin fra quelli da evitare |
+| B | **Configurazione della v0** in `firmware/config/` (RC522 = tipo 1, tasti del volume, rilevamento del jack) e **compilazione** con PlatformIO | Il firmware compila |
+| C | **Foro del jack nella scocca**, appena c'è la misura del punto 7, e gcode della scocca | `scocca-v0-kobra2neo.gcode` nei Download |
+
+**Insieme, quando A e B sono fatti** (20 min): Freenove sulla USB-C marcata
+per la programmazione, caricamento del firmware, prima accensione. Si
+controlla che parta, che la rete del box compaia, che la web UI risponda e che
+legga la microSD. Se c'è tempo: MAX98357 (BCLK 4, LRC 5, DIN 6) e
+altoparlante coi fili del cavo di rete, e il primo suono.
+
+### A stampa finita
+
+- Prova a secco sul fondo: il portabatteria entra fra le sponde, il TP4056
+  sta sulla torretta, l'interruttore sui rialzi con la levetta che dal sotto
+  si sposta con l'unghia e non sporge.
+- Se torna e il foro del jack è nel modello: **scocca stanotte** (10–14 h).
+
+### I giorni dopo
+
+- **Domenica 13**: millefori e PCM5102A. Linee comuni di GND, 3V3 e 5V;
+  i quattro ponticelli sul retro del PCM5102A; partitore della batteria
+  sul 7.
+- **Lunedì 14**: parte NFC. RC522 saldato e collegato, prima tessera: **il
+  box suona**.
+- **Poi**: montaggio nella scocca, camera dell'altoparlante incollata,
+  volume massimo provato nella stanza del bambino.
 
 Partenza: sabato 17 ottobre 2026. Aggiornato **sabato 31 ottobre**: mancano
 **20 giorni**. L'ordine, previsto per martedì 20 ottobre, **non è ancora
