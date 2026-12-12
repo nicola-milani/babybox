@@ -5,8 +5,10 @@
 // Nessun supporto.
 //
 // Rispetto al fondo del cubo: niente sportellino della batteria
-// (si arriva alla cella svitando il fondo, come alla microSD),
-// niente colonnine della millefori (la v0 e' cablata coi dupont).
+// (si arriva alla cella togliendo il fondo, come alla microSD),
+// niente colonnine della millefori, niente viti: il fondo si tiene
+// con quattro alette a scatto (aggancio-v0.scad). Si sgancia con un
+// cacciavite piatto nelle tacche sotto il bordo, accanto alle alette.
 // In piu': le sponde del portabatteria e la torretta che porta il
 // TP4056 alla quota della presa USB-C sul retro.
 // Restano l'interruttore e il foro del tasto genitori: alla v0
@@ -14,14 +16,13 @@
 // ============================================================
 include <../../sorgenti/libreria.scad>
 include <parametri-v0.scad>
+include <aggancio-v0.scad>
 
 fondo_v0();
 
 FONDO_X = BOX_X - 2*PARETE - 2*GIOCO;
 FONDO_Y = BOX_Y - 2*PARETE - 2*GIOCO;
 FONDO_R = RAGGIO_VERT - PARETE - GIOCO;
-BOSS_POS_X = BOX_X/2 - RAGGIO_VERT;
-BOSS_POS_Y = BOX_Y/2 - RAGGIO_VERT;
 
 module fondo_v0() {
     difference() {
@@ -30,17 +31,13 @@ module fondo_v0() {
             sponde_batteria();
             torretta_tp4056();
             sede_tasto_genitori();
+            rialzi_interruttore();
+            per_ogni_aggancio() aletta();
         }
-        viti_scocca();
+        per_ogni_aggancio() leva();
         taglio_interruttore();
         foro_tasto_genitori();
     }
-}
-
-module viti_scocca() {
-    for (sx = [-1, 1], sy = [-1, 1])
-        translate([sx * BOSS_POS_X, sy * BOSS_POS_Y, 0])
-            foro_svasato(FONDO_SP);
 }
 
 // ---------- portabatteria ----------
@@ -65,31 +62,33 @@ module sponde_batteria() {
 }
 
 // ---------- TP4056 ----------
-// La basetta sta orizzontale, con la USB-C rivolta al retro e a filo
-// della parete interna (ispessita dal pad della porticina).
-Y_PARETE_RETRO = BOX_Y/2 - PARETE - 3.4;           // 3,4 = PAD_SPORT_SP della scocca
-TP_SOTTO_Z     = USB_Z - TP_USB_H/2 - TP_PCB_SP;  // quota della faccia inferiore della basetta
+// La basetta sta orizzontale, con la USB-C rivolta al retro; il suo
+// bordo entra per TP_INCASSO nel rinforzo della porticina (scocca-v0).
+// La torretta si ferma prima della parete, la basetta sporge oltre.
+Y_PARETE_RETRO = BOX_Y/2 - PARETE - PAD_SPORT_SP;
 
 module torretta_tp4056() {
     h = TP_SOTTO_Z - FONDO_SP;
     lx = TP_X + 2*GIOCO;
-    y_retro = Y_PARETE_RETRO - 0.5;
-    y_centro = y_retro - TP_Y/2;
+    y_bordo = Y_PARETE_RETRO + TP_INCASSO;   // bordo della basetta, dentro l'incasso
+    y_retro = Y_PARETE_RETRO - 0.5;          // la torretta si ferma qui
+    lung = y_retro - (y_bordo - TP_Y);
+    y_centro = y_retro - lung/2;
     translate([USB_X, y_centro, FONDO_SP])
         difference() {
             union() {
                 // colonna piena fino alla basetta
                 translate([0, 0, h/2])
-                    cube([lx + 2*TP_BORDO, TP_Y, h], center = true);
+                    cube([lx + 2*TP_BORDO, lung, h], center = true);
                 // sponde laterali che tengono la basetta
                 translate([0, 0, h + (TP_PCB_SP + 0.8)/2])
-                    cube([lx + 2*TP_BORDO, TP_Y, TP_PCB_SP + 0.8], center = true);
+                    cube([lx + 2*TP_BORDO, lung, TP_PCB_SP + 0.8], center = true);
             }
             translate([0, 0, h + (TP_PCB_SP + 1)/2])
-                cube([lx, TP_Y + 0.2, TP_PCB_SP + 1.01], center = true);
+                cube([lx, lung + 0.2, TP_PCB_SP + 1.01], center = true);
             // scavo sotto: i componenti saldati sotto la basetta, e meno plastica
             translate([0, -2, h/2 + 1])
-                cube([lx - 4, TP_Y - 8, h], center = true);
+                cube([lx - 4, lung - 8, h], center = true);
         }
 }
 
@@ -103,7 +102,15 @@ module taglio_interruttore() {
         cube([SW_VITI + 6, SW_FORO_Y + 6, SW_INCASSO + 0.1], center = true);
     for (sx = [-1, 1])
         translate([SW_X + sx * SW_VITI/2, SW_Y, -0.1])
-            cylinder(h = FONDO_SP + 0.2, d = 2.4);
+            cylinder(h = FONDO_SP + SW_RIALZO + 0.2, d = 2.4);
+}
+
+// Due rialzi sotto le alette: portano la faccia dell'interruttore a
+// SW_RIALZO sopra il fondo (vedi parametri-v0.scad).
+module rialzi_interruttore() {
+    for (sx = [-1, 1])
+        translate([SW_X + sx * SW_VITI/2, SW_Y, FONDO_SP - 0.01])
+            cylinder(h = SW_RIALZO + 0.01, d = 5.5);
 }
 
 // ---------- tasto genitori (come il cubo) ----------

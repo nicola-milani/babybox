@@ -7,7 +7,8 @@
 //   - fronte: tre tasti da 12 mm in fila (indietro, play, avanti)
 //             e i due del volume ai lati dell'altoparlante;
 //   - retro:  la USB-C del TP4056 dietro la porticina scorrevole;
-//   - fondo:  pezzo separato, fondo-v0.scad.
+//   - fondo:  pezzo separato, fondo-v0.scad, a incastro: qui i
+//             rinforzi con la gola in cui scattano le sue alette.
 // Spariti rispetto al cubo: cursore, tasti sul coperchio, LED,
 // code di rondine dei raccoglitori.
 //
@@ -20,6 +21,7 @@
 // ============================================================
 include <../../sorgenti/libreria.scad>
 include <parametri-v0.scad>
+include <aggancio-v0.scad>
 
 scocca_v0();
 
@@ -34,13 +36,14 @@ module scocca_v0() {
             }
             tubo_altoparlante();
             pad_sportello();
+            per_ogni_aggancio() rinforzo();
         }
         vaschetta_tessera();
         tagli_frontale();
         tagli_retro();
+        per_ogni_aggancio() gola();
     }
     appoggio_fondo();
-    pilastrini_fondo();
 }
 
 module cavita_interna() {
@@ -93,8 +96,8 @@ module tagli_frontale() {
             rotate([-90, 0, 0])
                 linear_extrude(height = PARETE + 0.2)
                     goccia(ARC_FORO + GIOCO_FORO);
-        // assottigliamento dall'interno (era per gli arcade a scatto;
-        // coi tasti a dado ARC_PANNELLO = PARETE e non si fa)
+        // assottigliamento dall'interno, se il filetto dei tasti non
+        // bastasse per parete + rondella + dado (ARC_PANNELLO < PARETE)
         if (PARETE > ARC_PANNELLO)
         translate([p[0], -BOX_Y/2 + ARC_PANNELLO, p[1]])
             rotate([-90, 0, 0])
@@ -130,8 +133,6 @@ module goccia(d) {
 
 // ---------- retro: USB-C dietro la porticina, sfiati ----------
 // Copiato dal cubo: la porticina (case/stl/sportello-usb.stl) e' la stessa.
-PAD_SPORT_SP = 3.4;
-
 module pad_sportello() {
     lung = SPORT_CORSA_X2 - SPORT_CORSA_X1 + 12;
     translate([(SPORT_CORSA_X1 + SPORT_CORSA_X2)/2,
@@ -148,6 +149,11 @@ module tagli_retro() {
         cube([corsa, SPORT_PROF_APE + 0.1, SPORT_APERTURA], center = true);
     translate([USB_X, BOX_Y/2 - PARETE - PAD_SPORT_SP/2, USB_Z])
         cava_y(USB_W, USB_H, PARETE + PAD_SPORT_SP + 1, r = 1.2);
+    // incasso per il bordo della basetta del TP4056 (vedi TP_INCASSO)
+    z0 = TP_SOTTO_Z - 0.5;
+    z1 = USB_Z + TP_USB_H/2 + 0.5;
+    translate([USB_X, BOX_Y/2 - PARETE - PAD_SPORT_SP + TP_INCASSO/2 - 0.05, (z0 + z1)/2])
+        cube([TP_X + 2*GIOCO, TP_INCASSO + 0.1, z1 - z0], center = true);
     // forellino accanto alla presa: si vedono i LED di carica del TP4056
     translate([USB_X, BOX_Y/2 - PARETE/2, USB_Z + 9])
         cava_y(3, 3, PARETE + PAD_SPORT_SP + 1, r = 1.4);
@@ -156,16 +162,9 @@ module tagli_retro() {
             cava_y(6, 22, PARETE + 1, r = 2);
 }
 
-// ---------- appoggio e viti del fondo ----------
-BOSS_POS_X = BOX_X/2 - RAGGIO_VERT;
-BOSS_POS_Y = BOX_Y/2 - RAGGIO_VERT;
-
-module pilastrini_fondo() {
-    for (sx = [-1, 1], sy = [-1, 1])
-        translate([sx * BOSS_POS_X, sy * BOSS_POS_Y, FONDO_SP])
-            boss_fondo(12);
-}
-
+// ---------- appoggio del fondo ----------
+// Il fondo spinge contro questa battuta e le alette lo tengono li'.
+// Dove passano le alette la battuta e' interrotta.
 module appoggio_fondo() {
     lar = 3;
     alt = 5;
@@ -180,5 +179,6 @@ module appoggio_fondo() {
         translate([0, 0, FONDO_SP - 0.1])
             piastra(BOX_X - 2*PARETE - 2*lar, BOX_Y - 2*PARETE - 2*lar,
                     alt + 0.2, max(RAGGIO_VERT - PARETE - lar, 0.6));
+        per_ogni_aggancio() varco_appoggio();
     }
 }
