@@ -1,0 +1,343 @@
+<title>Taratura MT3608</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Scheda di banco: una colonna da leggere col saldatore in mano,
+   ogni passo col suo disegno; colori dei fili = colori veri. */
+:root {
+  --bg: #f2f4f5;
+  --carta: #ffffff;
+  --fg: #1d232a;
+  --tenue: #59636d;
+  --linea: #d5dbe0;
+  --pos: #c62f28;          /* filo rosso, + */
+  --neg: #2a2f36;          /* filo nero, − */
+  --pcb-tp: #1f4f8f;       /* basetta blu del TP4056 */
+  --pcb-mt: #1f6b3a;       /* basetta verde dell'MT3608 */
+  --rame: #c08a2d;         /* piazzole e vite del trimmer */
+  --ok: #2b8a57;
+  --attenzione: #b8540f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --testo: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+    --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+    --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+  --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+  --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.55 var(--testo);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.pagina { max-width: 860px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font: 700 2.4rem/1.05 var(--display); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+h2 { font: 700 1.5rem/1.15 var(--display); margin: 0; letter-spacing: 0.02em; text-wrap: balance; }
+p { margin: 0; max-width: 65ch; }
+.intro { display: grid; gap: 10px; }
+.obiettivo {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  font-family: var(--mono); font-weight: 700;
+}
+.obiettivo .valore { font-size: 2rem; color: var(--ok); }
+.obiettivo .nota { font: 400 0.95rem var(--testo); color: var(--tenue); }
+.blocco { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.avviso { border-left: 4px solid var(--attenzione); }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.passo { display: grid; gap: 12px; min-width: 0; }
+.passo-testa { display: flex; align-items: center; gap: 12px; }
+.passo-testa input { width: 22px; height: 22px; accent-color: var(--ok); flex: none; }
+.passo-testa label { cursor: pointer; }
+.passo-num { font: 700 1rem var(--mono); color: var(--tenue); }
+.fatto h2 { color: var(--tenue); text-decoration: line-through; text-decoration-thickness: 2px; }
+figure { margin: 0; display: grid; gap: 8px; }
+figure .tela { overflow-x: auto; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; color: var(--fg); }
+figcaption { font-size: 0.93rem; color: var(--tenue); max-width: 70ch; }
+.lettura { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+th { font: 700 0.8rem var(--testo); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tenue); }
+.tabella { overflow-x: auto; }
+kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius: 4px; padding: 0 4px; }
+</style>
+
+<main class="pagina">
+  <section class="intro">
+    <h1>Taratura dell'elevatore MT3608</h1>
+    <p>L'MT3608 alza la tensione della cella 18650 (da 3,0 a 4,2 V) ai 5 V che servono alla Freenove. Appena comprato può dare 20 V e più: va regolato col multimetro <strong>prima</strong> di collegarlo a qualunque cosa.</p>
+    <div class="obiettivo"><span>Obiettivo:</span><span class="valore lettura">5,0 V</span><span class="nota">va bene da 4,95 a 5,10 V, misurati su VOUT+ e VOUT−</span></div>
+  </section>
+
+  <section class="blocco">
+    <h2>Cosa serve</h2>
+    <ul>
+      <li>Cella 18650 e portabatteria coi fili rosso e nero</li>
+      <li>Un TP4056 (basetta blu, una USB-C) e un MT3608 (basetta col cubetto blu del trimmer)</li>
+      <li>Due fili del cavo di rete, lunghi una decina di centimetri</li>
+      <li>Saldatore, stagno, multimetro, cacciavite piccolo a taglio</li>
+    </ul>
+  </section>
+
+  <section class="blocco avviso">
+    <h2>Tre regole</h2>
+    <ul>
+      <li><strong>La cella resta fuori dal portabatteria finché non hai finito di saldare.</strong> Una cella al litio in corto scalda in pochi secondi.</li>
+      <li><strong>B+ e B− non vanno invertiti.</strong> Il TP4056 si protegge da tutto tranne che dalla batteria al contrario.</li>
+      <li><strong>Sull'uscita dell'MT3608 non va collegato niente</strong>, solo i puntali del multimetro.</li>
+    </ul>
+  </section>
+
+  <figure>
+    <div class="tela">
+      <svg viewBox="0 0 900 345" role="img" aria-label="Schema: portabatteria su B più e B meno del TP4056, OUT più e OUT meno del TP4056 su VIN più e VIN meno dell'MT3608, multimetro su VOUT più e VOUT meno">
+        <defs>
+          <marker id="freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- portabatteria -->
+        <rect x="60" y="22" width="260" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="90" y="32" width="200" height="26" rx="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="190" y="50" font-size="13" text-anchor="middle" fill="currentColor">cella 18650</text>
+        <text x="74" y="51" font-size="18" font-weight="700" fill="var(--pos)">+</text>
+        <text x="300" y="51" font-size="18" font-weight="700" fill="currentColor">−</text>
+        <text x="190" y="14" font-size="13" text-anchor="middle" fill="currentColor">portabatteria</text>
+
+        <!-- fili del portabatteria -->
+        <polyline points="60,45 40,45 40,95 355,95 355,128" fill="none" stroke="var(--pos)" stroke-width="3"/>
+        <polyline points="320,45 405,45 405,128" fill="none" stroke="var(--neg)" stroke-width="3"/>
+        <text x="200" y="88" font-size="12" text-anchor="middle" fill="var(--pos)">rosso → B+</text>
+        <text x="412" y="80" font-size="12" fill="currentColor">nero → B−</text>
+
+        <!-- TP4056 -->
+        <rect x="290" y="128" width="180" height="140" rx="4" fill="var(--pcb-tp)" opacity="0.18" stroke="var(--pcb-tp)" stroke-width="2"/>
+        <g fill="var(--rame)">
+          <rect x="301" y="128" width="22" height="22"/><rect x="344" y="128" width="22" height="22"/>
+          <rect x="394" y="128" width="22" height="22"/><rect x="437" y="128" width="22" height="22"/>
+        </g>
+        <g font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">
+          <text x="312" y="166">OUT+</text><text x="355" y="166">B+</text><text x="405" y="166">B−</text><text x="448" y="166">OUT−</text>
+        </g>
+        <text x="380" y="210" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">TP4056</text>
+        <rect x="355" y="258" width="50" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="380" y="300" font-size="11" text-anchor="middle" fill="currentColor">USB-C: ora non serve</text>
+
+        <!-- fili verso l'MT3608 -->
+        <polyline points="312,128 312,112 272,112 272,316 575,316 575,247" fill="none" stroke="var(--pos)" stroke-width="3"/>
+        <polyline points="448,128 448,112 575,112 575,153" fill="none" stroke="var(--neg)" stroke-width="3"/>
+        <text x="430" y="336" font-size="12" text-anchor="middle" fill="var(--pos)">OUT+ → VIN+ (qui andrà l'interruttore)</text>
+        <text x="512" y="105" font-size="12" text-anchor="middle" fill="currentColor">OUT− → VIN−</text>
+
+        <!-- MT3608 -->
+        <rect x="560" y="140" width="170" height="120" rx="4" fill="var(--pcb-mt)" opacity="0.18" stroke="var(--pcb-mt)" stroke-width="2"/>
+        <g fill="var(--rame)">
+          <rect x="564" y="153" width="22" height="22"/><rect x="564" y="225" width="22" height="22"/>
+          <rect x="704" y="153" width="22" height="22"/><rect x="704" y="225" width="22" height="22"/>
+        </g>
+        <g font-size="12" font-weight="700" fill="currentColor">
+          <text x="592" y="168">VIN−</text><text x="592" y="240">VIN+</text>
+          <text x="698" y="168" text-anchor="end">VOUT−</text><text x="698" y="240" text-anchor="end">VOUT+</text>
+        </g>
+        <rect x="622" y="178" width="34" height="22" rx="2" fill="#2b62c9" stroke="currentColor" stroke-width="1"/>
+        <circle cx="650" cy="189" r="5" fill="var(--rame)"/>
+        <text x="639" y="214" font-size="11" text-anchor="middle" fill="currentColor">trimmer</text>
+        <text x="645" y="132" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">MT3608</text>
+
+        <!-- multimetro -->
+        <polyline points="726,164 760,164 760,120 800,120" fill="none" stroke="var(--neg)" stroke-width="2.5" marker-end="url(#freccia)"/>
+        <polyline points="726,236 790,236 790,200 800,200" fill="none" stroke="var(--pos)" stroke-width="2.5"/>
+        <rect x="800" y="96" width="86" height="130" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="812" y="108" width="62" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="843" y="129" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ok)" font-family="var(--mono)">5.00</text>
+        <text x="843" y="166" font-size="12" text-anchor="middle" fill="currentColor">V⎓ 20</text>
+        <text x="843" y="246" font-size="12" text-anchor="middle" fill="currentColor">multimetro</text>
+        <text x="796" y="114" font-size="11" text-anchor="end" fill="currentColor">COM</text>
+        <text x="796" y="196" font-size="11" text-anchor="end" fill="var(--pos)">V</text>
+      </svg>
+    </div>
+    <figcaption>Tutto il circuito della taratura. Le piazzole del TP4056 sono nell'ordine della tua basetta: OUT+, B+, B−, OUT−. Sull'MT3608 la posizione delle sigle cambia da modulo a modulo: conta quello che c'è stampato, non il disegno. Le due piazzole «+ −» accanto alla USB-C del TP4056 non si usano.</figcaption>
+  </figure>
+
+  <section class="passo" id="p1">
+    <div class="passo-testa"><input type="checkbox" id="c1"><label for="c1"><span class="passo-num">1</span></label><h2><label for="c1">Controlla la cella</label></h2></div>
+    <p>Multimetro su <strong>V⎓ 20</strong> (tensione continua, il simbolo con la linea dritta). Puntale nero nella presa <kbd>COM</kbd>, rosso nella presa <kbd>VΩmA</kbd>. Tocca i due poli della cella.</p>
+    <figure>
+      <div class="tela">
+        <svg viewBox="0 0 640 230" role="img" aria-label="Il selettore del multimetro va sul 20 della zona V con la linea dritta; puntale nero in COM, rosso in V Omega mA">
+          <rect x="20" y="10" width="220" height="210" rx="14" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="45" y="24" width="170" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="130" y="55" font-size="24" font-weight="700" text-anchor="middle" fill="var(--ok)" font-family="var(--mono)">3.85</text>
+          <circle cx="130" cy="130" r="44" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="130" y1="130" x2="98" y2="98" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <text x="86" y="88" font-size="13" font-weight="700" text-anchor="end" fill="var(--ok)">V⎓ 20</text>
+          <text x="182" y="96" font-size="12" fill="currentColor">V~</text>
+          <text x="186" y="150" font-size="12" fill="currentColor">Ω</text>
+          <text x="78" y="160" font-size="12" text-anchor="middle" fill="currentColor">A</text>
+          <circle cx="60" cy="205" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="130" cy="205" r="7" fill="var(--neg)"/>
+          <circle cx="200" cy="205" r="7" fill="var(--pos)"/>
+          <text x="60" y="190" font-size="10" text-anchor="middle" fill="currentColor">10A</text>
+          <text x="130" y="190" font-size="10" text-anchor="middle" fill="currentColor">COM</text>
+          <text x="200" y="190" font-size="10" text-anchor="middle" fill="currentColor">VΩmA</text>
+
+          <!-- scala della cella -->
+          <g transform="translate(300,40)">
+            <text x="0" y="0" font-size="13" font-weight="700" fill="currentColor">Che cosa vuol dire la lettura</text>
+            <rect x="0" y="22" width="300" height="20" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="0" y="22" width="60" height="20" fill="var(--attenzione)" opacity="0.55"/>
+            <rect x="100" y="22" width="200" height="20" fill="var(--ok)" opacity="0.45"/>
+            <g font-size="11" text-anchor="middle" fill="currentColor">
+              <text x="0" y="58">2,0</text><text x="60" y="58">2,5</text><text x="100" y="58">3,0</text><text x="220" y="58">3,7</text><text x="300" y="58">4,2 V</text>
+            </g>
+            <text x="30" y="80" font-size="11" text-anchor="middle" fill="var(--attenzione)">non usarla</text>
+            <text x="200" y="80" font-size="11" text-anchor="middle" fill="var(--ok)">va bene</text>
+            <text x="0" y="120" font-size="12" fill="currentColor">Fra 2,5 e 3,0 V è molto scarica:</text>
+            <text x="0" y="138" font-size="12" fill="currentColor">si può usare, ma va ricaricata subito.</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Selettore sul 20 della zona V⎓: il fondo scala più vicino sopra i 4,2 V della cella e i 5 V dell'uscita. Se compare un «−» davanti al numero, hai i puntali invertiti: niente di rotto.</figcaption>
+    </figure>
+  </section>
+
+  <section class="passo" id="p2">
+    <div class="passo-testa"><input type="checkbox" id="c2"><label for="c2"><span class="passo-num">2</span></label><h2><label for="c2">Salda il portabatteria al TP4056</label></h2></div>
+    <p>Rosso su <strong>B+</strong>, nero su <strong>B−</strong>. Prima metti un velo di stagno sulla piazzola e sulla punta del filo, poi appoggiali e scalda insieme per un paio di secondi. Queste saldature restano così anche nel box.</p>
+    <figure>
+      <div class="tela">
+        <svg viewBox="0 0 640 150" role="img" aria-label="Saldatura in tre tempi: stagnare la piazzola, stagnare il filo, unire scaldando">
+          <defs>
+            <marker id="freccia2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          </defs>
+          <!-- 1 piazzola stagnata -->
+          <rect x="40" y="80" width="120" height="20" fill="var(--pcb-tp)" opacity="0.25"/>
+          <rect x="80" y="70" width="40" height="14" fill="var(--rame)"/>
+          <path d="M82,70 Q100,58 118,70 z" fill="currentColor" opacity="0.55"/>
+          <text x="100" y="128" font-size="12" text-anchor="middle" fill="currentColor">piazzola con un velo di stagno</text>
+          <line x1="180" y1="80" x2="230" y2="80" stroke="currentColor" stroke-width="1.5" marker-end="url(#freccia2)"/>
+          <!-- 2 filo stagnato -->
+          <line x1="260" y1="70" x2="350" y2="70" stroke="var(--pos)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="350" y1="70" x2="378" y2="70" stroke="var(--rame)" stroke-width="4" stroke-linecap="round"/>
+          <text x="320" y="128" font-size="12" text-anchor="middle" fill="currentColor">3 mm di filo spelato e stagnato</text>
+          <line x1="400" y1="80" x2="450" y2="80" stroke="currentColor" stroke-width="1.5" marker-end="url(#freccia2)"/>
+          <!-- 3 unione -->
+          <rect x="470" y="80" width="140" height="20" fill="var(--pcb-tp)" opacity="0.25"/>
+          <rect x="520" y="70" width="40" height="14" fill="var(--rame)"/>
+          <line x1="470" y1="66" x2="535" y2="66" stroke="var(--pos)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M522,70 Q540,52 558,70 z" fill="currentColor" opacity="0.55"/>
+          <line x1="585" y1="20" x2="555" y2="58" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <text x="600" y="18" font-size="11" fill="currentColor">punta</text>
+          <text x="540" y="128" font-size="12" text-anchor="middle" fill="currentColor">appoggia e scalda 2 s</text>
+        </svg>
+      </div>
+      <figcaption>Una buona saldatura è lucida e ha la forma di un piccolo vulcano. Se è opaca e granulosa, riscaldala ancora un attimo.</figcaption>
+    </figure>
+  </section>
+
+  <section class="passo" id="p3">
+    <div class="passo-testa"><input type="checkbox" id="c3"><label for="c3"><span class="passo-num">3</span></label><h2><label for="c3">Collega il TP4056 all'MT3608</label></h2></div>
+    <p>Due fili del cavo di rete: <strong>OUT+ → VIN+</strong> e <strong>OUT− → VIN−</strong>, come nel primo disegno. Tienili lunghi una decina di centimetri: più avanti il filo del + si taglia per metterci l'interruttore. All'uscita dell'MT3608 non saldare niente.</p>
+  </section>
+
+  <section class="passo" id="p4">
+    <div class="passo-testa"><input type="checkbox" id="c4"><label for="c4"><span class="passo-num">4</span></label><h2><label for="c4">Metti la cella e controlla l'uscita del TP4056</label></h2></div>
+    <p>Infila la cella nel portabatteria rispettando il <strong>+</strong> stampato sulla plastica. Misura fra <strong>OUT+ e OUT−</strong> del TP4056: deve dare più o meno la tensione della cella.</p>
+    <p>Se legge <span class="lettura">0,00</span>, la protezione del TP4056 è in blocco: succede la prima volta che si collega una cella. Collega un caricatore USB-C al TP4056 per un secondo e staccalo: l'uscita si sblocca.</p>
+  </section>
+
+  <section class="passo" id="p5">
+    <div class="passo-testa"><input type="checkbox" id="c5"><label for="c5"><span class="passo-num">5</span></label><h2><label for="c5">Gira il trimmer fino a 5,0 V</label></h2></div>
+    <p>Puntali su <strong>VOUT+ (rosso) e VOUT− (nero)</strong> dell'MT3608. Col cacciavite gira la vitina dorata del trimmer <strong>in senso antiorario</strong>, a piccoli passi, guardando il multimetro.</p>
+    <figure>
+      <div class="tela">
+        <svg viewBox="0 0 640 250" role="img" aria-label="Trimmer multigiro: in senso antiorario la tensione di solito scende, in senso orario sale. Scala da 0 a 25 volt con la fascia buona fra 4,95 e 5,10 volt">
+          <defs>
+            <marker id="freccia3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+            <marker id="freccia4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--attenzione)"/></marker>
+          </defs>
+          <!-- trimmer ingrandito -->
+          <rect x="40" y="50" width="160" height="110" rx="6" fill="#2b62c9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="160" cy="105" r="24" fill="var(--rame)" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="145" y1="90" x2="175" y2="120" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <text x="80" y="110" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">103</text>
+          <text x="120" y="185" font-size="12" text-anchor="middle" fill="currentColor">trimmer multigiro, visto da sopra</text>
+          <!-- antiorario -->
+          <path d="M196,72 A46,46 0 0 0 118,90" fill="none" stroke="var(--ok)" stroke-width="3" marker-end="url(#freccia3)"/>
+          <text x="196" y="40" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ok)">antiorario: di solito scende</text>
+          <!-- orario -->
+          <path d="M126,140 A46,46 0 0 0 204,120" fill="none" stroke="var(--attenzione)" stroke-width="3" marker-end="url(#freccia4)"/>
+          <text x="200" y="210" font-size="13" font-weight="700" text-anchor="middle" fill="var(--attenzione)">orario: sale</text>
+
+          <!-- scala -->
+          <g transform="translate(300,70)">
+            <text x="0" y="-26" font-size="13" font-weight="700" fill="currentColor">Dove deve arrivare la lettura</text>
+            <rect x="0" y="0" width="300" height="22" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="58" y="0" width="5" height="22" fill="var(--ok)"/>
+            <rect x="66" y="0" width="234" height="22" fill="var(--attenzione)" opacity="0.25"/>
+            <g font-size="11" text-anchor="middle" fill="currentColor">
+              <text x="0" y="38">0</text><text x="60" y="38">5</text><text x="120" y="38">10</text><text x="180" y="38">15</text><text x="240" y="38">20</text><text x="300" y="38">25 V</text>
+            </g>
+            <line x1="60" y1="-6" x2="60" y2="-16" stroke="var(--ok)" stroke-width="2"/>
+            <text x="60" y="-8" font-size="11" text-anchor="start" dx="6" fill="var(--ok)">5,0 V</text>
+            <text x="183" y="15" font-size="11" text-anchor="middle" fill="currentColor">così può arrivare dalla fabbrica</text>
+            <text x="0" y="74" font-size="12" fill="currentColor">Il trimmer ha 20–25 giri: per un po' la lettura</text>
+            <text x="0" y="92" font-size="12" fill="currentColor">può non cambiare affatto. È normale, continua.</text>
+            <text x="0" y="122" font-size="12" fill="currentColor">Vicino ai 5 V vai a quarti di giro.</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Su quasi tutti gli MT3608 l'antiorario abbassa la tensione. Se dopo qualche giro sale invece di scendere, cambia verso. Il numero sul trimmer (spesso 103) è il suo valore, non una tensione.</figcaption>
+    </figure>
+    <p><strong>L'MT3608 non scende sotto la tensione della cella.</strong> Se giri troppo, l'uscita si ferma poco sotto la cella (per esempio <span class="lettura">3,6 V</span>) e non cala più: gira in senso orario finché torna a 5,0.</p>
+  </section>
+
+  <section class="passo" id="p6">
+    <div class="passo-testa"><input type="checkbox" id="c6"><label for="c6"><span class="passo-num">6</span></label><h2><label for="c6">Segna e smonta</label></h2></div>
+    <p>Scrivi il valore letto. Togli la cella dal portabatteria. Metti un pezzo di nastro sull'MT3608 con scritto <strong>5V</strong>: fra i cinque moduli uguali deve restare riconoscibile quello tarato. Il trimmer non va più toccato.</p>
+  </section>
+
+  <section class="blocco">
+    <h2>Se qualcosa non torna</h2>
+    <div class="tabella">
+      <table>
+        <thead><tr><th>Cosa vedi</th><th>Cosa vuol dire</th><th>Cosa fare</th></tr></thead>
+        <tbody>
+          <tr><td>OUT del TP4056 a <span class="lettura">0,00</span></td><td>Protezione in blocco</td><td>Un secondo di caricatore USB-C sul TP4056</td></tr>
+          <tr><td>VOUT non cambia dopo 30 giri</td><td>Stai girando verso il fondo corsa sbagliato, o il trimmer è guasto</td><td>Prova 30 giri nell'altro verso; se non cambia ancora, prendi un altro MT3608</td></tr>
+          <tr><td>VOUT fermo poco sotto la cella</td><td>Sei andato troppo giù</td><td>Senso orario finché torna a 5,0</td></tr>
+          <tr><td>Qualcosa scalda o puzza</td><td>Corto, o polarità invertita</td><td><strong>Togli subito la cella</strong> e ricontrolla B+ e B−</td></tr>
+          <tr><td>Numero con il «−» davanti</td><td>Puntali invertiti</td><td>Scambiali: la tensione è giusta</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Spunta dei passi: ricordata solo in questo browser.
+  document.querySelectorAll(".passo-testa input").forEach(function (c) {
+    const passo = c.closest(".passo");
+    try { c.checked = localStorage.getItem("mt3608-" + c.id) === "1"; } catch (e) {}
+    passo.classList.toggle("fatto", c.checked);
+    c.addEventListener("change", function () {
+      passo.classList.toggle("fatto", c.checked);
+      try { localStorage.setItem("mt3608-" + c.id, c.checked ? "1" : "0"); } catch (e) {}
+    });
+  });
+})();
+</script>
