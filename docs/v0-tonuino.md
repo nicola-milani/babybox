@@ -165,8 +165,11 @@ stanno in `parametri-v0.scad`, marcati `[VERIFICARE]`):
 - [ ] jack PJ-392: diametro del filetto. **Nella scocca il foro non c'è
       ancora**: va aggiunto prima di stampare la scocca
 
-**12 dicembre, sera: il fondo è in stampa** sulla Kobra 2 Neo
-(`./modelli-3d/slicer/slica.sh`, 2 h 12 min, circa 43 g di PETG).
+**12 dicembre, sera: il fondo è in stampa** sulla Kobra 2 Neo, in PLA
+opaco bianco (`./modelli-3d/slicer/slica.sh <stl> pla`, 2 h 10 min,
+42,5 g). In casa c'era PLA, non PETG: il primo tentativo, con un gcode da
+PETG e il piano a 80 °C, ha staccato il primo strato. Il PLA va bene per
+la v0 in casa; si deforma sopra i 55–60 °C, quindi niente sole né auto.
 
 Conviene stampare **prima il fondo** (2 ore) e provarci sopra portabatteria,
 TP4056 e interruttore: se torna, si lancia la scocca. Le alette si provano

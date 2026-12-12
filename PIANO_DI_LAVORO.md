@@ -15,8 +15,13 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 - **Modelli 3D:** misure prese col calibro su tasti, altoparlante,
   portabatteria, TP4056, interruttore e Freenove. Fondo a incastro, senza
   viti. **La scocca è pronta tranne il foro del jack.**
-- **Stampa:** **il fondo è in stampa** sulla Kobra 2 Neo (2 h 12 min).
-  Il gcode si rifà con `./modelli-3d/slicer/slica.sh <stl>`.
+- **Stampa:** **il fondo è in stampa** sulla Kobra 2 Neo, in **PLA opaco
+  bianco** (2 h 10 min, 42,5 g). Il primo tentativo è stato fermato: il
+  gcode era da PETG (piano a 80 °C) e il PLA si è staccato. Il gcode si
+  rifà con `./modelli-3d/slicer/slica.sh <stl> pla`.
+- **Filamento:** la bobina di PLA è da 250 g e fondo più scocca ne chiedono
+  circa 230 (scocca 186 g, 9 h 20 min). **Prima della scocca**: c'è PETG in
+  casa? Altrimenti pesare la bobina o comprarne una da 1 kg.
 - **Firmware:** il fork di ESPuino è configurato per la 1.0 (PN5180,
   manopola, LED sul 12). **Per la v0 mancano i pin**: RC522, tasti del
   volume, jack sul 16; e sulla Freenove il 48 è il suo LED WS2812, non un
@@ -32,7 +37,7 @@ avvio della Freenove.
 
 | | Cosa | ~ | Fatto quando |
 | --- | --- | --- | --- |
-| 1 | **Staccare la fotocamera** dalla Freenove: si alza la levetta del connettore piatto e si sfila il cavo | 2 min | Connettore vuoto, levetta abbassata |
+| 1 | ✅ **Staccare la fotocamera** dalla Freenove (fatto il 12 dicembre) | 2 min | Connettore vuoto, levetta abbassata |
 | 2 | **Tarare l'MT3608.** Fili del portabatteria su B+ (rosso) e B− del TP4056; OUT+ e OUT− sull'ingresso dell'MT3608; cella nel portabatteria. All'uscita dell'MT3608 **niente**, solo il multimetro. Trimmer in senso antiorario, anche parecchi giri | 20 min | 5,0 V ± 0,05 sull'uscita |
 | 3 | **Letture rimaste:** sigla della cella, corrente scritta sul fianco dell'interruttore, le due 100 kΩ misurate col multimetro, sigla del condensatore | 10 min | Quattro valori scritti |
 | 4 | **Saldare i pin a un MAX98357** Hailege | 10 min | Pin dritti, saldature lucide |

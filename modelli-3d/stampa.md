@@ -15,14 +15,22 @@ casa, il 12 dicembre, si è rivelata una Kobra 2 Neo.
 **Gcode con un comando** (Anycubic Slicer Next installato):
 
 ```
-./modelli-3d/slicer/slica.sh modelli-3d/v0/stl/fondo-v0.stl
+./modelli-3d/slicer/slica.sh modelli-3d/v0/stl/fondo-v0.stl pla
 ```
 
 Finisce in `~/Downloads`. Usa il profilo di sistema della Kobra 2 Neo
-(0,20 mm Standard) con 3 perimetri, 25 % e niente supporti, e il PETG
-Anycubic portato a 240 °C ugello, 80 °C piano, ventola 40–50 % (quello di
-sistema stava a 220 °C e ventola 60–80 %). I profili sono in
-`modelli-3d/slicer/kobra-2-neo/`.
+(0,20 mm Standard) con 3 perimetri, 25 % e niente supporti. Materiali:
+
+- `pla` (default): 215 °C il primo strato, poi 210; piano 60 °C. Il PLA di
+  sistema stava a 190 °C, poco per il PLA opaco che c'è in casa
+  (bobina: 205–215 °C fino a 100 mm/s).
+- `petg`: 240 °C ugello, 80 °C piano, ventola 40–50 % (quello di sistema
+  stava a 220 °C e ventola 60–80 %).
+
+**Il materiale deve essere quello nella stampante.** Il 12 dicembre un
+gcode da PETG su una bobina di PLA ha tenuto il piano a 80 °C: il primo
+strato è rimasto molle, l'ugello l'ha trascinato e i bordi si sono
+staccati. I profili sono in `modelli-3d/slicer/kobra-2-neo/`.
 
 | Pezzo | Materiale | Orientamento | Riemp. | Supporti | Tempo ~ |
 | --- | --- | --- | --- | --- | --- |
