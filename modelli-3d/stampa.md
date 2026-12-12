@@ -8,7 +8,21 @@
 > dischi della musica sono stati eliminati il 25 ottobre.
 
 Profilo di partenza: ugello 0,4 — altezza strato 0,2 mm — 3 perimetri.
-Stampante: Anycubic Kobra S2 / S3 Max (ci stanno tutti i pezzi in un pezzo solo).
+Stampante: **Anycubic Kobra 2 Neo** (piano 220 × 220, altezza 250: il cubo
+della v0 ci sta). Qui prima c'era scritto Kobra S2 / S3 Max: la stampante di
+casa, il 12 dicembre, si è rivelata una Kobra 2 Neo.
+
+**Gcode con un comando** (Anycubic Slicer Next installato):
+
+```
+./modelli-3d/slicer/slica.sh modelli-3d/v0/stl/fondo-v0.stl
+```
+
+Finisce in `~/Downloads`. Usa il profilo di sistema della Kobra 2 Neo
+(0,20 mm Standard) con 3 perimetri, 25 % e niente supporti, e il PETG
+Anycubic portato a 240 °C ugello, 80 °C piano, ventola 40–50 % (quello di
+sistema stava a 220 °C e ventola 60–80 %). I profili sono in
+`modelli-3d/slicer/kobra-2-neo/`.
 
 | Pezzo | Materiale | Orientamento | Riemp. | Supporti | Tempo ~ |
 | --- | --- | --- | --- | --- | --- |

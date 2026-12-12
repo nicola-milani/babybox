@@ -1,0 +1,11 @@
+{
+ "from": "User",
+ "inherits": "0.20mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle",
+ "name": "Box v0 PETG 0,2",
+ "print_settings_id": "Box v0 PETG 0,2",
+ "wall_loops": "3",
+ "sparse_infill_density": "25%",
+ "enable_support": "0",
+ "version": "1.3.2609.02",
+ "type": "process"
+}
