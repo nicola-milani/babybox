@@ -261,10 +261,10 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
 
   <section class="passo" id="p5">
     <div class="passo-testa"><input type="checkbox" id="c5"><label for="c5"><span class="passo-num">5</span></label><h2><label for="c5">Gira il trimmer fino a 5,0 V</label></h2></div>
-    <p>Puntali su <strong>VOUT+ (rosso) e VOUT− (nero)</strong> dell'MT3608. Col cacciavite gira la vitina dorata del trimmer <strong>in senso antiorario</strong>, a piccoli passi, guardando il multimetro.</p>
+    <p>Puntali su <strong>VOUT+ (rosso) e VOUT− (nero)</strong> dell'MT3608. Col cacciavite gira la vitina dorata del trimmer guardando il multimetro: <strong>in senso antiorario la tensione sale</strong>, in senso orario scende. Il verso si guarda dalla testa della vite, con la lama nella fessura.</p>
     <figure>
       <div class="tela">
-        <svg viewBox="0 0 640 250" role="img" aria-label="Trimmer multigiro: in senso antiorario la tensione di solito scende, in senso orario sale. Scala da 0 a 25 volt con la fascia buona fra 4,95 e 5,10 volt">
+        <svg viewBox="0 0 640 250" role="img" aria-label="Trimmer multigiro: in senso antiorario la tensione sale, in senso orario scende. Scala da 0 a 25 volt con la fascia buona fra 4,95 e 5,10 volt">
           <defs>
             <marker id="freccia3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
             <marker id="freccia4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--attenzione)"/></marker>
@@ -277,10 +277,10 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
           <text x="120" y="185" font-size="12" text-anchor="middle" fill="currentColor">trimmer multigiro, visto da sopra</text>
           <!-- antiorario -->
           <path d="M196,72 A46,46 0 0 0 118,90" fill="none" stroke="var(--ok)" stroke-width="3" marker-end="url(#freccia3)"/>
-          <text x="196" y="40" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ok)">antiorario: di solito scende</text>
+          <text x="196" y="40" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ok)">antiorario: sale</text>
           <!-- orario -->
           <path d="M126,140 A46,46 0 0 0 204,120" fill="none" stroke="var(--attenzione)" stroke-width="3" marker-end="url(#freccia4)"/>
-          <text x="200" y="210" font-size="13" font-weight="700" text-anchor="middle" fill="var(--attenzione)">orario: sale</text>
+          <text x="200" y="210" font-size="13" font-weight="700" text-anchor="middle" fill="var(--attenzione)">orario: scende</text>
 
           <!-- scala -->
           <g transform="translate(300,70)">
@@ -293,16 +293,16 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
             </g>
             <line x1="60" y1="-6" x2="60" y2="-16" stroke="var(--ok)" stroke-width="2"/>
             <text x="60" y="-8" font-size="11" text-anchor="start" dx="6" fill="var(--ok)">5,0 V</text>
-            <text x="183" y="15" font-size="11" text-anchor="middle" fill="currentColor">così può arrivare dalla fabbrica</text>
+            <text x="183" y="15" font-size="11" text-anchor="middle" fill="currentColor">dalla fabbrica può essere qui o al minimo</text>
             <text x="0" y="74" font-size="12" fill="currentColor">Il trimmer ha 20–25 giri: per un po' la lettura</text>
             <text x="0" y="92" font-size="12" fill="currentColor">può non cambiare affatto. È normale, continua.</text>
             <text x="0" y="122" font-size="12" fill="currentColor">Vicino ai 5 V vai a quarti di giro.</text>
           </g>
         </svg>
       </div>
-      <figcaption>Su quasi tutti gli MT3608 l'antiorario abbassa la tensione. Se dopo qualche giro sale invece di scendere, cambia verso. Il numero sul trimmer (spesso 103) è il suo valore, non una tensione.</figcaption>
+      <figcaption>Sul nostro MT3608 l'antiorario alza la tensione (provato il 13 dicembre 2026: da 3,42 a 5,00 V). Su altri lotti può essere il contrario: se dopo 30 giri non cambia niente, prova l'altro verso. Il numero sul trimmer (spesso 103) è il suo valore, non una tensione.</figcaption>
     </figure>
-    <p><strong>L'MT3608 non scende sotto la tensione della cella.</strong> Se giri troppo, l'uscita si ferma poco sotto la cella (per esempio <span class="lettura">3,6 V</span>) e non cala più: gira in senso orario finché torna a 5,0.</p>
+    <p><strong>L'MT3608 non scende sotto la tensione della cella.</strong> Al minimo l'uscita sta poco sotto la cella (con la cella a 3,55 V si legge <span class="lettura">3,42 V</span>) e per molti giri non si muove: gira in senso antiorario finché comincia a salire, poi rallenta e fermati a 5,0.</p>
   </section>
 
   <section class="passo" id="p6">
@@ -318,7 +318,7 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
         <tbody>
           <tr><td>OUT del TP4056 a <span class="lettura">0,00</span></td><td>Protezione in blocco</td><td>Un secondo di caricatore USB-C sul TP4056</td></tr>
           <tr><td>VOUT non cambia dopo 30 giri</td><td>Stai girando verso il fondo corsa sbagliato, o il trimmer è guasto</td><td>Prova 30 giri nell'altro verso; se non cambia ancora, prendi un altro MT3608</td></tr>
-          <tr><td>VOUT fermo poco sotto la cella</td><td>Sei andato troppo giù</td><td>Senso orario finché torna a 5,0</td></tr>
+          <tr><td>VOUT fermo poco sotto la cella</td><td>Il trimmer è al minimo</td><td>Senso antiorario, anche 20 giri, finché sale fino a 5,0</td></tr>
           <tr><td>Qualcosa scalda o puzza</td><td>Corto, o polarità invertita</td><td><strong>Togli subito la cella</strong> e ricontrolla B+ e B−</td></tr>
           <tr><td>Numero con il «−» davanti</td><td>Puntali invertiti</td><td>Scambiali: la tensione è giusta</td></tr>
         </tbody>
