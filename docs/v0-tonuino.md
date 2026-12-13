@@ -108,7 +108,7 @@ proprio per tasti arcade e tessera appoggiata sopra. Cambia il fronte.
 
 - **Sopra:** la vaschetta della tessera, chiusa dal `piatto-nfc`. Sotto il
   piatto si incolla l'RC522.
-- **Fronte:** in alto indietro, play, avanti; in basso volume − e + ai lati
+- **Fronte:** in alto da capo, play, avanti; in basso volume − e + ai lati
   dell'altoparlante. Fori a goccia troncata, così si stampano senza supporti;
   la punta resta sotto la flangia del tasto.
 - **Retro:** la USB-C del TP4056 dietro la porticina scorrevole, un

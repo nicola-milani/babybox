@@ -17,7 +17,7 @@ parte = "tutti";
 
 PEZZI = ["batteria", "tp4056", "interruttore", "mt3608", "millefori",
          "freenove", "max98357", "pcm5102a", "rc522", "altoparlante",
-         "tasti", "tasto_genitori", "jack", "tessera"];
+         "tasti_verde", "tasti_giallo", "tasti_blu", "tasto_genitori", "jack", "tessera"];
 
 for (p = PEZZI) if (parte == "tutti" || parte == p) componente(p);
 
@@ -32,7 +32,9 @@ module componente(p) {
     else if (p == "pcm5102a") pcm5102a();
     else if (p == "rc522") rc522();
     else if (p == "altoparlante") altoparlante();
-    else if (p == "tasti") tasti();
+    else if (p == "tasti_verde") tasti("verde");
+    else if (p == "tasti_giallo") tasti("giallo");
+    else if (p == "tasti_blu") tasti("blu");
     else if (p == "tasto_genitori") tasto_genitori();
     else if (p == "jack") jack();
     else if (p == "tessera") tessera();
@@ -167,10 +169,11 @@ module altoparlante() {
     }
 }
 
-module tasti() {
+module tasti(colore) {
     pos = concat([for (x = ARC_FILA_ALTA_X)  [x, ARC_FILA_ALTA_Z]],
                  [for (x = ARC_FILA_BASSA_X) [x, ARC_FILA_BASSA_Z]]);
-    for (p = pos) translate([p[0], -BOX_Y/2, p[1]]) rotate([90, 0, 0]) {
+    for (i = [0 : len(pos) - 1]) if (TASTI_COLORE[i] == colore)
+    let (p = pos[i]) translate([p[0], -BOX_Y/2, p[1]]) rotate([90, 0, 0]) {
         translate([0, 0, 0.01]) cylinder(h = 3, d = ARC_FLANGIA);       // testa, fuori
         translate([0, 0, -10]) cylinder(h = 10, d = ARC_FORO);          // corpo filettato
         translate([0, 0, -PARETE - 2]) cylinder(h = 2, d = ARC_DADO, $fn = 6);

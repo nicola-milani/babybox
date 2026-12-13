@@ -4,8 +4,9 @@
 // Il cubo del 18 ottobre, con il fronte rifatto:
 //   - sopra:  la vaschetta della tessera, chiusa dal piatto-nfc
 //             (sotto ci sta incollato l'RC522);
-//   - fronte: tre tasti da 12 mm in fila (indietro, play, avanti)
-//             e i due del volume ai lati dell'altoparlante;
+//   - fronte: tre tasti da 12 mm in fila (da capo, play, avanti)
+//             e i due del volume ai lati dell'altoparlante, ognuno
+//             col suo simbolo inciso sopra;
 //   - retro:  la USB-C del TP4056 dietro la porticina scorrevole, e a
 //             destra il jack delle cuffie nella sua tasca;
 //   - fondo:  pezzo separato, fondo-v0.scad, a incastro: qui i
@@ -42,6 +43,7 @@ module scocca_v0() {
         }
         vaschetta_tessera();
         tagli_frontale();
+        simboli_tasti();
         tagli_retro();
         foro_jack();
         per_ogni_aggancio() gola();
@@ -219,4 +221,40 @@ module tasca_jack() {
 module foro_jack() {
     translate([JK_X, BOX_Y/2 - PARETE/2, JK_Z]) rotate([90, 0, 0])
         cylinder(h = PARETE + 0.4, d = JK_FORO_D, center = true);
+}
+
+// ---------- simboli dei tasti ----------
+// Disegnati a mano (i caratteri dei simboli non sono in tutti i font):
+// tratti da 1,4 mm, larghi al massimo SIMB_ALTO + 2.
+module simboli_tasti() {
+    pos = posizioni_tasti();
+    for (i = [0 : len(pos) - 1])
+        translate([pos[i][0], -BOX_Y/2 + SIMB_PROF, pos[i][1] + SIMB_SOPRA])
+            rotate([90, 0, 0])
+                linear_extrude(height = SIMB_PROF + 0.1)
+                    simbolo(TASTI_FUNZIONE[i], SIMB_ALTO);
+}
+
+module simbolo(nome, h) {
+    t = 1.4;                                   // spessore del tratto
+    if (nome == "play") {                      // play / pausa
+        translate([-h/2 - 0.5, 0]) polygon([[0, -h/2], [0, h/2], [h * 0.75, 0]]);
+        for (x = [h * 0.42, h * 0.42 + t + 1]) translate([x, -h/2]) square([t, h]);
+    } else if (nome == "avanti") {
+        for (x = [-h * 0.7, -h * 0.1]) translate([x, 0]) polygon([[0, -h/2], [0, h/2], [h * 0.6, 0]]);
+        translate([h * 0.5, -h/2]) square([t, h]);
+    } else if (nome == "da_capo") {            // freccia antioraria: si torna all'inizio
+        r = h/2;
+        mirror([1, 0]) difference() {
+            circle(r = r, $fn = 48);
+            circle(r = r - t, $fn = 48);
+            polygon([[0, 0], [r + 1, r + 1], [-0.2, r + 1]]);   // varco in alto a destra
+        }
+        mirror([1, 0]) translate([0, r - t/2]) polygon([[-0.4, -2.2], [-0.4, 2.2], [3, 0]]);
+    } else if (nome == "meno") {
+        translate([-h/2, -t/2 - 0.1]) square([h, t + 0.2]);
+    } else if (nome == "piu") {
+        translate([-h/2, -t/2 - 0.1]) square([h, t + 0.2]);
+        translate([-t/2 - 0.1, -h/2]) square([t + 0.2, h]);
+    }
 }

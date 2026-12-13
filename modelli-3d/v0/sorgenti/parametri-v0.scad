@@ -39,6 +39,19 @@ ARC_FILA_ALTA_X  = [-38, 0, 38];
 ARC_FILA_BASSA_Z = 36;
 ARC_FILA_BASSA_X = [-43, 43];
 
+// Funzione e colore di ogni tasto, nello stesso ordine: fila alta da
+// sinistra, poi fila bassa. I GTIWUNG arrivano in coppie di colore
+// (rosso, verde, blu, giallo, bianco): le coppie vanno alle funzioni che
+// stanno insieme, il verde da solo al play. Rosso e bianco di scorta.
+TASTI_FUNZIONE = ["da_capo", "play", "avanti", "meno", "piu"];
+TASTI_COLORE   = ["giallo", "verde", "giallo", "blu", "blu"];
+
+// Simboli incisi sopra ogni tasto, sulla faccia del fronte. Si sentono al
+// tatto e si possono ripassare col pennarello indelebile.
+SIMB_ALTO    = 8;     // altezza del simbolo
+SIMB_PROF    = 0.6;   // profondita' dell'incisione (la parete e' 2,4)
+SIMB_SOPRA   = 14.5;  // dal centro del tasto al centro del simbolo
+
 // ---------- Altoparlante ----------
 // Tyenaza 4 ohm 3 W (B098TN7115), rimisurato il 13 dicembre dallo 0 del
 // nonio: 40 mm di diametro, 19 mm d'altezza col magnete.
