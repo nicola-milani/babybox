@@ -18,8 +18,15 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 - **Pezzi:** ordine Amazon partito l'11 dicembre, quasi tutto in casa.
   PCM5102A, millefori e RC522 (col portachiavi) in casa il 13; cavetti
   Dupont femmina-femmina il 14, tessere il 15.
-  Da Omega cella, portabatteria, interruttore, condensatore, resistenze;
-  il jack PJ-392 va preso o confermato.
+  Da Omega cella, portabatteria, interruttore, condensatore, resistenze.
+- **Da comprare** (Omega o Amazon):
+  - **LED di stato WS2812B singolo** su basetta tonda (~10 mm), un
+    pacchetto da 3-5: va nella tasca sotto il coperchio, dati sul GPIO 13.
+    Se non c'e', va bene qualsiasi LED della stessa famiglia: un pezzo da un
+    LED tagliato da una striscia WS2812B (5 V, 60 LED/m), un SK6812, o un
+    PL9823 da 5 mm coi piedini. La tasca si adatta alla forma.
+  - **Jack PJ-392** per le cuffie (5 piedini).
+  - **Bobina di PLA da 1 kg**, prima della scocca.
 - **Modelli 3D:** misure prese col calibro su tasti, altoparlante,
   portabatteria, TP4056, interruttore e Freenove. Fondo a incastro, senza
   viti. **La scocca è pronta tranne il foro del jack.**
