@@ -6,7 +6,8 @@
 //             (sotto ci sta incollato l'RC522);
 //   - fronte: tre tasti da 12 mm in fila (indietro, play, avanti)
 //             e i due del volume ai lati dell'altoparlante;
-//   - retro:  la USB-C del TP4056 dietro la porticina scorrevole;
+//   - retro:  la USB-C del TP4056 dietro la porticina scorrevole, e a
+//             destra il jack delle cuffie nella sua tasca;
 //   - fondo:  pezzo separato, fondo-v0.scad, a incastro: qui i
 //             rinforzi con la gola in cui scattano le sue alette.
 // Spariti rispetto al cubo: cursore, tasti sul coperchio, LED,
@@ -36,11 +37,13 @@ module scocca_v0() {
             }
             tubo_altoparlante();
             pad_sportello();
+            tasca_jack();
             per_ogni_aggancio() rinforzo();
         }
         vaschetta_tessera();
         tagli_frontale();
         tagli_retro();
+        foro_jack();
         per_ogni_aggancio() gola();
     }
     appoggio_fondo();
@@ -181,4 +184,39 @@ module appoggio_fondo() {
                     alt + 0.2, max(RAGGIO_VERT - PARETE - lar, 0.6));
         per_ogni_aggancio() varco_appoggio();
     }
+}
+
+// ---------- jack delle cuffie ----------
+// Tasca attaccata al retro: tre pareti e un tetto, aperta verso il fondo.
+// Il jack entra da sotto, si ferma contro il tetto e si incolla; la
+// spina lo spinge contro la parete di fondo della tasca. In stampa
+// (scocca capovolta) il tetto e' sorretto da uno scivolo a 45 gradi.
+Y_RETRO_INT = BOX_Y/2 - PARETE;
+
+module tasca_jack() {
+    sp = 1.6;
+    lx = JK_W + 2*GIOCO + 2*sp;
+    ly = JK_L + GIOCO + sp;
+    z_tetto = JK_Z + JK_H/2 + GIOCO;
+    z_basso = JK_Z - JK_H/2 - GIOCO;
+    difference() {
+        union() {
+            translate([JK_X - lx/2, Y_RETRO_INT - ly, z_basso])
+                cube([lx, ly + 0.1, z_tetto + sp - z_basso]);
+            // scivolo sopra il tetto, verso la parete
+            hull() {
+                translate([JK_X - lx/2, Y_RETRO_INT - ly, z_tetto + sp - 0.01])
+                    cube([lx, ly + 0.1, 0.01]);
+                translate([JK_X - lx/2, Y_RETRO_INT - 0.01, z_tetto + sp + ly])
+                    cube([lx, 0.11, 0.01]);
+            }
+        }
+        translate([JK_X - JK_W/2 - GIOCO, Y_RETRO_INT - JK_L - GIOCO, z_basso - 0.1])
+            cube([JK_W + 2*GIOCO, JK_L + GIOCO + 0.2, z_tetto - z_basso + 0.1]);
+    }
+}
+
+module foro_jack() {
+    translate([JK_X, BOX_Y/2 - PARETE/2, JK_Z]) rotate([90, 0, 0])
+        cylinder(h = PARETE + 0.4, d = JK_FORO_D, center = true);
 }

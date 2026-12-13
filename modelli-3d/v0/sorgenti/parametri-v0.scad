@@ -130,3 +130,71 @@ TP_SOTTO_Z   = USB_Z - TP_USB_H/2 - TP_PCB_SP;  // faccia inferiore della basett
 // serve a lasciare 0,3 mm fra la presa e la gola.
 PAD_SPORT_SP = 3.4;
 TP_INCASSO   = PARETE + PAD_SPORT_SP - SPORT_PROF_GOLA - 0.3 - TP_USB_SPORGE;  // 1,5
+
+// ============================================================
+// Alloggi dei componenti (13 dicembre). Ogni pezzo ha il suo posto:
+// sul fondo l'alimentazione e la millefori, sotto il piatto l'RC522,
+// sul retro il jack. Le misure segnate [VERIFICARE] sono quelle
+// tipiche del modulo, non ancora prese col calibro.
+// ============================================================
+
+// ---------- Millefori, sollevata sopra il TP4056 ----------
+// Sta sul fondo, cosi' aprendo il box l'elettronica viene via tutta
+// insieme. Quattro colonnine la tengono sopra la torretta del TP4056 e
+// davanti alla camera dell'altoparlante (che finisce a y = -29,6).
+MB_X        = 50;     // 5 x 7 cm [VERIFICARE]
+MB_Y        = 70;
+MB_SP       = 1.6;
+MB_FORO_D   = 2.0;    // fori agli angoli [VERIFICARE]
+MB_FORO_BORDO = 2.5;  // dal bordo al centro del foro [VERIFICARE]
+MB_CX       = -33;    // centro della basetta
+MB_CY       = 9;
+MB_Z        = 24;     // faccia inferiore: sopra presa e fili del TP4056 (19,8)
+MB_COL_D    = 6;
+
+// ---------- Moduli sulla millefori ----------
+// Freenove su due file di connettori femmina (si sfila); MAX98357 e
+// PCM5102A coi loro pin saldati nella millefori.
+FN_X        = 28;     // Freenove ESP32-S3 WROOM CAM, misurata
+FN_Y        = 57;     // 51 di basetta + le prese USB-C che sbordano
+FN_PCB_Y    = 51;
+FN_ALT      = 4.5;    // basetta + modulo con lo schermo [VERIFICARE]
+FN_FEMMINE  = 8.5;    // altezza dei connettori femmina
+MAX_X       = 17.8;   // [VERIFICARE]
+MAX_Y       = 19.3;
+PCM_X       = 18.5;   // [VERIFICARE]
+PCM_Y       = 32;
+PIN_PLASTICA = 2.5;   // la plastica nera dei pin, sotto i moduli
+
+// ---------- Elevatore MT3608, accanto all'interruttore ----------
+// Davanti a sinistra, fra l'interruttore e la millefori: i fili dal
+// TP4056 all'interruttore e all'MT3608 restano corti, e il trimmer
+// resta raggiungibile dall'alto.
+MT_X        = 37;     // [VERIFICARE]
+MT_Y        = 17;
+MT_ALT      = 11;     // basetta + trimmer blu [VERIFICARE]
+MT_CX       = -40;
+MT_CY       = -37.5;
+MT_SPONDA_H = 3;
+
+// ---------- RC522 sotto il piatto della tessera ----------
+// Incollato col retro contro il piatto (biadesivo spesso 1 mm: copre le
+// saldature dei pin), pin verso il basso. L'antenna sta nei 40 mm dal
+// lato opposto ai pin: il lettore e' spostato perche' l'antenna stia
+// sotto il centro della tessera.
+RC_X        = 60;     // [VERIFICARE]
+RC_Y        = 39.5;
+RC_SP       = 1.6;
+RC_SPOSTA_X = -10;    // centro del modulo rispetto al centro del piatto
+RC_GUIDA_H  = 2.5;    // altezza delle guide sotto il piatto
+
+// ---------- Jack delle cuffie PJ-392, sul retro a destra ----------
+// Lontano dalla porticina USB e sopra il portabatteria. Il corpo entra
+// da sotto in una tasca attaccata al retro; il foro lascia passare la
+// spina.
+JK_X        = 46;     // centro sul retro
+JK_Z        = 16;
+JK_L        = 12;     // lungo l'asse della spina [VERIFICARE: PJ-392 non ancora comprato]
+JK_W        = 6.2;
+JK_H        = 5.2;
+JK_FORO_D   = 6.5;    // la spina da 3,5 col suo collarino

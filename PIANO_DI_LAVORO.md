@@ -84,6 +84,24 @@ altoparlante coi fili del cavo di rete, e il primo suono.
   sui bordi al posto del nastro.
 - Se torna e il foro del jack è nel modello: **scocca stanotte** (10–14 h).
 
+### Modello con gli alloggi (14 dicembre)
+
+Ogni componente ha il suo posto, visibile coi fili nel
+[visore 3D](https://claude.ai/artifact/BtqCUFsxNHZerLbu2XwmAS). Componenti e
+fili stanno in `componenti-v0.scad` e `cavi-v0.scad` (non si stampano);
+nessuno tocca un altro né i pezzi stampati.
+
+- **Fondo da ristampare**: colonnine della millefori (24 mm, sopra il
+  TP4056) e angolari dell'MT3608 accanto all'interruttore.
+- **Scocca** (non ancora stampata): foro e tasca del jack, retro a destra.
+- **Piatto della tessera**: angolari per l'RC522, spostato di 10 mm perché
+  l'antenna stia sotto la tessera.
+- **Camera dell'altoparlante**: scanalatura d'uscita per i fili, che prima
+  restavano schiacciati contro il tubo.
+- **Da misurare prima di stampare**: millefori (lati, fori d'angolo e
+  distanza dal bordo), MT3608, RC522, PCM5102A, MAX98357; il jack PJ-392
+  quando c'è.
+
 ### I giorni dopo
 
 - **Domenica 13**: millefori e PCM5102A. ✅ Pin saldati a MAX98357 e

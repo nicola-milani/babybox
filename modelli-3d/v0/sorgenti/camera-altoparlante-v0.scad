@@ -41,5 +41,10 @@ module camera_v0() {
         // tacca per i due fili, sul bordo dell'innesto
         translate([INNESTO_D/2 - 1, 0, CAMERA_H])
             cylinder(h = INNESTO_H + 1, d = 3.2);
+        // e la sua uscita: una scanalatura nella faccia che batte contro
+        // il tubo, fino al bordo esterno. Senza, i fili restavano
+        // schiacciati fra la camera e la fine del tubo.
+        translate([INNESTO_D/2 - 1, -1.6, CAMERA_H - 2])
+            cube([ALT_TUBO_OD/2 - INNESTO_D/2 + 2, 3.2, 2.1]);
     }
 }

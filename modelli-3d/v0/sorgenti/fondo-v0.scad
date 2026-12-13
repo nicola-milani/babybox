@@ -9,8 +9,9 @@
 // niente colonnine della millefori, niente viti: il fondo si tiene
 // con quattro alette a scatto (aggancio-v0.scad). Si sgancia con un
 // cacciavite piatto nelle tacche sotto il bordo, accanto alle alette.
-// In piu': le sponde del portabatteria e la torretta che porta il
-// TP4056 alla quota della presa USB-C sul retro.
+// In piu': le sponde del portabatteria, la torretta che porta il
+// TP4056 alla quota della presa USB-C sul retro, gli angolari
+// dell'MT3608 e le quattro colonnine della millefori (13 dicembre).
 // Restano l'interruttore e il foro del tasto genitori: alla v0
 // TonUINO il tasto non serve, a ESPuino si' (GPIO0).
 // ============================================================
@@ -32,6 +33,8 @@ module fondo_v0() {
             torretta_tp4056();
             sede_tasto_genitori();
             rialzi_interruttore();
+            colonnine_millefori();
+            sede_mt3608();
             per_ogni_aggancio() aletta();
         }
         per_ogni_aggancio() leva();
@@ -134,4 +137,44 @@ module sede_tasto_genitori() {
             translate([0, -(lato_int/2 + sp/2), h/2 + 0.6])
                 cube([4, sp + 0.4, h], center = true);
         }
+}
+
+// ---------- millefori ----------
+// Quattro colonnine sotto i fori d'angolo, con un perno che entra nel
+// foro: la basetta si appoggia, il perno la tiene in pianta, una goccia
+// di colla a caldo su ogni perno la ferma. Alte quanto basta a passare
+// sopra la presa e i fili del TP4056.
+function fori_millefori() = [
+    for (sx = [-1, 1], sy = [-1, 1])
+        [MB_CX + sx * (MB_X/2 - MB_FORO_BORDO), MB_CY + sy * (MB_Y/2 - MB_FORO_BORDO)]
+];
+
+module colonnine_millefori() {
+    for (p = fori_millefori())
+        translate([p[0], p[1], FONDO_SP - 0.01]) {
+            cylinder(h = MB_Z - FONDO_SP + 0.01, d = MB_COL_D);
+            // piede allargato: la colonnina e' alta e sottile
+            cylinder(h = 3, d1 = MB_COL_D + 4, d2 = MB_COL_D);
+            translate([0, 0, MB_Z - FONDO_SP])
+                cylinder(h = MB_SP + 0.6, d = MB_FORO_D - 0.3);
+        }
+}
+
+// ---------- MT3608 ----------
+// Quattro angolari bassi: la basetta ci cade dentro e si ferma col
+// biadesivo. I lati restano aperti per i fili ai quattro capi.
+module sede_mt3608() {
+    lx = MT_X + 2*GIOCO;
+    ly = MT_Y + 2*GIOCO;
+    sp = 1.6;
+    braccio = 5;
+    translate([MT_CX, MT_CY, FONDO_SP - 0.01])
+        for (sx = [-1, 1], sy = [-1, 1])
+            translate([sx * lx/2, sy * ly/2, 0])
+                difference() {
+                    translate([sx * (sp - braccio)/2, sy * (sp - braccio)/2, MT_SPONDA_H/2])
+                        cube([braccio + sp, braccio + sp, MT_SPONDA_H + 0.01], center = true);
+                    translate([-sx * braccio/2, -sy * braccio/2, MT_SPONDA_H/2])
+                        cube([braccio, braccio, MT_SPONDA_H + 1], center = true);
+                }
 }
