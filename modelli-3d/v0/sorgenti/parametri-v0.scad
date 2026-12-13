@@ -17,10 +17,9 @@
 // GTIWUNG, 12 pezzi in 6 colori, fili gia' saldati: corpo filettato
 // che si stringe col dado da dietro. Presi il 5 dicembre al posto degli
 // arcade EG Starts da 24 mm, che arrivavano l'11.
-// Misurati il 12 dicembre col calibro: filetto 12, 7 mm dal sotto della
-// testa alla fine del corpo (da ricontrollare: era letto dal bordo del
-// cursore), circa 6,5 mm di filetto. Rimisurati il 13 dicembre dallo 0
-// del nonio: testa 17,5, dado 16 ai vertici. Parete (2,4) + rondella spaccata (1,5) + dado (~2) fanno
+// Filetto 12 e circa 6,5 mm di filetto (letti dalla foto del calibro).
+// Rimisurati il 13 dicembre dallo 0 del nonio: testa 17,5, dado 16 ai
+// vertici, 10 mm dal sotto della testa alla fine del corpo. Parete (2,4) + rondella spaccata (1,5) + dado (~2) fanno
 // 5,9: ci sta, la parete resta piena. Se il dado morde poco, si toglie
 // la rondella e si mette una goccia di colla sul dado.
 ARC_FORO      = 12.0;  // filetto da 12
@@ -28,7 +27,7 @@ ARC_FLANGIA   = 17.5;  // diametro della testa a vista
 ARC_PANNELLO  = PARETE;// nessun assottigliamento: il filetto basta
 ARC_DADO      = 16;    // dado esagonale, da spigolo a spigolo
 ARC_SVASO_D   = 0;
-ARC_PROF      = 7 - ARC_PANNELLO + 1;  // ingombro dietro la parete, fili esclusi
+ARC_PROF      = 10 - ARC_PANNELLO + 1;  // ingombro dietro la parete, fili esclusi
 ARC_PUNTA     = 0.8;   // quanto la punta della goccia sporge dal cerchio:
                        // deve restare sotto la testa del tasto (17,5 > 12,25 + 1,6)
 
@@ -98,16 +97,15 @@ BATT_GUIDA_H  = 4;    // altezza delle sponde che lo tengono in posizione
 // 1,3 mm: si sposta con l'unghia, un bambino no.
 SW_VITI      = 20;
 SW_LEVA      = 6;
-SW_LEVA_A    = 4;
-SW_LEVA_B    = 5.5;
-SW_CORSA     = 3;
 SW_RIALZO    = SW_LEVA - FONDO_SP + 0.3;   // 3,3
 // Fessura per la levetta, che scorre lungo la linea dei fori (X). Non si
 // sa quale dei due lati della levetta stia lungo la corsa: la fessura e'
 // fatta per il lato lungo in tutti e due i versi, con 0,4 di gioco per
-// parte. Sotto il fondo non si vede.
-SW_FORO_X    = SW_LEVA_B + SW_CORSA + 0.8;   // 9,3
-SW_FORO_Y    = SW_LEVA_B + 0.8;              // 6,3
+// parte. Sotto il fondo non si vede. Numeri scritti per esteso: SW_FORO_*
+// esiste gia' in parametri.scad, e in OpenSCAD la riassegnazione prende
+// il posto della prima, dove le misure della levetta non ci sono ancora.
+SW_FORO_X    = 5.5 + 3 + 0.8;   // lato lungo + corsa + gioco = 9,3
+SW_FORO_Y    = 5.5 + 0.8;       // 6,3
 
 // ---------- Modulo di ricarica TP4056 USB-C ----------
 // La presa sta dietro la porticina scorrevole del retro (USB_X, USB_Z

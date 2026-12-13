@@ -139,29 +139,31 @@ PETG, ugello 0,4, strato 0,2, 3 perimetri, 25 % (come in `modelli-3d/stampa.md`)
 Nessun supporto.
 
 **Prima di lanciare la scocca, col calibro sui pezzi arrivati** (i valori
-stanno in `parametri-v0.scad`, marcati `[VERIFICARE]`):
+stanno in `parametri-v0.scad`). Le misure del 12 dicembre erano lette dal
+bordo del cursore del calibro invece che dallo 0 del nonio, circa 2,3 mm
+in meno ciascuna: il primo fondo stampato non accoglieva né il
+portabatteria né la levetta. **Rimisurate il 13 dicembre:**
 
-- [x] tasto da 12 mm (12 dicembre): filetto 12, testa 15, dado 19 ai
-      vertici, 7 mm dietro la testa, circa 6,5 mm di filetto. Niente
-      guarnizione: testa, parete, rondella spaccata, dado. Prima di
-      stampare, provare che il dado prenda un paio di giri pieni su
-      2,4 mm di spessore; se no, via la rondella e una goccia di colla
-- [x] altoparlante 4 Ω (`B098TN7115`, 12 dicembre): 38 mm di diametro,
-      circa 16 mm d'altezza. Tubo allungato a 22 mm, camera girata (fondo
-      chiuso dalla parte opposta all'altoparlante) e accorciata a 8 mm
-      per non toccare il portabatteria
-- [x] portabatteria di Omega (12 dicembre): 19 × 73, alto 16
-- [x] Freenove ESP32-S3 CAM (12 dicembre): basetta 26 × 48, 55 con l'antenna
-      del modulo che sporge in cima. Due USB-C sul lato corto opposto
-- [x] TP4056 (12 dicembre): basetta 15 × 25, USB-C alta 3 che sborda di
-      ~1 mm. Il bordo della basetta entra per 1,5 mm in un incasso del
-      retro: così la presa sta a ridosso della porticina e la spina entra
-      fino in fondo (col retro spesso 5,8 mm non ci arrivava)
-- [x] interruttore di Omega (12 dicembre): levetta 1 × 3 che sporge 3,5,
-      corsa ~1 mm, alette a 18 mm. La levetta è più lunga dei 3 mm del
-      fondo: l'interruttore sta su due rialzi da 0,8 sotto le alette e la
-      punta resta 0,3 mm dentro l'incasso. Si incolla, i fori delle alette
-      fanno da presa per la colla (`SW_*` in `parametri-v0.scad`)
+- [x] tasto da 12 mm: filetto 12, testa 17,5, dado 16 ai vertici, 10 mm
+      dietro la testa, circa 6,5 mm di filetto. Niente guarnizione: testa,
+      parete, rondella spaccata, dado. Prima di stampare, provare che il
+      dado prenda un paio di giri pieni su 2,4 mm di spessore; se no, via
+      la rondella e una goccia di colla
+- [x] altoparlante 4 Ω (`B098TN7115`): 40 mm di diametro, alto 19. Tubo
+      lungo 25 mm, camera girata (fondo chiuso dalla parte opposta
+      all'altoparlante) e corta 8 mm per non toccare il portabatteria
+- [x] portabatteria di Omega: 21 × 75,5, alto 19
+- [x] Freenove ESP32-S3 CAM: basetta 28 × 51, 57 con l'antenna del modulo
+      che sporge in cima. Due USB-C sul lato corto opposto
+- [x] TP4056: basetta 17 × 27, USB-C alta 3,5 che sborda di ~1 mm. Il
+      bordo della basetta entra per 1,5 mm in un incasso del retro: così
+      la presa sta a ridosso della porticina e la spina entra fino in
+      fondo (col retro spesso 5,8 mm non ci arrivava)
+- [x] interruttore di Omega: levetta 4 × 5,5 che sporge 6, corsa 3,
+      alette a 20 mm. La levetta è il doppio dei 3 mm del fondo:
+      l'interruttore sta su due rialzi da 3,3 sotto le alette e la punta
+      resta 0,3 mm dentro l'incasso. Si incolla, i fori delle alette fanno
+      da presa per la colla (`SW_*` in `parametri-v0.scad`)
 - [ ] jack PJ-392: diametro del filetto. **Nella scocca il foro non c'è
       ancora**: va aggiunto prima di stampare la scocca
 
