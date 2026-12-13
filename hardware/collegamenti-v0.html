@@ -1,0 +1,289 @@
+<title>Collegamenti della v0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Scheda di banco: una colonna da leggere col saldatore in mano,
+   ogni passo col suo disegno; colori dei fili = colori veri. */
+:root {
+  --bg: #f2f4f5;
+  --carta: #ffffff;
+  --fg: #1d232a;
+  --tenue: #59636d;
+  --linea: #d5dbe0;
+  --pos: #c62f28;          /* filo rosso, + */
+  --neg: #2a2f36;          /* filo nero, − */
+  --pcb-tp: #1f4f8f;       /* basetta blu del TP4056 */
+  --pcb-mt: #1f6b3a;       /* basetta verde dell'MT3608 */
+  --rame: #c08a2d;         /* piazzole e vite del trimmer */
+  --ok: #2b8a57;
+  --attenzione: #b8540f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --testo: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+    --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+    --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+  --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+  --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.55 var(--testo);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.pagina { max-width: 860px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font: 700 2.4rem/1.05 var(--display); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+h2 { font: 700 1.5rem/1.15 var(--display); margin: 0; letter-spacing: 0.02em; text-wrap: balance; }
+p { margin: 0; max-width: 65ch; }
+.intro { display: grid; gap: 10px; }
+.obiettivo {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  font-family: var(--mono); font-weight: 700;
+}
+.obiettivo .valore { font-size: 2rem; color: var(--ok); }
+.obiettivo .nota { font: 400 0.95rem var(--testo); color: var(--tenue); }
+.blocco { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.avviso { border-left: 4px solid var(--attenzione); }
+.esito { border-left: 4px solid var(--ok); }
+.esito th { text-transform: none; letter-spacing: 0; font-size: 0.95rem; width: 34%; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.passo { display: grid; gap: 12px; min-width: 0; }
+.passo-testa { display: flex; align-items: center; gap: 12px; }
+.passo-testa input { width: 22px; height: 22px; accent-color: var(--ok); flex: none; }
+.passo-testa label { cursor: pointer; }
+.passo-num { font: 700 1rem var(--mono); color: var(--tenue); }
+.fatto h2 { color: var(--tenue); text-decoration: line-through; text-decoration-thickness: 2px; }
+figure { margin: 0; display: grid; gap: 8px; }
+figure .tela { overflow-x: auto; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; color: var(--fg); }
+figcaption { font-size: 0.93rem; color: var(--tenue); max-width: 70ch; }
+.lettura { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+th { font: 700 0.8rem var(--testo); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tenue); }
+.tabella { overflow-x: auto; }
+kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius: 4px; padding: 0 4px; }
+code { font: 500 0.92em var(--mono); background: var(--bg); border: 1px solid var(--linea); border-radius: 4px; padding: 0 4px; }
+.pagina { max-width: 980px; }
+.esito { border-left: 4px solid var(--ok); }
+.gruppo { display: grid; gap: 10px; }
+.gruppo h3 { font: 700 1.2rem var(--display); margin: 0; letter-spacing: 0.02em; }
+.pin { font: 700 0.95rem var(--mono); white-space: nowrap; }
+.filo { display: inline-block; width: 26px; height: 8px; border-radius: 4px; vertical-align: middle; margin-right: 6px; border: 1px solid var(--linea); }
+.f-ar { background: #e07b22; } .f-bar { background: repeating-linear-gradient(90deg, #e07b22 0 5px, #f4f1ea 5px 10px); }
+.f-ve { background: #2f8a4c; } .f-bve { background: repeating-linear-gradient(90deg, #2f8a4c 0 5px, #f4f1ea 5px 10px); }
+.f-bl { background: #2b5fb8; } .f-bbl { background: repeating-linear-gradient(90deg, #2b5fb8 0 5px, #f4f1ea 5px 10px); }
+.f-ma { background: #7a4a1e; } .f-bma { background: repeating-linear-gradient(90deg, #7a4a1e 0 5px, #f4f1ea 5px 10px); }
+.f-ro { background: var(--pos); } .f-ne { background: var(--neg); }
+.aperte li { max-width: 70ch; }
+</style>
+
+<main class="pagina">
+  <section class="intro">
+    <h1>Collegamenti della v0</h1>
+    <p>Filo per filo, da dove a dove: Freenove, millefori, audio, cuffie, lettore NFC, tasti e batteria. Serve dalla fase 3 alla 6. I numeri sono i GPIO scritti sulla Freenove: <strong>prima di saldare, confronta ogni numero con la serigrafia della scheda</strong>.</p>
+    <div class="obiettivo"><span>Firmware:</span><span class="valore" style="font-size:1.4rem">boxstorie-v0</span><span class="nota">stessi pin, controllati da <code>firmware/prove.sh</code></span></div>
+  </section>
+
+  <figure>
+    <div class="tela">
+      <svg viewBox="0 0 960 560" role="img" aria-label="La Freenove al centro della millefori con le tre linee comuni; a sinistra i tasti e il lettore RC522, a destra MAX98357 con l'altoparlante e PCM5102A con il jack, in basso i tre fili che arrivano dal fondo">
+        <defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <g font-size="12" fill="currentColor">
+          <!-- millefori -->
+          <rect x="250" y="40" width="460" height="400" rx="6" fill="var(--rame)" opacity="0.12" stroke="var(--rame)" stroke-width="1.5"/>
+          <text x="480" y="30" text-anchor="middle" font-weight="700">millefori 50 × 70</text>
+          <!-- linee comuni -->
+          <line x1="270" y1="410" x2="690" y2="410" stroke="var(--pos)" stroke-width="4"/>
+          <line x1="270" y1="422" x2="690" y2="422" stroke="var(--attenzione)" stroke-width="4"/>
+          <line x1="270" y1="434" x2="690" y2="434" stroke="var(--neg)" stroke-width="4"/>
+          <text x="700" y="414">5 V</text><text x="700" y="426">3,3 V</text><text x="700" y="438">GND</text>
+          <!-- Freenove -->
+          <rect x="400" y="80" width="160" height="290" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="480" y="105" text-anchor="middle" font-weight="700" font-size="14">Freenove</text>
+          <text x="480" y="122" text-anchor="middle" font-size="11">microSD 38/39/40 · LED 48</text>
+          <g font-family="JetBrains Mono, monospace" font-size="11">
+            <text x="410" y="160">8 9 10 11 12</text><text x="410" y="176">RC522</text>
+            <text x="410" y="210">14 15 17 21 47</text><text x="410" y="226">tasti</text>
+            <text x="550" y="160" text-anchor="end">4 5 6</text><text x="550" y="176" text-anchor="end">I2S</text>
+            <text x="550" y="300" text-anchor="end">18 · 16</text><text x="550" y="316" text-anchor="end">SD · cuffie</text>
+            <text x="410" y="270">7 batteria</text>
+            <text x="480" y="345" text-anchor="middle">5V · 3V3 · GND</text>
+          </g>
+          <line x1="440" y1="355" x2="440" y2="408" stroke="var(--pos)" stroke-width="2"/>
+          <line x1="480" y1="355" x2="480" y2="420" stroke="var(--attenzione)" stroke-width="2"/>
+          <line x1="520" y1="355" x2="520" y2="432" stroke="var(--neg)" stroke-width="2"/>
+          <!-- partitore -->
+          <rect x="290" y="250" width="90" height="70" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="335" y="272" text-anchor="middle" font-weight="700">partitore</text>
+          <text x="335" y="290" text-anchor="middle" font-size="11">98,3k · 100,6k</text>
+          <text x="335" y="306" text-anchor="middle" font-size="11">100 nF</text>
+          <line x1="380" y1="270" x2="440" y2="270" stroke="currentColor" stroke-width="1.5" marker-end="url(#fr)"/>
+          <!-- MAX e PCM sulla millefori -->
+          <rect x="590" y="130" width="100" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="640" y="155" text-anchor="middle" font-weight="700">MAX98357</text>
+          <text x="640" y="172" text-anchor="middle" font-size="11">5 V</text>
+          <rect x="590" y="230" width="100" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="640" y="255" text-anchor="middle" font-weight="700">PCM5102A</text>
+          <text x="640" y="272" text-anchor="middle" font-size="11">5 V</text>
+          <line x1="560" y1="158" x2="588" y2="158" stroke="currentColor" stroke-width="1.5" marker-end="url(#fr)"/>
+          <line x1="560" y1="258" x2="588" y2="258" stroke="currentColor" stroke-width="1.5" marker-end="url(#fr)"/>
+          <!-- fuori dalla millefori: destra -->
+          <rect x="790" y="130" width="140" height="56" rx="4" fill="none" stroke="var(--tenue)" stroke-width="1.5"/>
+          <text x="860" y="155" text-anchor="middle" font-weight="700">altoparlante</text>
+          <text x="860" y="172" text-anchor="middle" font-size="11">2 fili intrecciati</text>
+          <line x1="690" y1="158" x2="788" y2="158" stroke="currentColor" stroke-width="1.5" marker-end="url(#fr)"/>
+          <rect x="790" y="230" width="140" height="70" rx="4" fill="none" stroke="var(--tenue)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="860" y="255" text-anchor="middle" font-weight="700">jack PJ-392</text>
+          <text x="860" y="272" text-anchor="middle" font-size="11">L · R · massa</text>
+          <text x="860" y="288" text-anchor="middle" font-size="11">contatto → 16</text>
+          <line x1="690" y1="258" x2="788" y2="258" stroke="currentColor" stroke-width="1.5" marker-end="url(#fr)"/>
+          <!-- sinistra -->
+          <rect x="30" y="130" width="160" height="56" rx="4" fill="none" stroke="var(--tenue)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="110" y="155" text-anchor="middle" font-weight="700">RC522</text>
+          <text x="110" y="172" text-anchor="middle" font-size="11">7 fili · 3,3 V, mai 5 V</text>
+          <line x1="190" y1="158" x2="398" y2="158" stroke="currentColor" stroke-width="1.5" marker-end="url(#fr)"/>
+          <rect x="30" y="190" width="160" height="56" rx="4" fill="none" stroke="var(--tenue)" stroke-width="1.5"/>
+          <text x="110" y="215" text-anchor="middle" font-weight="700">5 tasti sul fronte</text>
+          <text x="110" y="232" text-anchor="middle" font-size="11">5 fili + 1 GND comune</text>
+          <line x1="190" y1="210" x2="398" y2="210" stroke="currentColor" stroke-width="1.5" marker-end="url(#fr)"/>
+          <!-- fondo -->
+          <rect x="250" y="480" width="460" height="56" rx="4" fill="none" stroke="var(--ok)" stroke-width="2"/>
+          <text x="480" y="503" text-anchor="middle" font-weight="700">dal fondo: cella · TP4056 · interruttore · MT3608</text>
+          <text x="480" y="522" text-anchor="middle" font-size="11">3 fili lunghi 15–20 cm: 5 V, GND, + della cella dopo l'interruttore</text>
+          <line x1="330" y1="480" x2="330" y2="322" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fr)"/>
+          <line x1="440" y1="480" x2="440" y2="412" stroke="var(--pos)" stroke-width="2" marker-end="url(#fr)"/>
+          <line x1="520" y1="480" x2="520" y2="436" stroke="currentColor" stroke-width="2" marker-end="url(#fr)"/>
+        </g>
+      </svg>
+    </div>
+    <figcaption>La millefori è il centro: sopra la Freenove (meglio su due file di connettori femmina, così si toglie), MAX98357, PCM5102A, partitore e le tre linee comuni. Fuori, collegati con fili: altoparlante, jack, lettore, tasti e il fondo.</figcaption>
+  </figure>
+
+  <section class="blocco">
+    <h2>I colori dei fili</h2>
+    <p>Il cavo di rete ha otto fili: quattro colori, ognuno pieno e a strisce bianche. Rosso e nero a trefoli solo per l'alimentazione. Una regola sola: <strong>un gruppo, un colore</strong>, così da un filo staccato si capisce subito da dove viene.</p>
+    <div class="tabella">
+      <table>
+        <thead><tr><th>Filo</th><th>Per</th></tr></thead>
+        <tbody>
+          <tr><td><span class="filo f-ro"></span>rosso · <span class="filo f-ne"></span>nero</td><td>5 V e GND: fondo, linee comuni, moduli</td></tr>
+          <tr><td><span class="filo f-ar"></span><span class="filo f-bar"></span>arancio</td><td>audio I2S (BCLK, LRC, DIN) e SD del MAX98357</td></tr>
+          <tr><td><span class="filo f-ve"></span><span class="filo f-bve"></span>verde</td><td>lettore RC522</td></tr>
+          <tr><td><span class="filo f-bl"></span><span class="filo f-bbl"></span>blu</td><td>tasti</td></tr>
+          <tr><td><span class="filo f-ma"></span><span class="filo f-bma"></span>marrone</td><td>cuffie e batteria</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== tabelle ===================== -->
+  <section class="blocco gruppo">
+    <h2>Audio: MAX98357 e PCM5102A <span class="stato" style="font:600 .8rem var(--testo);color:var(--tenue)">fase 3 e 4</span></h2>
+    <div class="tabella"><table>
+      <thead><tr><th>Da</th><th>A</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td>Freenove <span class="pin">4</span></td><td>MAX98357 <b>BCLK</b> e PCM5102A <b>BCK</b></td><td>un filo che passa da tutti e due</td></tr>
+        <tr><td>Freenove <span class="pin">5</span></td><td>MAX98357 <b>LRC</b> e PCM5102A <b>LCK</b></td><td></td></tr>
+        <tr><td>Freenove <span class="pin">6</span></td><td>MAX98357 <b>DIN</b> e PCM5102A <b>DIN</b></td><td></td></tr>
+        <tr><td>Freenove <span class="pin">18</span></td><td>MAX98357 <b>SD</b></td><td>alto = suona; ESPuino lo abbassa con le cuffie</td></tr>
+        <tr><td>linea 5 V · GND</td><td>MAX98357 <b>Vin · GND</b>, PCM5102A <b>VIN · GND</b></td><td>MAX98357 <b>GAIN</b> scollegato (9 dB)</td></tr>
+        <tr><td>GND</td><td>PCM5102A <b>SCK</b></td><td>clock interno; sul retro ponticelli 1 basso, 2 basso, 3 alto, 4 basso</td></tr>
+        <tr><td>MAX98357 <b>+ · −</b></td><td>altoparlante</td><td>due fili intrecciati, nessuno dei due a GND</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="blocco gruppo">
+    <h2>Cuffie: jack PJ-392 <span class="stato" style="font:600 .8rem var(--testo);color:var(--tenue)">fase 4</span></h2>
+    <p>Il PJ-392 ha 5 piedini: massa, sinistro, destro e due contatti che toccano sinistro e destro <strong>solo senza spina</strong>. Quali siano lo dice il cicalino, prima di saldare:</p>
+    <ol>
+      <li>Senza spina, cerca le due coppie di piedini che suonano fra loro. In ogni coppia uno è il canale, l'altro il suo contatto.</li>
+      <li>Infila una spina qualunque: la coppia smette di suonare. Il piedino che resta collegato alla punta della spina è il canale; l'altro è il contatto.</li>
+      <li>Il piedino che suona col corpo della spina è la massa.</li>
+    </ol>
+    <div class="tabella"><table>
+      <thead><tr><th>Da</th><th>A</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td>PCM5102A <b>L</b> · <b>R</b> · <b>G</b></td><td>PJ-392 sinistro · destro · massa</td><td>i piedini d'uscita accanto al jack piccolo del modulo</td></tr>
+        <tr><td>PJ-392 contatto del <b>destro</b></td><td>Freenove <span class="pin">16</span></td><td>senza spina tocca il destro e legge basso; con la spina si apre e legge alto = cuffie</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="blocco gruppo">
+    <h2>Lettore NFC: RC522 <span class="stato" style="font:600 .8rem var(--testo);color:var(--tenue)">fase 5</span></h2>
+    <div class="tabella"><table>
+      <thead><tr><th>RC522</th><th>Freenove</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td><b>SDA</b></td><td><span class="pin">11</span></td><td>è il «chip select», non l'I2C</td></tr>
+        <tr><td><b>SCK</b></td><td><span class="pin">8</span></td><td></td></tr>
+        <tr><td><b>MOSI</b></td><td><span class="pin">9</span></td><td></td></tr>
+        <tr><td><b>MISO</b></td><td><span class="pin">10</span></td><td></td></tr>
+        <tr><td><b>RST</b></td><td><span class="pin">12</span></td><td></td></tr>
+        <tr><td><b>3.3V</b> · <b>GND</b></td><td>linea 3,3 V · GND</td><td><strong>mai al 5 V</strong>: l'RC522 si brucia</td></tr>
+        <tr><td><b>IRQ</b></td><td>—</td><td>non collegato</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="blocco gruppo">
+    <h2>Tasti <span class="stato" style="font:600 .8rem var(--testo);color:var(--tenue)">fase 5</span></h2>
+    <p>Ogni tasto ha due fili: uno al suo pin, l'altro a un GND comune a tutti e cinque. Nessuna resistenza: ci pensa la Freenove.</p>
+    <div class="tabella"><table>
+      <thead><tr><th>Tasto sul fronte</th><th>Freenove</th><th>Cosa fa</th></tr></thead>
+      <tbody>
+        <tr><td>in alto a sinistra</td><td><span class="pin">17</span></td><td>torna all'inizio della storia</td></tr>
+        <tr><td>in alto al centro</td><td><span class="pin">21</span></td><td>play / pausa; sveglia il box</td></tr>
+        <tr><td>in alto a destra</td><td><span class="pin">47</span></td><td>avanti</td></tr>
+        <tr><td>in basso a sinistra</td><td><span class="pin">14</span></td><td>volume −</td></tr>
+        <tr><td>in basso a destra</td><td><span class="pin">15</span></td><td>volume +, mai oltre il limite dei genitori</td></tr>
+        <tr><td>tasto genitori</td><td><span class="pin">0</span></td><td>per ora il tasto BOOT della Freenove</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="blocco gruppo">
+    <h2>Batteria e alimentazione <span class="stato" style="font:600 .8rem var(--testo);color:var(--tenue)">fase 4 e 6</span></h2>
+    <div class="tabella"><table>
+      <thead><tr><th>Da</th><th>A</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td>+ della cella <b>dopo l'interruttore</b> (VIN+ dell'MT3608)</td><td>resistenza da <b>98,3 kΩ</b> → Freenove <span class="pin">7</span></td><td>a box spento il partitore non consuma</td></tr>
+        <tr><td>Freenove <span class="pin">7</span></td><td>resistenza da <b>100,6 kΩ</b> → GND</td><td>e il condensatore da 100 nF fra 7 e GND, vicino al pin</td></tr>
+        <tr><td>MT3608 <b>VOUT+</b> · <b>VOUT−</b></td><td>linea 5 V · GND → pin <b>5V</b> della Freenove</td><td><strong>mai insieme alla USB del Mac</strong>: o l'una o l'altra</td></tr>
+        <tr><td>pin <b>3V3</b> della Freenove</td><td>linea 3,3 V</td><td>serve solo all'RC522</td></tr>
+      </tbody>
+    </table></div>
+    <p>Le due resistenze non sono uguali, e il firmware sa quale sta dove: la <strong>98,3</strong> va verso la cella, la <strong>100,6</strong> verso massa. Se le scambi la carica letta sbaglia di circa il 2 %.</p>
+  </section>
+
+  <section class="blocco esito">
+    <h2>Cosa c'è nel firmware</h2>
+    <ul>
+      <li>Ambiente <code>boxstorie-v0</code>: si compila con <code>pio run -e boxstorie-v0 -d firmware/ESPuino</code>. <strong>Compilato il 13 dicembre</strong>: RAM 15 %, flash 47,5 %. La 1.0 (<code>boxstorie</code>) resta com'era e compila anche lei.</li>
+      <li>Lettore RC522 (tipo 1), volume su due tasti, rilevamento delle cuffie che spegne l'altoparlante, LED della Freenove, partitore con le resistenze misurate.</li>
+      <li>Nessuna pressione lunga e nessuna combinazione per il bambino, come nella 1.0.</li>
+      <li><code>./firmware/prove.sh</code> controlla i pin di tutte e due le versioni: nessun GPIO doppio, nessuno fra quelli da evitare, risveglio su un pin RTC, batteria sull'ADC1.</li>
+    </ul>
+  </section>
+
+  <section class="blocco avviso">
+    <h2>Da decidere insieme</h2>
+    <ul class="aperte">
+      <li><strong>Tasto in alto a sinistra: «da capo» o «indietro»?</strong> Ho messo «da capo», come nella 1.0: per una fiaba riparte dall'inizio. Nel documento della v0 era «indietro» (brano precedente). Si cambia con una riga.</li>
+      <li><strong>Tasto genitori.</strong> Per ora è il tasto BOOT della Freenove. Il pozzetto sul fondo si collega allo 0 quando c'è il fondo nuovo.</li>
+      <li><strong>Al primo avvio, dalla pagina del box:</strong> riproduzione mono per l'altoparlante e i due volumi massimi, altoparlante e cuffie.</li>
+    </ul>
+  </section>
+</main>

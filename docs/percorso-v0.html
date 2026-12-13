@@ -98,13 +98,14 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
 .voci a, .intro a { color: inherit; text-decoration-color: var(--attenzione); text-underline-offset: 3px; }
 .binari { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 @media (max-width: 520px) { .voci li { grid-template-columns: 1.4em 1fr; } .voci .chi { grid-column: 2; } .voci li > span:last-child { grid-column: 2; } }
+code { font: 500 0.9em var(--mono); }
 </style>
 
 <main class="pagina">
   <section class="intro">
     <h1>Il percorso della v0</h1>
     <p>Dove vogliamo arrivare: <strong>il bambino appoggia una tessera sul cubo e parte la sua storia</strong>, a batteria, con i cinque tasti e le cuffie. Sotto c'è tutto quello che manca, in ordine. Ogni fase si chiude con qualcosa che si vede o si sente.</p>
-    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">fase 2 · la Freenove si accende</span><span class="nota">aggiornato il 13 dicembre 2026, notte</span></div>
+    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">fase 2 · la Freenove si accende</span><span class="nota">aggiornato il 14 dicembre 2026, notte</span></div>
   </section>
 
   <figure>
@@ -134,7 +135,7 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
           <rect x="400" y="195" width="240" height="110" rx="8" fill="none" stroke="var(--attenzione)" stroke-width="2.5"/>
           <text x="520" y="228" font-weight="700" font-size="15">Freenove ESP32-S3</text>
           <text x="520" y="250" font-size="11">fotocamera staccata ✓</text>
-          <text x="520" y="268" font-size="11">firmware: pin della v0 da scrivere</text>
+          <text x="520" y="268" font-size="11">firmware della v0 compilato ✓</text>
           <text x="520" y="288" font-size="11">microSD sulla scheda: MP3 da caricare</text>
 
           <!-- partitore -->
@@ -197,8 +198,8 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
     <div class="fase-testa"><span class="fase-num">2</span><h2>La Freenove si accende col nostro firmware</h2><span class="stato s-ora">adesso</span></div>
     <p class="serve">Si chiude quando: dal telefono vedi la rete del box, apri la sua pagina e lui legge la microSD. Per ora alimentata dalla USB del Mac, non dalla batteria.</p>
     <ul class="voci">
-      <li><span class="segno p">○</span><span class="chi">Claude</span><span><strong>Pin della v0</strong>: dove va ogni filo sulla Freenove (lettore, tasti, audio, cuffie, batteria)</span></li>
-      <li><span class="segno p">○</span><span class="chi">Claude</span><span><strong>Firmware della v0</strong>: configurazione di ESPuino e compilazione</span></li>
+      <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce"><a href="https://claude.ai/artifact/DG6PKmotDddH8NNWtws4zu">Pin e collegamenti della v0</a>, verificati da <code>prove.sh</code></span></li>
+      <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce">Firmware della v0 (<code>boxstorie-v0</code>) compilato; la 1.0 compila ancora</span></li>
       <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce"><a href="https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE">MicroSD</a> pronta e infilata nella Freenove</span></li>
       <li><span class="segno p">○</span><span class="chi">insieme</span><span>Caricamento del firmware dalla USB-C della Freenove e prima accensione. 20 minuti</span></li>
     </ul>
