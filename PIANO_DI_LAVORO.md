@@ -6,6 +6,11 @@ La v0 è il box su ESP32 con ESPuino, RC522 e tasti, nel cubo stampato
 (TonUINO scartato il 7 dicembre). Tutto in [`docs/v0-tonuino.md`](docs/v0-tonuino.md).
 Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 
+**Quadro d'insieme della v0**, fase per fase: [`docs/percorso-v0.html`](docs/percorso-v0.html)
+(https://claude.ai/artifact/9DZCrJhvTyHcYQMkpaeSjv). Procedure al banco:
+[taratura dell'MT3608](hardware/taratura-mt3608.html),
+[letture](hardware/letture-banco.html) (https://claude.ai/artifact/UnEBAaE3hK2LHUBKFqbVnU).
+
 **Dove siamo:**
 
 - **Pezzi:** ordine Amazon partito l'11 dicembre, quasi tutto in casa.

@@ -1,0 +1,355 @@
+<title>Letture al banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Scheda di banco: una colonna da leggere col saldatore in mano,
+   ogni passo col suo disegno; colori dei fili = colori veri. */
+:root {
+  --bg: #f2f4f5;
+  --carta: #ffffff;
+  --fg: #1d232a;
+  --tenue: #59636d;
+  --linea: #d5dbe0;
+  --pos: #c62f28;          /* filo rosso, + */
+  --neg: #2a2f36;          /* filo nero, − */
+  --pcb-tp: #1f4f8f;       /* basetta blu del TP4056 */
+  --pcb-mt: #1f6b3a;       /* basetta verde dell'MT3608 */
+  --rame: #c08a2d;         /* piazzole e vite del trimmer */
+  --ok: #2b8a57;
+  --attenzione: #b8540f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --testo: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+    --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+    --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+  --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+  --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.55 var(--testo);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.pagina { max-width: 860px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font: 700 2.4rem/1.05 var(--display); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+h2 { font: 700 1.5rem/1.15 var(--display); margin: 0; letter-spacing: 0.02em; text-wrap: balance; }
+p { margin: 0; max-width: 65ch; }
+.intro { display: grid; gap: 10px; }
+.obiettivo {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  font-family: var(--mono); font-weight: 700;
+}
+.obiettivo .valore { font-size: 2rem; color: var(--ok); }
+.obiettivo .nota { font: 400 0.95rem var(--testo); color: var(--tenue); }
+.blocco { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.avviso { border-left: 4px solid var(--attenzione); }
+.esito { border-left: 4px solid var(--ok); }
+.esito th { text-transform: none; letter-spacing: 0; font-size: 0.95rem; width: 34%; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.passo { display: grid; gap: 12px; min-width: 0; }
+.passo-testa { display: flex; align-items: center; gap: 12px; }
+.passo-testa input { width: 22px; height: 22px; accent-color: var(--ok); flex: none; }
+.passo-testa label { cursor: pointer; }
+.passo-num { font: 700 1rem var(--mono); color: var(--tenue); }
+.fatto h2 { color: var(--tenue); text-decoration: line-through; text-decoration-thickness: 2px; }
+figure { margin: 0; display: grid; gap: 8px; }
+figure .tela { overflow-x: auto; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; color: var(--fg); }
+figcaption { font-size: 0.93rem; color: var(--tenue); max-width: 70ch; }
+.lettura { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+th { font: 700 0.8rem var(--testo); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tenue); }
+.tabella { overflow-x: auto; }
+kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius: 4px; padding: 0 4px; }
+.esito { border-left: 4px solid var(--ok); }
+.campo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.campo label { font-weight: 600; }
+.campo input[type="text"] {
+  font: 700 1.05rem var(--mono); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--linea); border-radius: 6px; padding: 6px 10px; width: 12ch; max-width: 100%;
+}
+.campo input[type="text"]:focus-visible, button:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+.campo .nota { font-size: 0.93rem; color: var(--tenue); }
+.verdetto { font-weight: 700; font-size: 0.95rem; }
+.verdetto.ok { color: var(--ok); }
+.verdetto.no { color: var(--attenzione); }
+button {
+  font: 700 1rem var(--testo); color: var(--carta); background: var(--fg);
+  border: 0; border-radius: 6px; padding: 10px 16px; cursor: pointer; justify-self: start;
+}
+pre.riassunto {
+  margin: 0; font: 500 0.92rem/1.5 var(--mono); white-space: pre-wrap;
+  background: var(--bg); border: 1px solid var(--linea); border-radius: 6px; padding: 12px;
+}
+</style>
+
+<main class="pagina">
+  <section class="intro">
+    <h1>Letture al banco</h1>
+    <p>Tre controlli veloci sui pezzi presi da Omega, prima di saldarli. Le due resistenze e il condensatore servono al <strong>partitore della batteria</strong>, il circuito che fa sapere alla Freenove quanto è carica la cella. L'interruttore accende e spegne il box.</p>
+    <div class="obiettivo"><span>Obiettivo:</span><span class="valore">4 valori</span><span class="nota">circa 10 minuti, cella fuori dal portabatteria</span></div>
+  </section>
+
+  <section class="blocco esito">
+    <h2>Già fatto: la cella</h2>
+    <p>Samsung INR18650-29E, <span class="lettura">3,55 V</span> il 13 dicembre. Sana, un po' scarica: si ricarica col TP4056 a box montato.</p>
+  </section>
+
+  <section class="blocco avviso">
+    <h2>Due regole</h2>
+    <ul>
+      <li><strong>Qui il tester non tocca nessun circuito acceso.</strong> Si misurano pezzi sciolti sul tavolo.</li>
+      <li><strong>Nel settore Ω non toccare mai la cella</strong> né l'MT3608 collegato: il tester misura mandando corrente sua, e una tensione esterna falsa la lettura o lo rovina.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 1. Interruttore ===================== -->
+  <section class="passo" id="p1">
+    <div class="passo-testa"><input type="checkbox" id="c1"><label for="c1"><span class="passo-num">1</span></label><h2><label for="c1">Interruttore: la corrente scritta sul fianco</label></h2></div>
+    <p>Gira l'interruttore fra le dita e cerca una scritta minuscola sul corpo metallico o sulla plastica, spesso sul lato lungo. Serve il numero con la <strong>A</strong> (ampere). Con il telefono e lo zoom si legge meglio che a occhio.</p>
+    <figure>
+      <div class="tela">
+        <svg viewBox="0 0 640 260" role="img" aria-label="Interruttore a slitta visto di lato: la scritta con gli ampere sta sul fianco del corpo, sopra i sei piedini">
+          <!-- corpo -->
+          <rect x="120" y="80" width="260" height="90" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          <!-- alette -->
+          <rect x="60" y="80" width="60" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="380" y="80" width="60" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="90" cy="88" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="410" cy="88" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <!-- levetta -->
+          <rect x="215" y="50" width="34" height="30" rx="3" fill="var(--tenue)"/>
+          <text x="250" y="40" font-size="12" text-anchor="middle" fill="currentColor">levetta</text>
+          <!-- scritta -->
+          <rect x="160" y="112" width="180" height="30" rx="3" fill="var(--rame)" opacity="0.25"/>
+          <text x="250" y="132" font-size="16" font-weight="700" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace">0.5A 50VDC</text>
+          <!-- piedini -->
+          <g stroke="currentColor" stroke-width="3">
+            <line x1="175" y1="170" x2="175" y2="205"/><line x1="250" y1="170" x2="250" y2="205"/><line x1="325" y1="170" x2="325" y2="205"/>
+          </g>
+          <text x="250" y="232" font-size="12" text-anchor="middle" fill="currentColor">6 piedini (3 per lato)</text>
+          <!-- lente -->
+          <circle cx="520" cy="127" r="62" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
+          <line x1="340" y1="127" x2="458" y2="127" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="520" y="122" font-size="22" font-weight="700" text-anchor="middle" fill="var(--ok)" font-family="JetBrains Mono, monospace">0.5A</text>
+          <text x="520" y="146" font-size="12" text-anchor="middle" fill="currentColor">è questo che serve</text>
+        </svg>
+      </div>
+      <figcaption>La scritta del disegno è un esempio. Si trovano anche «1A 250VAC», «3A 125V» o «T85»: conta solo il numero prima della A. I volt non c'entrano, da noi arrivano al massimo 4,2 V.</figcaption>
+    </figure>
+    <div class="tabella">
+      <table>
+        <thead><tr><th>Se leggi</th><th>Cosa vuol dire per il box</th></tr></thead>
+        <tbody>
+          <tr><td>1 A o più</td><td>Perfetto: regge anche il volume al massimo</td></tr>
+          <tr><td>0,5 A (spesso «0.5A 50VDC»)</td><td>Va bene per la v0, col volume limitato dai genitori. Lo annotiamo</td></tr>
+          <tr><td>0,3 A o meno, o nessuna scritta</td><td>Mandami una foto: decidiamo insieme</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="campo"><label for="v-interruttore">Ho letto:</label><input type="text" id="v-interruttore" placeholder="es. 0.5A" autocomplete="off"><span class="verdetto" id="g-interruttore"></span></div>
+  </section>
+
+  <!-- ===================== 2. Resistenze ===================== -->
+  <section class="passo" id="p2">
+    <div class="passo-testa"><input type="checkbox" id="c2"><label for="c2"><span class="passo-num">2</span></label><h2><label for="c2">Le due resistenze da 100 kΩ</label></h2></div>
+    <p>Dalle bustine ne servono <strong>due</strong> che leggano circa 100 kΩ. I colori sono marrone, nero, giallo, ma sono difficili da leggere: il tester decide.</p>
+    <figure>
+      <div class="tela">
+        <svg viewBox="-70 0 790 300" role="img" aria-label="Manopola del tester nel settore verde Omega sulla posizione 200k; i puntali toccano i due fili della resistenza appoggiata sul tavolo; il display legge circa 99,8">
+          <!-- manopola -->
+          <g transform="translate(130,150)">
+            <circle r="100" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M -96,28 A 100,100 0 0 0 -28,96" fill="none" stroke="var(--ok)" stroke-width="8"/>
+            <g font-size="12" fill="currentColor" font-family="JetBrains Mono, monospace">
+              <text x="-150" y="-30">2V</text>
+              <text x="-150" y="5" fill="var(--ok)">2M</text>
+              <text x="-150" y="40" fill="var(--ok)" font-weight="700">200k</text>
+              <text x="-128" y="80" fill="var(--ok)">20k</text>
+              <text x="-90" y="118" fill="var(--ok)">2k</text>
+              <text x="-82" y="-70">20V</text>
+            </g>
+            <circle r="62" fill="var(--tenue)" opacity="0.35"/>
+            <line x1="0" y1="0" x2="-86" y2="32" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="-86" cy="32" r="5" fill="var(--ok)"/>
+            <text x="0" y="-115" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">Ω → 200k</text>
+          </g>
+          <!-- display -->
+          <rect x="300" y="30" width="170" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="385" y="76" font-size="36" font-weight="700" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace">99.8</text>
+          <text x="385" y="114" font-size="12" text-anchor="middle" fill="currentColor">si legge in kΩ: va da 95 a 105</text>
+          <!-- resistenza -->
+          <line x1="330" y1="220" x2="420" y2="220" stroke="var(--tenue)" stroke-width="2.5"/>
+          <line x1="560" y1="220" x2="650" y2="220" stroke="var(--tenue)" stroke-width="2.5"/>
+          <rect x="420" y="204" width="140" height="32" rx="14" fill="#d9c49a" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="440" y="204" width="12" height="32" fill="#7a4a1e"/>
+          <rect x="465" y="204" width="12" height="32" fill="#1a1a1a"/>
+          <rect x="490" y="204" width="12" height="32" fill="#e3c21b"/>
+          <rect x="530" y="204" width="10" height="32" fill="#b08a3a"/>
+          <text x="490" y="262" font-size="12" text-anchor="middle" fill="currentColor">marrone · nero · giallo · (oro)</text>
+          <!-- puntali -->
+          <line x1="300" y1="150" x2="345" y2="214" stroke="var(--neg)" stroke-width="5" stroke-linecap="round"/>
+          <line x1="680" y1="150" x2="635" y2="214" stroke="var(--pos)" stroke-width="5" stroke-linecap="round"/>
+          <text x="290" y="140" font-size="12" text-anchor="middle" fill="currentColor">nero (COM)</text>
+          <text x="680" y="140" font-size="12" text-anchor="middle" fill="var(--pos)">rosso (VΩmA)</text>
+        </svg>
+      </div>
+      <figcaption>Resistenza appoggiata sul tavolo, un puntale per filo. Il verso non conta. Non tenere i due fili fra le dita: la tua pelle è una resistenza in più e la lettura scende.</figcaption>
+    </figure>
+    <ul>
+      <li>Puntali in <strong>COM</strong> (nero) e <strong>VΩmA</strong> (rosso), come per la taratura.</li>
+      <li>Manopola nel <strong>settore verde Ω</strong>, posizione <strong>200k</strong>.</li>
+      <li>A puntali staccati il display mostra un «1» a sinistra: è normale, vuol dire «nessun contatto».</li>
+      <li>Se una resistenza legge molto diverso (10, 1, o sempre «1»), non è da 100 kΩ: prova la prossima.</li>
+    </ul>
+    <div class="campo"><label for="v-r1">Prima:</label><input type="text" id="v-r1" inputmode="decimal" placeholder="es. 99.8" autocomplete="off"><span class="nota">kΩ</span><span class="verdetto" id="g-r1"></span></div>
+    <div class="campo"><label for="v-r2">Seconda:</label><input type="text" id="v-r2" inputmode="decimal" placeholder="es. 100.2" autocomplete="off"><span class="nota">kΩ</span><span class="verdetto" id="g-r2"></span></div>
+    <p>Tieni da parte le due buone, magari infilate in un pezzo di nastro con scritto «100k».</p>
+  </section>
+
+  <!-- ===================== 3. Condensatore ===================== -->
+  <section class="passo" id="p3">
+    <div class="passo-testa"><input type="checkbox" id="c3"><label for="c3"><span class="passo-num">3</span></label><h2><label for="c3">Condensatore: le tre cifre sullo scatolino blu</label></h2></div>
+    <p>Qui il tester non serve: si legge la sigla. Il condensatore filtra i disturbi sulla misura della batteria, quindi il valore esatto conta poco.</p>
+    <figure>
+      <div class="tela">
+        <svg viewBox="0 0 640 230" role="img" aria-label="Condensatore a film blu con la sigla 104J 100V; le tre cifre 1, 0 e 4 si leggono come 10 seguito da quattro zeri picofarad, cioè 100 nanofarad">
+          <rect x="40" y="40" width="150" height="100" rx="10" fill="#2b62c9" stroke="currentColor" stroke-width="1.5"/>
+          <text x="115" y="88" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace">104J</text>
+          <text x="115" y="116" font-size="15" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace">100V</text>
+          <line x1="85" y1="140" x2="85" y2="200" stroke="var(--tenue)" stroke-width="2.5"/>
+          <line x1="145" y1="140" x2="145" y2="200" stroke="var(--tenue)" stroke-width="2.5"/>
+          <!-- decodifica -->
+          <g font-family="JetBrains Mono, monospace" fill="currentColor">
+            <text x="250" y="60" font-size="22" font-weight="700"><tspan fill="var(--ok)">10</tspan><tspan fill="var(--attenzione)">4</tspan></text>
+            <text x="310" y="60" font-size="15">→ <tspan fill="var(--ok)">10</tspan> e <tspan fill="var(--attenzione)">4</tspan> zeri</text>
+            <text x="250" y="100" font-size="15">= 100 000 pF</text>
+            <text x="250" y="134" font-size="15" font-weight="700" fill="var(--ok)">= 100 nF = 0,1 µF</text>
+          </g>
+          <text x="250" y="176" font-size="12" fill="currentColor">la lettera (J, K, M) è la tolleranza,</text>
+          <text x="250" y="194" font-size="12" fill="currentColor">il numero con la V è la tensione massima: non contano</text>
+        </svg>
+      </div>
+      <figcaption>Le prime due cifre sono il valore, la terza è quanti zeri aggiungere. Il risultato è in picofarad.</figcaption>
+    </figure>
+    <div class="tabella">
+      <table>
+        <thead><tr><th>Sigla</th><th>Valore</th><th>Per il box</th></tr></thead>
+        <tbody>
+          <tr><td class="lettura">104 o 0.1</td><td>100 nF</td><td>Quello previsto</td></tr>
+          <tr><td class="lettura">103, 223, 224, 474</td><td>da 10 a 470 nF</td><td>Va bene uguale</td></tr>
+          <tr><td>Altro</td><td></td><td>Mandami la sigla</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="campo"><label for="v-cond">Sigla:</label><input type="text" id="v-cond" placeholder="es. 104J" autocomplete="off"><span class="verdetto" id="g-cond"></span></div>
+  </section>
+
+  <section class="blocco">
+    <h2>Alla fine</h2>
+    <p>Manopola su <strong>OFF</strong>. Poi copia il riassunto e incollalo nella chat con Claude: lo segno nel piano.</p>
+    <pre class="riassunto" id="riassunto"></pre>
+    <button type="button" id="copia">Copia il riassunto</button>
+  </section>
+</main>
+
+<script>
+(function () {
+  function leggi(k) { try { return localStorage.getItem("letture-" + k); } catch (e) { return null; } }
+  function scrivi(k, v) { try { localStorage.setItem("letture-" + k, v); } catch (e) {} }
+
+  // Spunta dei passi: ricordata solo in questo browser.
+  document.querySelectorAll(".passo-testa input").forEach(function (c) {
+    const passo = c.closest(".passo");
+    c.checked = leggi(c.id) === "1";
+    passo.classList.toggle("fatto", c.checked);
+    c.addEventListener("change", function () {
+      passo.classList.toggle("fatto", c.checked);
+      scrivi(c.id, c.checked ? "1" : "0");
+    });
+  });
+
+  function numero(t) { const n = parseFloat(String(t).replace(",", ".")); return isNaN(n) ? null : n; }
+  function giudica(id, testo) {
+    const v = testo.trim();
+    if (!v) return ["", ""];
+    if (id === "v-interruttore") {
+      const m = v.replace(",", ".").match(/(\d+(?:\.\d+)?)\s*m?A/i);
+      if (!m) return ["no", "mandami una foto"];
+      let a = parseFloat(m[1]);
+      if (/\d\s*mA/i.test(v)) a = a / 1000;
+      if (a >= 1) return ["ok", "perfetto"];
+      if (a >= 0.5) return ["ok", "va bene per la v0"];
+      return ["no", "decidiamo insieme"];
+    }
+    if (id === "v-r1" || id === "v-r2") {
+      const n = numero(v);
+      if (n === null) return ["no", "scrivi il numero"];
+      return n >= 95 && n <= 105 ? ["ok", "buona"] : ["no", "non è da 100k, prova un'altra"];
+    }
+    if (id === "v-cond") {
+      const m = v.match(/^\s*(\d)(\d)(\d)/);
+      if (/^\s*0[.,]1/.test(v)) return ["ok", "100 nF, quello previsto"];
+      if (!m) return ["no", "mandami la sigla"];
+      const pf = (m[1] * 10 + +m[2]) * Math.pow(10, +m[3]);
+      const nf = pf / 1000;
+      const testoNf = nf >= 1 ? nf + " nF" : pf + " pF";
+      if (nf === 100) return ["ok", testoNf + ", quello previsto"];
+      if (nf >= 10 && nf <= 470) return ["ok", testoNf + ", va bene uguale"];
+      return ["no", testoNf + ": mandami la sigla"];
+    }
+    return ["", ""];
+  }
+
+  const campi = [["v-interruttore", "g-interruttore", "Interruttore"], ["v-r1", "g-r1", "Resistenza 1 (kΩ)"],
+                 ["v-r2", "g-r2", "Resistenza 2 (kΩ)"], ["v-cond", "g-cond", "Condensatore"]];
+  const riassunto = document.getElementById("riassunto");
+
+  function aggiorna() {
+    const righe = ["Letture al banco:", "- Cella: Samsung INR18650-29E, 3,55 V"];
+    campi.forEach(function (c) {
+      const input = document.getElementById(c[0]);
+      const g = giudica(c[0], input.value);
+      const out = document.getElementById(c[1]);
+      out.className = "verdetto" + (g[0] ? " " + g[0] : "");
+      out.textContent = g[1];
+      righe.push("- " + c[2] + ": " + (input.value.trim() || "…"));
+    });
+    riassunto.textContent = righe.join("\n");
+  }
+
+  campi.forEach(function (c) {
+    const input = document.getElementById(c[0]);
+    const salvato = leggi(c[0]);
+    if (salvato) input.value = salvato;
+    input.addEventListener("input", function () { scrivi(c[0], input.value); aggiorna(); });
+  });
+  aggiorna();
+
+  const bottone = document.getElementById("copia");
+  bottone.addEventListener("click", function () {
+    const testo = riassunto.textContent;
+    function seleziona() {
+      const r = document.createRange(); r.selectNodeContents(riassunto);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      bottone.textContent = "Selezionato: copia con ⌘C";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(testo).then(function () { bottone.textContent = "Copiato"; }, seleziona);
+    } else { seleziona(); }
+  });
+})();
+</script>

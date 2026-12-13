@@ -1,0 +1,275 @@
+<title>Percorso della v0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Scheda di banco: una colonna da leggere col saldatore in mano,
+   ogni passo col suo disegno; colori dei fili = colori veri. */
+:root {
+  --bg: #f2f4f5;
+  --carta: #ffffff;
+  --fg: #1d232a;
+  --tenue: #59636d;
+  --linea: #d5dbe0;
+  --pos: #c62f28;          /* filo rosso, + */
+  --neg: #2a2f36;          /* filo nero, − */
+  --pcb-tp: #1f4f8f;       /* basetta blu del TP4056 */
+  --pcb-mt: #1f6b3a;       /* basetta verde dell'MT3608 */
+  --rame: #c08a2d;         /* piazzole e vite del trimmer */
+  --ok: #2b8a57;
+  --attenzione: #b8540f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --testo: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+    --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+    --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+  --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+  --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.55 var(--testo);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.pagina { max-width: 860px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font: 700 2.4rem/1.05 var(--display); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+h2 { font: 700 1.5rem/1.15 var(--display); margin: 0; letter-spacing: 0.02em; text-wrap: balance; }
+p { margin: 0; max-width: 65ch; }
+.intro { display: grid; gap: 10px; }
+.obiettivo {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  font-family: var(--mono); font-weight: 700;
+}
+.obiettivo .valore { font-size: 2rem; color: var(--ok); }
+.obiettivo .nota { font: 400 0.95rem var(--testo); color: var(--tenue); }
+.blocco { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.avviso { border-left: 4px solid var(--attenzione); }
+.esito { border-left: 4px solid var(--ok); }
+.esito th { text-transform: none; letter-spacing: 0; font-size: 0.95rem; width: 34%; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.passo { display: grid; gap: 12px; min-width: 0; }
+.passo-testa { display: flex; align-items: center; gap: 12px; }
+.passo-testa input { width: 22px; height: 22px; accent-color: var(--ok); flex: none; }
+.passo-testa label { cursor: pointer; }
+.passo-num { font: 700 1rem var(--mono); color: var(--tenue); }
+.fatto h2 { color: var(--tenue); text-decoration: line-through; text-decoration-thickness: 2px; }
+figure { margin: 0; display: grid; gap: 8px; }
+figure .tela { overflow-x: auto; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; color: var(--fg); }
+figcaption { font-size: 0.93rem; color: var(--tenue); max-width: 70ch; }
+.lettura { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+th { font: 700 0.8rem var(--testo); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tenue); }
+.tabella { overflow-x: auto; }
+kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius: 4px; padding: 0 4px; }
+.pagina { max-width: 980px; }
+.stato { display: inline-block; font: 700 0.78rem var(--testo); letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.s-fatto { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.s-ora { background: color-mix(in srgb, var(--attenzione) 20%, transparent); color: var(--attenzione); }
+.s-poi { border: 1px solid var(--linea); color: var(--tenue); }
+.s-attesa { border: 1px dashed var(--tenue); color: var(--tenue); }
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 0.93rem; color: var(--tenue); }
+.fase { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.fase.ora { border-color: var(--attenzione); box-shadow: 0 0 0 1px var(--attenzione); }
+.fase-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.fase-num { font: 700 1.6rem/1 var(--display); color: var(--tenue); min-width: 1.4em; }
+.fase-testa h2 { flex: 1 1 auto; }
+.fase .serve { font-size: 0.95rem; color: var(--tenue); }
+.voci { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.voci li { display: grid; grid-template-columns: 1.6em 5.4em 1fr; gap: 10px; align-items: baseline; min-width: 0; }
+.voci .segno { font-weight: 700; text-align: center; }
+.voci .segno.f { color: var(--ok); }
+.voci .segno.o { color: var(--attenzione); }
+.voci .segno.p { color: var(--tenue); }
+.chi { font: 700 0.78rem var(--testo); letter-spacing: 0.05em; text-transform: uppercase; color: var(--tenue); }
+.voci .fatto-voce { color: var(--tenue); }
+.voci a, .intro a { color: inherit; text-decoration-color: var(--attenzione); text-underline-offset: 3px; }
+.binari { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+@media (max-width: 520px) { .voci li { grid-template-columns: 1.4em 1fr; } .voci .chi { grid-column: 2; } .voci li > span:last-child { grid-column: 2; } }
+</style>
+
+<main class="pagina">
+  <section class="intro">
+    <h1>Il percorso della v0</h1>
+    <p>Dove vogliamo arrivare: <strong>il bambino appoggia una tessera sul cubo e parte la sua storia</strong>, a batteria, con i cinque tasti e le cuffie. Sotto c'è tutto quello che manca, in ordine. Ogni fase si chiude con qualcosa che si vede o si sente.</p>
+    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">fase 1 · letture al banco</span><span class="nota">aggiornato il 13 dicembre 2026</span></div>
+  </section>
+
+  <figure>
+    <div class="tela">
+      <svg viewBox="0 0 960 470" role="img" aria-label="Schema della v0: cella, TP4056, interruttore e MT3608 portano 5 volt alla Freenove; dalla Freenove partono l'audio verso MAX98357 e altoparlante e verso PCM5102A e jack delle cuffie, il lettore RC522, i cinque tasti, la microSD e il partitore della batteria. In verde le parti fatte, in arancione quelle di adesso, tratteggiate quelle che aspettano un pezzo.">
+        <defs>
+          <marker id="pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g font-size="13" fill="currentColor" text-anchor="middle">
+          <!-- alimentazione -->
+          <text x="20" y="28" font-size="12" font-weight="700" text-anchor="start" fill="var(--tenue)" letter-spacing="1">ALIMENTAZIONE</text>
+          <rect x="20" y="40" width="130" height="60" rx="6" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
+          <text x="85" y="66" font-weight="700">cella 18650</text><text x="85" y="86" font-size="11">3,55 V ✓</text>
+          <rect x="195" y="40" width="130" height="60" rx="6" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
+          <text x="260" y="66" font-weight="700">TP4056</text><text x="260" y="86" font-size="11">carica, USB-C ✓</text>
+          <rect x="370" y="40" width="130" height="60" rx="6" fill="none" stroke="var(--attenzione)" stroke-width="2.5"/>
+          <text x="435" y="66" font-weight="700">interruttore</text><text x="435" y="86" font-size="11">da leggere: ampere</text>
+          <rect x="545" y="40" width="130" height="60" rx="6" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
+          <text x="610" y="66" font-weight="700">MT3608</text><text x="610" y="86" font-size="11">5,00 V ✓</text>
+          <line x1="150" y1="70" x2="193" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <line x1="325" y1="70" x2="368" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <line x1="500" y1="70" x2="543" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <polyline points="675,70 720,70 720,150 520,150 520,192" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <text x="760" y="125" font-size="11" text-anchor="start" fill="var(--tenue)">5 V al pin 5V</text>
+
+          <!-- Freenove -->
+          <rect x="400" y="195" width="240" height="110" rx="8" fill="none" stroke="var(--attenzione)" stroke-width="2.5"/>
+          <text x="520" y="228" font-weight="700" font-size="15">Freenove ESP32-S3</text>
+          <text x="520" y="250" font-size="11">fotocamera staccata ✓</text>
+          <text x="520" y="268" font-size="11">firmware: pin della v0 da scrivere</text>
+          <text x="520" y="288" font-size="11">microSD sulla scheda: MP3 da caricare</text>
+
+          <!-- partitore -->
+          <rect x="20" y="150" width="200" height="60" rx="6" fill="none" stroke="var(--attenzione)" stroke-width="2.5"/>
+          <text x="120" y="176" font-weight="700">partitore batteria</text><text x="120" y="196" font-size="11">2 × 100 kΩ + 100 nF: da leggere</text>
+          <polyline points="435,100 435,130 120,130 120,148" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#pf)"/>
+          <polyline points="220,180 300,180 300,230 398,230" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <text x="300" y="250" font-size="11" fill="var(--tenue)">GPIO 7</text>
+
+          <!-- tasti -->
+          <rect x="20" y="330" width="200" height="60" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2"/>
+          <text x="120" y="356" font-weight="700">5 tasti da 12 mm</text><text x="120" y="376" font-size="11">in casa · prova del dado</text>
+          <polyline points="220,360 320,360 320,280 398,280" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+
+          <!-- RC522 -->
+          <rect x="245" y="400" width="200" height="60" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="345" y="426" font-weight="700">lettore RC522</text><text x="345" y="446" font-size="11">arriva lunedì 14 · tessere il 15</text>
+          <polyline points="445,430 470,430 470,307" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <text x="500" y="370" font-size="11" fill="var(--tenue)">SPI</text>
+
+          <!-- audio -->
+          <text x="700" y="185" font-size="12" font-weight="700" text-anchor="start" fill="var(--tenue)" letter-spacing="1">AUDIO (I2S)</text>
+          <rect x="700" y="195" width="130" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2"/>
+          <text x="765" y="219" font-weight="700">MAX98357</text><text x="765" y="238" font-size="11">pin da saldare</text>
+          <rect x="850" y="195" width="100" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2"/>
+          <text x="900" y="219" font-weight="700">altoparlante</text><text x="900" y="238" font-size="11">in casa</text>
+          <rect x="700" y="290" width="130" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="765" y="314" font-weight="700">PCM5102A</text><text x="765" y="333" font-size="11">arriva oggi, 13</text>
+          <rect x="850" y="290" width="100" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="900" y="314" font-weight="700">jack cuffie</text><text x="900" y="333" font-size="11">PJ-392: Omega</text>
+          <polyline points="640,240 670,240 670,223 698,223" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <polyline points="670,240 670,318 698,318" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <line x1="830" y1="223" x2="848" y2="223" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <line x1="830" y1="318" x2="848" y2="318" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
+          <polyline points="900,346 900,380 640,380 640,300" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#pf)"/>
+          <text x="780" y="398" font-size="11" fill="var(--tenue)">«cuffie inserite» → GPIO 16</text>
+        </g>
+      </svg>
+    </div>
+    <div class="legenda">
+      <span class="stato s-fatto">fatto</span><span class="stato s-ora">adesso</span><span class="stato s-poi">in casa, da fare</span><span class="stato s-attesa">aspetta un pezzo</span>
+    </div>
+    <figcaption>Tutto il box in un colpo d'occhio. La scatola stampata non è nel disegno: ha un binario suo, in fondo alla pagina.</figcaption>
+  </figure>
+
+  <!-- ================= FASI ================= -->
+  <section class="fase ora">
+    <div class="fase-testa"><span class="fase-num">1</span><h2>L'alimentazione è pronta</h2><span class="stato s-ora">adesso</span></div>
+    <p class="serve">Si chiude quando: la cella dà 5 V puliti e sappiamo che i pezzi di Omega sono quelli giusti.</p>
+    <ul class="voci">
+      <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Fotocamera staccata dalla Freenove</span></li>
+      <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Cella letta: Samsung 29E, 3,55 V</span></li>
+      <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce"><a href="https://claude.ai/artifact/D3e8SDiPodJDyGQR4rYDyK">MT3608 tarato a 5,00 V</a></span></li>
+      <li><span class="segno o">●</span><span class="chi">tu</span><span><a href="https://claude.ai/artifact/UnEBAaE3hK2LHUBKFqbVnU"><strong>Letture al banco</strong></a>: ampere dell'interruttore, due resistenze da 100 kΩ, sigla del condensatore. 10 minuti</span></li>
+    </ul>
+  </section>
+
+  <section class="fase">
+    <div class="fase-testa"><span class="fase-num">2</span><h2>La Freenove si accende col nostro firmware</h2><span class="stato s-poi">dopo</span></div>
+    <p class="serve">Si chiude quando: dal telefono vedi la rete del box, apri la sua pagina e lui legge la microSD. Per ora alimentata dalla USB del Mac, non dalla batteria.</p>
+    <ul class="voci">
+      <li><span class="segno p">○</span><span class="chi">Claude</span><span><strong>Pin della v0</strong>: dove va ogni filo sulla Freenove (lettore, tasti, audio, cuffie, batteria)</span></li>
+      <li><span class="segno p">○</span><span class="chi">Claude</span><span><strong>Firmware della v0</strong>: configurazione di ESPuino e compilazione</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>MicroSD</strong> da 1 GB in FAT32, con una cartella e due o tre MP3 di prova. 10 minuti</span></li>
+      <li><span class="segno p">○</span><span class="chi">insieme</span><span>Caricamento del firmware dalla USB-C della Freenove e prima accensione. 20 minuti</span></li>
+    </ul>
+  </section>
+
+  <section class="fase">
+    <div class="fase-testa"><span class="fase-num">3</span><h2>Il primo suono</h2><span class="stato s-poi">dopo</span></div>
+    <p class="serve">Si chiude quando: premi play dalla pagina del box e l'altoparlante suona un MP3.</p>
+    <ul class="voci">
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Pin saldati</strong> su un MAX98357. 10 minuti, si può fare anche adesso</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Cavo di rete</strong> aperto: otto fili colorati per i segnali. 5 minuti</span></li>
+      <li><span class="segno p">○</span><span class="chi">insieme</span><span>MAX98357 sui pin 4, 5, 6 più 5 V e GND; altoparlante sulle sue due uscite</span></li>
+    </ul>
+  </section>
+
+  <section class="fase">
+    <div class="fase-testa"><span class="fase-num">4</span><h2>La millefori e le cuffie</h2><span class="stato s-attesa">da oggi, 13</span></div>
+    <p class="serve">Serve: millefori e PCM5102A (arrivano oggi), jack PJ-392 da prendere a Omega. Si chiude quando: le cuffie suonano e l'altoparlante tace quando le infili.</p>
+    <ul class="voci">
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Linee comuni</strong> di GND, 3,3 V e 5 V sulla millefori: la Freenove ha un solo pin per ciascuna</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Partitore della batteria</strong> con le resistenze e il condensatore della fase 1</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>PCM5102A</strong>: i quattro ponticelli sul retro, poi gli stessi pin audio del MAX98357</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Jack PJ-392</strong> (5 piedini): misura del filetto per il foro nella scocca, poi i fili</span></li>
+    </ul>
+  </section>
+
+  <section class="fase">
+    <div class="fase-testa"><span class="fase-num">5</span><h2>Il box suona con una tessera</h2><span class="stato s-attesa">lunedì 14</span></div>
+    <p class="serve">Serve: RC522 (lunedì 14); le tessere bianche arrivano il 15, ma nel kit dell'RC522 ce n'è già una. Si chiude quando: <strong>appoggi la tessera e parte la storia</strong>.</p>
+    <ul class="voci">
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>RC522</strong>: pin saldati, collegato al 3,3 V (<strong>mai al 5 V</strong>) e ai quattro fili SPI</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>I cinque tasti</strong> sui loro pin: indietro, play, avanti, volume − e +</span></li>
+      <li><span class="segno p">○</span><span class="chi">insieme</span><span>Tessera associata a una cartella dalla pagina del box, prova di ogni tasto</span></li>
+    </ul>
+  </section>
+
+  <section class="fase">
+    <div class="fase-testa"><span class="fase-num">6</span><h2>Via il cavo: va a batteria</h2><span class="stato s-poi">dopo la 5</span></div>
+    <p class="serve">Si chiude quando: il box suona staccato dal Mac, si spegne con l'interruttore e si ricarica dalla USB-C del TP4056.</p>
+    <ul class="voci">
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Interruttore</strong> al posto del filo rosso fra TP4056 e MT3608</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Uscita dell'MT3608</strong> sulla linea 5 V della millefori. Mai insieme alla USB del Mac: o l'una o l'altra</span></li>
+      <li><span class="segno p">○</span><span class="chi">insieme</span><span>La carica mostrata dal box confrontata col tester sulla cella</span></li>
+    </ul>
+  </section>
+
+  <section class="fase">
+    <div class="fase-testa"><span class="fase-num">7</span><h2>Dentro il cubo</h2><span class="stato s-poi">alla fine</span></div>
+    <p class="serve">Serve: la scocca stampata (binario qui sotto). Si chiude quando: il box è chiuso, il fondo scatta e il volume massimo va bene nella stanza del bambino.</p>
+    <ul class="voci">
+      <li><span class="segno p">○</span><span class="chi">tu</span><span>Tasti nel fronte col loro dado, RC522 incollato sotto il piatto della tessera</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span>Altoparlante nel tubo e camera dietro, incollata con la colla a caldo</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span>Portabatteria, TP4056 e interruttore sul fondo; millefori e Freenove dentro</span></li>
+      <li><span class="segno p">○</span><span class="chi">insieme</span><span>Volume massimo deciso nella stanza del bambino, tessere vere e MP3 caricati</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= SCATOLA ================= -->
+  <section class="blocco">
+    <h2>Il binario della scatola</h2>
+    <p>Corre accanto alle fasi 2–6: la stampante lavora da sola mentre tu saldi.</p>
+    <div class="binari">
+      <ul class="voci">
+        <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce">Fondo a incastro, misure prese col calibro</span></li>
+        <li><span class="segno o">●</span><span class="chi">tu</span><span><strong>Fondo stampato in PLA</strong>: prova a secco di portabatteria, TP4056 e interruttore</span></li>
+        <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Filamento per la scocca</strong>: servono circa 186 g. Pesa la bobina, o prendine una da 1 kg</span></li>
+      </ul>
+      <ul class="voci">
+        <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Prova del dado</strong> di un tasto su un ritaglio da 2,4 mm. 5 minuti</span></li>
+        <li><span class="segno p">○</span><span class="chi">Claude</span><span><strong>Foro del jack</strong> nella scocca, appena c'è la misura del PJ-392, e il gcode</span></li>
+        <li><span class="segno p">○</span><span class="chi">stampante</span><span><strong>Scocca</strong>: 9 ore e 20 minuti, meglio di notte</span></li>
+      </ul>
+    </div>
+  </section>
+</main>

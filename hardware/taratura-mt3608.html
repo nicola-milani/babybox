@@ -55,6 +55,8 @@ p { margin: 0; max-width: 65ch; }
 .obiettivo .nota { font: 400 0.95rem var(--testo); color: var(--tenue); }
 .blocco { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
 .avviso { border-left: 4px solid var(--attenzione); }
+.esito { border-left: 4px solid var(--ok); }
+.esito th { text-transform: none; letter-spacing: 0; font-size: 0.95rem; width: 34%; }
 ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .passo { display: grid; gap: 12px; min-width: 0; }
 .passo-testa { display: flex; align-items: center; gap: 12px; }
@@ -81,12 +83,28 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
     <div class="obiettivo"><span>Obiettivo:</span><span class="valore lettura">5,0 V</span><span class="nota">va bene da 4,95 a 5,10 V, misurati su VOUT+ e VOUT−</span></div>
   </section>
 
+  <section class="blocco esito">
+    <h2>Fatto il 13 dicembre 2026</h2>
+    <div class="tabella">
+      <table>
+        <tbody>
+          <tr><th scope="row">Uscita tarata</th><td><span class="lettura">5,00 V</span> su VOUT+ e VOUT−</td></tr>
+          <tr><th scope="row">Cella</th><td>Samsung INR18650-29E, <span class="lettura">3,55 V</span> appena arrivata</td></tr>
+          <tr><th scope="row">Uscita al minimo</th><td><span class="lettura">3,42 V</span>: il modulo è arrivato col trimmer tutto giù, non a 20 V</td></tr>
+          <tr><th scope="row">Verso che alza</th><td><strong>antiorario</strong>, guardando la testa della vite. Per molti giri la lettura non si muove</td></tr>
+          <tr><th scope="row">Fili</th><td>rosso e nero a trefoli della scatola del saldatore, non il cavo di rete: reggono meglio la corrente</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Fra TP4056 e MT3608 ora c'è un filo diretto. Al montaggio quel filo rosso si taglia e in mezzo va l'interruttore.</p>
+  </section>
+
   <section class="blocco">
     <h2>Cosa serve</h2>
     <ul>
       <li>Cella 18650 e portabatteria coi fili rosso e nero</li>
       <li>Un TP4056 (basetta blu, una USB-C) e un MT3608 (basetta col cubetto blu del trimmer)</li>
-      <li>Due fili del cavo di rete, lunghi una decina di centimetri</li>
+      <li>Due fili, rosso e nero, lunghi una decina di centimetri</li>
       <li>Saldatore, stagno, multimetro, cacciavite piccolo a taglio</li>
     </ul>
   </section>
@@ -307,7 +325,7 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
 
   <section class="passo" id="p6">
     <div class="passo-testa"><input type="checkbox" id="c6"><label for="c6"><span class="passo-num">6</span></label><h2><label for="c6">Segna e smonta</label></h2></div>
-    <p>Scrivi il valore letto. Togli la cella dal portabatteria. Metti un pezzo di nastro sull'MT3608 con scritto <strong>5V</strong>: fra i cinque moduli uguali deve restare riconoscibile quello tarato. Il trimmer non va più toccato.</p>
+    <p>Scrivi il valore letto. Togli la cella dal portabatteria. Il trimmer non va più toccato. L'MT3608 tarato è l'unico coi fili saldati: non si confonde con gli altri quattro.</p>
   </section>
 
   <section class="blocco">
