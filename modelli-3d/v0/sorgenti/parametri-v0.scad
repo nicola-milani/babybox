@@ -83,8 +83,9 @@ AGGANCI      = [[0, 0], [180, 0], [270, 24], [90, -24]];
 BATT_TIPO    = "portabatteria";
 BATT_X       = 24;    // centro del portabatteria, lato destro
 BATT_Y       = 12;    // spostato verso il retro: davanti ci sono i tasti
-BATT_HOLDER_X = 19;   // misurato il 12 dicembre: 19 x 73, alto 16; la cella
-BATT_HOLDER_Y = 73;   // (18,5) sporge sopra di poco, il tetto e' a ~22 dal piano
+BATT_HOLDER_X = 21;   // rimisurato il 13 dicembre, leggendo dallo 0 del nonio:
+BATT_HOLDER_Y = 75.5; // 21 x 75,5, alto 19 (il 12 dicembre era letto dal bordo
+                      // del cursore, 2 mm in meno). Il tetto e' a ~22 dal piano
 BATT_GUIDA_H  = 4;    // altezza delle sponde che lo tengono in posizione
 
 // ---------- Interruttore generale (Omega, 6 piedini, alette a vite) ----------
