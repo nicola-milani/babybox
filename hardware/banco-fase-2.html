@@ -1,0 +1,241 @@
+<title>MicroSD e MAX98357</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Scheda di banco: una colonna da leggere col saldatore in mano,
+   ogni passo col suo disegno; colori dei fili = colori veri. */
+:root {
+  --bg: #f2f4f5;
+  --carta: #ffffff;
+  --fg: #1d232a;
+  --tenue: #59636d;
+  --linea: #d5dbe0;
+  --pos: #c62f28;          /* filo rosso, + */
+  --neg: #2a2f36;          /* filo nero, − */
+  --pcb-tp: #1f4f8f;       /* basetta blu del TP4056 */
+  --pcb-mt: #1f6b3a;       /* basetta verde dell'MT3608 */
+  --rame: #c08a2d;         /* piazzole e vite del trimmer */
+  --ok: #2b8a57;
+  --attenzione: #b8540f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --testo: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+    --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+    --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181c; --carta: #1b2126; --fg: #e5e9ec; --tenue: #9aa5ae; --linea: #2d353c;
+  --pos: #ef5a50; --neg: #c9d0d6; --pcb-tp: #3f78c4; --pcb-mt: #3c9a5f; --rame: #d9a548;
+  --ok: #4cc287; --attenzione: #f08a3c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.55 var(--testo);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.pagina { max-width: 860px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font: 700 2.4rem/1.05 var(--display); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+h2 { font: 700 1.5rem/1.15 var(--display); margin: 0; letter-spacing: 0.02em; text-wrap: balance; }
+p { margin: 0; max-width: 65ch; }
+.intro { display: grid; gap: 10px; }
+.obiettivo {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  font-family: var(--mono); font-weight: 700;
+}
+.obiettivo .valore { font-size: 2rem; color: var(--ok); }
+.obiettivo .nota { font: 400 0.95rem var(--testo); color: var(--tenue); }
+.blocco { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.avviso { border-left: 4px solid var(--attenzione); }
+.esito { border-left: 4px solid var(--ok); }
+.esito th { text-transform: none; letter-spacing: 0; font-size: 0.95rem; width: 34%; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.passo { display: grid; gap: 12px; min-width: 0; }
+.passo-testa { display: flex; align-items: center; gap: 12px; }
+.passo-testa input { width: 22px; height: 22px; accent-color: var(--ok); flex: none; }
+.passo-testa label { cursor: pointer; }
+.passo-num { font: 700 1rem var(--mono); color: var(--tenue); }
+.fatto h2 { color: var(--tenue); text-decoration: line-through; text-decoration-thickness: 2px; }
+figure { margin: 0; display: grid; gap: 8px; }
+figure .tela { overflow-x: auto; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; color: var(--fg); }
+figcaption { font-size: 0.93rem; color: var(--tenue); max-width: 70ch; }
+.lettura { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+th { font: 700 0.8rem var(--testo); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tenue); }
+.tabella { overflow-x: auto; }
+kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius: 4px; padding: 0 4px; }
+.esito { border-left: 4px solid var(--ok); }
+.due { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+code { font: 500 0.92em var(--mono); background: var(--bg); border: 1px solid var(--linea); border-radius: 4px; padding: 0 4px; }
+</style>
+
+<main class="pagina">
+  <section class="intro">
+    <h1>MicroSD e pin del MAX98357</h1>
+    <p>Due lavori da fare mentre stampa il fondo. La microSD serve alla prima accensione della Freenove (fase 2), il MAX98357 al primo suono (fase 3). Intanto Claude scrive i pin e il firmware della v0.</p>
+    <div class="obiettivo"><span>Tempo:</span><span class="valore">30 min</span><span class="nota">10 per la microSD, 20 per i pin, con calma</span></div>
+  </section>
+
+  <!-- ===================== A. MicroSD ===================== -->
+  <section class="passo" id="p1">
+    <div class="passo-testa"><input type="checkbox" id="c1"><label for="c1"><span class="passo-num">A</span></label><h2><label for="c1">Preparare la microSD da 1 GB</label></h2></div>
+    <p>È quella arrivata con la Freenove. Serve un lettore di schede per il Mac, o l'adattatore SD se il Mac ha lo slot.</p>
+    <ol>
+      <li>Apri <strong>Utility Disco</strong> e, nella colonna a sinistra, scegli la scheda: il disco, non il volume sotto. Se non compare, dal menu <em>Vista</em> scegli <em>Mostra tutti i dispositivi</em>.</li>
+      <li><strong>Inizializza</strong>, con il nome <code>BOX</code>, il formato <strong>MS-DOS (FAT)</strong> e lo schema <strong>Master Boot Record</strong>. Controlla bene che sia la scheda da 1 GB e non un altro disco.</li>
+      <li>Crea una cartella <code>prova</code> e copiaci dentro <strong>due o tre MP3</strong> qualunque: una canzone, una storia.</li>
+      <li>Nel Terminale scrivi <code>dot_clean /Volumes/BOX</code>. Cancella i file nascosti che il Mac aggiunge e che il box vedrebbe come brani rotti.</li>
+      <li>Espelli la scheda e infilala nello slot della Freenove, coi contatti verso la scheda.</li>
+    </ol>
+    <figure>
+      <div class="tela">
+        <svg viewBox="0 0 520 150" style="max-width:420px" role="img" aria-label="Contenuto della microSD: il volume BOX con dentro la cartella prova, che contiene due o tre file MP3">
+          <g font-family="JetBrains Mono, monospace" font-size="14" fill="currentColor">
+            <rect x="20" y="20" width="120" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="80" y="42" text-anchor="middle" font-weight="700">BOX</text>
+            <polyline points="50,54 50,95 100,95" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="100" y="78" width="120" height="34" rx="5" fill="none" stroke="var(--ok)" stroke-width="2"/>
+            <text x="160" y="100" text-anchor="middle" font-weight="700" fill="var(--ok)">prova/</text>
+            <polyline points="220,95 260,95" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="270" y="72">canzone.mp3</text>
+            <text x="270" y="100">storia.mp3</text>
+            <text x="270" y="128">…</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Nomi liberi: ESPuino legge le cartelle come sono. La tessera si associa a una cartella dalla pagina del box, nella fase 5.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== B. Pin del MAX98357 ===================== -->
+  <section class="passo" id="p2">
+    <div class="passo-testa"><input type="checkbox" id="c2"><label for="c2"><span class="passo-num">B</span></label><h2><label for="c2">Saldare la fila di pin al MAX98357</label></h2></div>
+    <p>Nella bustina dell'amplificatore c'è una striscia di 7 pin. Si salda sotto la basetta, così il modulo si infila nella millefori come un componente. Ne hai tre: fanne <strong>uno</strong>, gli altri restano di scorta.</p>
+    <div class="blocco avviso">
+      <ul>
+        <li><strong>Il pezzo lungo dei pin va sotto</strong>, dalla parte senza scritte: è quello che entra nella millefori. Il pezzo corto sbuca sopra, dove ci sono LRC, BCLK, DIN… e lì saldi.</li>
+        <li>Il trucco per tenerli dritti: <strong>infila prima i pin nella millefori</strong>, che arriva oggi, e appoggiaci sopra il MAX98357. La millefori fa da dima. Se non c'è ancora, usa un pezzo di polistirolo o della patafix.</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="tela">
+        <svg viewBox="0 0 720 260" role="img" aria-label="Visto di lato: la millefori sotto, i pin infilati con il lato lungo nella millefori, la basetta del MAX98357 appoggiata sopra sul distanziale nero, la punta del saldatore che tocca insieme pin e piazzola">
+          <!-- millefori -->
+          <rect x="60" y="190" width="420" height="14" fill="var(--rame)" opacity="0.35" stroke="currentColor" stroke-width="1"/>
+          <text x="270" y="228" font-size="12" text-anchor="middle" fill="currentColor">millefori, solo come dima: qui non si salda</text>
+          <!-- pin -->
+          <g stroke="var(--tenue)" stroke-width="4">
+            <line x1="120" y1="95" x2="120" y2="210"/><line x1="170" y1="95" x2="170" y2="210"/><line x1="220" y1="95" x2="220" y2="210"/>
+            <line x1="270" y1="95" x2="270" y2="210"/><line x1="320" y1="95" x2="320" y2="210"/><line x1="370" y1="95" x2="370" y2="210"/><line x1="420" y1="95" x2="420" y2="210"/>
+          </g>
+          <!-- distanziale nero -->
+          <rect x="100" y="130" width="340" height="22" fill="var(--neg)"/>
+          <text x="470" y="146" font-size="12" fill="currentColor">distanziale di plastica</text>
+          <!-- basetta -->
+          <rect x="80" y="118" width="380" height="12" fill="var(--pcb-mt)" stroke="currentColor" stroke-width="1"/>
+          <text x="470" y="128" font-size="12" fill="currentColor">MAX98357, scritte in alto</text>
+          <!-- spazio fra basetta e distanziale -->
+          <!-- giunti -->
+          <g fill="var(--rame)">
+            <path d="M110,118 L120,100 L130,118 z"/><path d="M160,118 L170,100 L180,118 z"/><path d="M210,118 L220,100 L230,118 z"/>
+          </g>
+          <!-- saldatore -->
+          <line x1="300" y1="40" x2="276" y2="104" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          <line x1="304" y1="28" x2="318" y2="4" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
+          <text x="315" y="64" font-size="12" fill="currentColor">punta su pin e piazzola insieme,</text>
+          <text x="315" y="80" font-size="12" fill="currentColor">poi lo stagno dall'altra parte</text>
+          <text x="40" y="92" font-size="12" fill="var(--ok)">fatti: piccoli coni lucidi</text>
+          <!-- lato corto -->
+          <text x="600" y="104" font-size="12" text-anchor="middle" fill="currentColor">pin corti: sopra</text>
+          <text x="600" y="205" font-size="12" text-anchor="middle" fill="currentColor">pin lunghi: sotto</text>
+        </svg>
+      </div>
+      <figcaption>La basetta si appoggia sui pin col distanziale di plastica sotto. Si salda dal lato delle scritte.</figcaption>
+    </figure>
+
+    <ol>
+      <li><strong>Saldatore a 330–350 °C</strong>, punta pulita sulla spugnetta umida e un velo di stagno fresco.</li>
+      <li><strong>Prima un pin solo, quello in fondo</strong>, per esempio Vin. Appoggia la punta in modo che tocchi <em>insieme</em> il pin e l'anello di rame. Conta un secondo, poi avvicina lo stagno dalla parte opposta alla punta: deve sciogliersi e scorrere attorno al pin. Togli prima lo stagno, poi la punta.</li>
+      <li><strong>Controlla che la basetta sia piatta</strong> sui pin. Se pende, riscalda quel giunto e raddrizza col dito sull'altro capo. Attento: la basetta scotta vicino al giunto.</li>
+      <li><strong>Poi il pin all'altro capo</strong>, LRC. Ora la fila non si muove più.</li>
+      <li><strong>Gli altri cinque</strong>, uno alla volta, con un secondo di pausa fra uno e l'altro.</li>
+    </ol>
+
+    <figure>
+      <div class="tela">
+        <svg viewBox="0 0 660 215" role="img" aria-label="Tre giunti a confronto: quello buono è un piccolo cono lucido che avvolge il pin; la pallina tonda non ha bagnato la piazzola; il ponte unisce due pin vicini">
+          <g transform="translate(40,20)">
+            <rect x="0" y="110" width="160" height="10" fill="var(--pcb-mt)"/>
+            <line x1="80" y1="30" x2="80" y2="140" stroke="var(--tenue)" stroke-width="5"/>
+            <path d="M58,110 Q80,104 80,62 Q80,104 102,110 z" fill="var(--rame)"/>
+            <text x="80" y="165" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ok)">giusto</text>
+            <text x="80" y="183" font-size="12" text-anchor="middle" fill="currentColor">cono lucido, piazzola coperta</text>
+          </g>
+          <g transform="translate(250,20)">
+            <rect x="0" y="110" width="160" height="10" fill="var(--pcb-mt)"/>
+            <line x1="80" y1="30" x2="80" y2="140" stroke="var(--tenue)" stroke-width="5"/>
+            <circle cx="80" cy="88" r="16" fill="var(--rame)"/>
+            <text x="80" y="165" font-size="14" font-weight="700" text-anchor="middle" fill="var(--attenzione)">pallina</text>
+            <text x="80" y="183" font-size="12" text-anchor="middle" fill="currentColor">piazzola fredda: riscalda</text>
+          </g>
+          <g transform="translate(460,20)">
+            <rect x="0" y="110" width="160" height="10" fill="var(--pcb-mt)"/>
+            <line x1="50" y1="30" x2="50" y2="140" stroke="var(--tenue)" stroke-width="5"/>
+            <line x1="110" y1="30" x2="110" y2="140" stroke="var(--tenue)" stroke-width="5"/>
+            <path d="M34,110 Q50,90 80,92 Q110,90 126,110 z" fill="var(--rame)"/>
+            <text x="80" y="165" font-size="14" font-weight="700" text-anchor="middle" fill="var(--attenzione)">ponte</text>
+            <text x="80" y="183" font-size="12" text-anchor="middle" fill="currentColor">trascina via con la punta pulita</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Una pallina vuol dire che la piazzola non si è scaldata abbastanza: riappoggia la punta finché lo stagno si allarga. Un ponte fra due pin si toglie passando la punta pulita fra i due, dall'interno verso fuori.</figcaption>
+    </figure>
+
+    <p><strong>Controllo finale col cicalino</strong>, il modulo staccato da tutto: un puntale su un pin, l'altro sul pin accanto. <strong>Non deve suonare</strong> per nessuna coppia vicina, tranne <strong>GND e Vin</strong>, che possono fare un bip breve per il condensatore sul modulo.</p>
+  </section>
+
+  <section class="blocco">
+    <h2>Il morsetto dell'altoparlante</h2>
+    <p>Se nella bustina c'è anche un morsetto verde o blu a due viti, lascialo lì. I due fili dell'altoparlante si saldano dritti sulle piazzole <strong>+</strong> e <strong>−</strong> del MAX98357, nella fase 3. In un box che un bambino scuote, la saldatura tiene meglio di una vite che si allenta.</p>
+  </section>
+
+  <section class="blocco">
+    <h2>Fatto quando</h2>
+    <div class="due">
+      <ul>
+        <li>La microSD ha il volume <code>BOX</code> con la cartella <code>prova</code> e i suoi MP3.</li>
+        <li>È infilata nello slot della Freenove.</li>
+      </ul>
+      <ul>
+        <li>Sette giunti a cono, lucidi, nessun ponte.</li>
+        <li>La basetta sta piatta sui pin.</li>
+        <li>Il cicalino tace fra i pin vicini.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Spunta dei passi: ricordata solo in questo browser.
+  document.querySelectorAll(".passo-testa input").forEach(function (c) {
+    const passo = c.closest(".passo");
+    try { c.checked = localStorage.getItem("fase2-" + c.id) === "1"; } catch (e) {}
+    passo.classList.toggle("fatto", c.checked);
+    c.addEventListener("change", function () {
+      passo.classList.toggle("fatto", c.checked);
+      try { localStorage.setItem("fase2-" + c.id, c.checked ? "1" : "0"); } catch (e) {}
+    });
+  });
+})();
+</script>

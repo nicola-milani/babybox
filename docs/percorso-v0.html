@@ -104,7 +104,7 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
   <section class="intro">
     <h1>Il percorso della v0</h1>
     <p>Dove vogliamo arrivare: <strong>il bambino appoggia una tessera sul cubo e parte la sua storia</strong>, a batteria, con i cinque tasti e le cuffie. Sotto c'è tutto quello che manca, in ordine. Ogni fase si chiude con qualcosa che si vede o si sente.</p>
-    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">fase 2 · la Freenove si accende</span><span class="nota">aggiornato il 13 dicembre 2026</span></div>
+    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">fase 2 · la Freenove si accende</span><span class="nota">aggiornato il 13 dicembre 2026, notte</span></div>
   </section>
 
   <figure>
@@ -199,7 +199,7 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
     <ul class="voci">
       <li><span class="segno p">○</span><span class="chi">Claude</span><span><strong>Pin della v0</strong>: dove va ogni filo sulla Freenove (lettore, tasti, audio, cuffie, batteria)</span></li>
       <li><span class="segno p">○</span><span class="chi">Claude</span><span><strong>Firmware della v0</strong>: configurazione di ESPuino e compilazione</span></li>
-      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>MicroSD</strong> da 1 GB in FAT32, con una cartella e due o tre MP3 di prova. 10 minuti</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><a href="https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE"><strong>MicroSD</strong></a> da 1 GB in FAT32, con una cartella e due o tre MP3 di prova. 10 minuti</span></li>
       <li><span class="segno p">○</span><span class="chi">insieme</span><span>Caricamento del firmware dalla USB-C della Freenove e prima accensione. 20 minuti</span></li>
     </ul>
   </section>
@@ -208,7 +208,7 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
     <div class="fase-testa"><span class="fase-num">3</span><h2>Il primo suono</h2><span class="stato s-poi">dopo</span></div>
     <p class="serve">Si chiude quando: premi play dalla pagina del box e l'altoparlante suona un MP3.</p>
     <ul class="voci">
-      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Pin saldati</strong> su un MAX98357. 10 minuti, si può fare anche adesso</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><a href="https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE"><strong>Pin saldati</strong></a> su un MAX98357. 20 minuti, si fa adesso mentre stampa il fondo</span></li>
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Cavo di rete</strong> aperto: otto fili colorati per i segnali. 5 minuti</span></li>
       <li><span class="segno p">○</span><span class="chi">insieme</span><span>MAX98357 sui pin 4, 5, 6 più 5 V e GND; altoparlante sulle sue due uscite</span></li>
     </ul>
@@ -240,7 +240,7 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
     <p class="serve">Si chiude quando: il box suona staccato dal Mac, si spegne con l'interruttore e si ricarica dalla USB-C del TP4056.</p>
     <ul class="voci">
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Interruttore</strong> (già preparato) al posto del filo rosso fra TP4056 e MT3608: centrali su OUT+, esterni su VIN+</span></li>
-      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Uscita dell'MT3608</strong> sulla linea 5 V della millefori. Mai insieme alla USB del Mac: o l'una o l'altra</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Tre fili dal fondo alla millefori</strong>, lunghi 15–20 cm: 5 V e GND dall'MT3608, più il + della cella dopo l'interruttore per il partitore. Mai il 5 V insieme alla USB del Mac: o l'uno o l'altra</span></li>
       <li><span class="segno p">○</span><span class="chi">insieme</span><span>La carica mostrata dal box confrontata col tester sulla cella</span></li>
     </ul>
   </section>
@@ -262,9 +262,11 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
     <p>Corre accanto alle fasi 2–6: la stampante lavora da sola mentre tu saldi.</p>
     <div class="binari">
       <ul class="voci">
-        <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce">Fondo a incastro, misure prese col calibro</span></li>
-        <li><span class="segno o">●</span><span class="chi">tu</span><span><strong>Fondo stampato in PLA</strong>: prova a secco di portabatteria, TP4056 e interruttore</span></li>
-        <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Filamento per la scocca</strong>: servono circa 186 g. Pesa la bobina, o prendine una da 1 kg</span></li>
+        <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce">Fondo a incastro</span></li>
+        <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Primo fondo stampato: portabatteria e levetta non entravano. Le misure col calibro erano lette dal bordo del cursore, non dallo 0 del nonio</span></li>
+        <li><span class="segno f">✓</span><span class="chi">insieme</span><span class="fatto-voce">Tutte le misure rifatte il 13, modello corretto, nessuna collisione, tesa tolta dal profilo</span></li>
+        <li><span class="segno o">●</span><span class="chi">stampante</span><span><strong>Secondo fondo in stampa</strong> (2 h 10, 42 g). Poi prova a secco di portabatteria, TP4056 e interruttore</span></li>
+        <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Bobina nuova da 1 kg</strong>: nella vecchia restano circa 160 g, la scocca ne chiede 186</span></li>
       </ul>
       <ul class="voci">
         <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Prova del dado</strong> di un tasto su un ritaglio da 2,4 mm. 5 minuti</span></li>

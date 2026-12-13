@@ -9,7 +9,8 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 **Quadro d'insieme della v0**, fase per fase: [`docs/percorso-v0.html`](docs/percorso-v0.html)
 (https://claude.ai/artifact/9DZCrJhvTyHcYQMkpaeSjv). Procedure al banco:
 [taratura dell'MT3608](hardware/taratura-mt3608.html),
-[letture](hardware/letture-banco.html) (https://claude.ai/artifact/UnEBAaE3hK2LHUBKFqbVnU).
+[letture](hardware/letture-banco.html) (https://claude.ai/artifact/UnEBAaE3hK2LHUBKFqbVnU),
+[microSD e pin del MAX98357](hardware/banco-fase-2.html) (https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE).
 
 **Dove siamo:**
 
