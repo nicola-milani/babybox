@@ -120,8 +120,8 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
           <text x="85" y="66" font-weight="700">cella 18650</text><text x="85" y="86" font-size="11">3,55 V ✓</text>
           <rect x="195" y="40" width="130" height="60" rx="6" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
           <text x="260" y="66" font-weight="700">TP4056</text><text x="260" y="86" font-size="11">carica, USB-C ✓</text>
-          <rect x="370" y="40" width="130" height="60" rx="6" fill="none" stroke="var(--attenzione)" stroke-width="2.5"/>
-          <text x="435" y="66" font-weight="700">interruttore</text><text x="435" y="86" font-size="11">da leggere: ampere</text>
+          <rect x="370" y="40" width="130" height="60" rx="6" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
+          <text x="435" y="66" font-weight="700">interruttore</text><text x="435" y="86" font-size="11">2 metà in parallelo ✓</text>
           <rect x="545" y="40" width="130" height="60" rx="6" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
           <text x="610" y="66" font-weight="700">MT3608</text><text x="610" y="86" font-size="11">5,00 V ✓</text>
           <line x1="150" y1="70" x2="193" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
@@ -188,7 +188,8 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
       <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Fotocamera staccata dalla Freenove</span></li>
       <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Cella letta: Samsung 29E, 3,55 V</span></li>
       <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce"><a href="https://claude.ai/artifact/D3e8SDiPodJDyGQR4rYDyK">MT3608 tarato a 5,00 V</a></span></li>
-      <li><span class="segno o">●</span><span class="chi">tu</span><span><a href="https://claude.ai/artifact/UnEBAaE3hK2LHUBKFqbVnU"><strong>Letture al banco</strong></a>: ampere dell'interruttore, due resistenze da 100 kΩ, sigla del condensatore. 10 minuti</span></li>
+      <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Interruttore senza scritte: due metà in parallelo, fili rossi saldati, provato col cicalino</span></li>
+      <li><span class="segno o">●</span><span class="chi">tu</span><span><a href="https://claude.ai/artifact/UnEBAaE3hK2LHUBKFqbVnU"><strong>Letture al banco</strong></a>: due resistenze da 100 kΩ, sigla del condensatore. 5 minuti</span></li>
     </ul>
   </section>
 
@@ -238,7 +239,7 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
     <div class="fase-testa"><span class="fase-num">6</span><h2>Via il cavo: va a batteria</h2><span class="stato s-poi">dopo la 5</span></div>
     <p class="serve">Si chiude quando: il box suona staccato dal Mac, si spegne con l'interruttore e si ricarica dalla USB-C del TP4056.</p>
     <ul class="voci">
-      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Interruttore</strong> al posto del filo rosso fra TP4056 e MT3608</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Interruttore</strong> (già preparato) al posto del filo rosso fra TP4056 e MT3608: centrali su OUT+, esterni su VIN+</span></li>
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Uscita dell'MT3608</strong> sulla linea 5 V della millefori. Mai insieme alla USB del Mac: o l'una o l'altra</span></li>
       <li><span class="segno p">○</span><span class="chi">insieme</span><span>La carica mostrata dal box confrontata col tester sulla cella</span></li>
     </ul>
