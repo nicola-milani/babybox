@@ -89,21 +89,25 @@ BATT_HOLDER_Y = 75.5; // 21 x 75,5, alto 19 (il 12 dicembre era letto dal bordo
 BATT_GUIDA_H  = 4;    // altezza delle sponde che lo tengono in posizione
 
 // ---------- Interruttore generale (Omega, 6 piedini, alette a vite) ----------
-// Misurato il 12 dicembre: levetta 1 x 3 che sporge 3,5 dalla faccia,
-// corsa di circa 1 mm, fori delle alette a 18 mm. Viti non ce ne sono:
-// si incolla con la colla a caldo, i fori fanno da presa per la colla.
+// Rimisurato il 13 dicembre dallo 0 del nonio: levetta 4 x 5,5 che
+// sporge 6 dalla faccia, corsa 3, fori delle alette a 20 mm. Viti non
+// ce ne sono: si incolla con la colla a caldo, i fori fanno da presa.
 // La levetta e' piu' lunga dello spessore del fondo (3): l'interruttore
 // sta su due rialzi sotto le alette, cosi' la punta resta 0,3 mm dentro
 // l'incasso e il box non ci appoggia sopra. Dall'incasso se ne vede
 // 1,3 mm: si sposta con l'unghia, un bambino no.
-SW_VITI      = 18;
-SW_LEVA      = 3.5;
-SW_RIALZO    = SW_LEVA - FONDO_SP + 0.3;   // 0,8
-// Fessura per la levetta: non si sa se scorre per il lungo o per il
-// largo, la fessura va bene in tutti e due i versi (1 + corsa + gioco,
-// 3 + corsa + gioco).
-SW_FORO_X    = 3.4;
-SW_FORO_Y    = 4.8;
+SW_VITI      = 20;
+SW_LEVA      = 6;
+SW_LEVA_A    = 4;
+SW_LEVA_B    = 5.5;
+SW_CORSA     = 3;
+SW_RIALZO    = SW_LEVA - FONDO_SP + 0.3;   // 3,3
+// Fessura per la levetta, che scorre lungo la linea dei fori (X). Non si
+// sa quale dei due lati della levetta stia lungo la corsa: la fessura e'
+// fatta per il lato lungo in tutti e due i versi, con 0,4 di gioco per
+// parte. Sotto il fondo non si vede.
+SW_FORO_X    = SW_LEVA_B + SW_CORSA + 0.8;   // 9,3
+SW_FORO_Y    = SW_LEVA_B + 0.8;              // 6,3
 
 // ---------- Modulo di ricarica TP4056 USB-C ----------
 // La presa sta dietro la porticina scorrevole del retro (USB_X, USB_Z
