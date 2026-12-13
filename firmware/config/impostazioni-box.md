@@ -125,3 +125,41 @@ si aprono pull request verso progetti altrui.
 - Sleep per inattività: 10 minuti (da confermare).
 - Nome host: `babybox-cucina`.
 - Offset del partitore batteria: dalla web UI, col multimetro (task 1).
+
+## La v0: ambiente `boxstorie-v0` (13 dicembre 2026)
+
+La v0 gira sulla Freenove ESP32-S3 WROOM CAM (stesso modulo N16R8) con un
+RC522, il volume su due tasti e le cuffie. Non è un fork a parte: è un
+secondo ambiente PlatformIO che aggiunge `-DBOX_V0`, e i nostri due file
+di configurazione cambiano solo dentro i blocchi `#ifdef BOX_V0`. La 1.0
+(`boxstorie`) compila come prima.
+
+| | 1.0 | v0 |
+| --- | --- | --- |
+| Lettore | PN5180, `RFID_READER_TYPE_RUNTIME 3` | RC522, `RFID_READER_TYPE_RUNTIME 1`, RST sul 12 |
+| Volume | manopola, `USEROTARY_ENABLE` | due tasti: Btn1 (14) `CMD_VOLUMEDOWN`, Btn3 (15) `CMD_VOLUMEUP` |
+| Cuffie | spente | `HEADPHONE_ADJUST_ENABLE` + `DETECT_HP_ON_HIGH`, `HP_DETECT` 16 |
+| LED | WS2812 sul 12, alimentato dal 13 | quello della Freenove, sul 48 |
+| Partitore | 100k / 100k | 98,3k / 100,6k misurate (`rdiv1 = 983`, `rdiv2 = 1006`: conta il rapporto) |
+| I2C | 43/44, DS3231 | 41/42, niente collegato (sulla Freenove 43/44 sono la seriale USB) |
+
+Pin completi e note: `hardware/pinout.md`, sezione v0. Le verifiche sui
+pin di tutte e due le versioni sono in `firmware/prove.sh`.
+
+**Dalla web UI al primo avvio:** riproduzione mono per l'altoparlante,
+volume massimo per altoparlante e per cuffie.
+
+**PlatformIO, 13 dicembre: serve la 6.1.19, non la 6.2.** La piattaforma
+pinnata da ESPuino (pioarduino 55.03.311) vuole SCons 4.8.1, PlatformIO 6.2
+vuole SCons 4.11.1: a ogni compilazione l'una cancella il pacchetto
+dell'altra, anche a build partita, e la build muore con `No module named
+'SCons.Tool.FortranCommon'`. La 6.1.18 invece è troppo vecchia (la
+piattaforma chiede almeno la 6.1.19) e, prima di rifiutarsi, disinstalla la
+piattaforma, che poi si riscarica da sola. Con la **6.1.19** compilano tutte
+e due le versioni.
+
+Il Python va dalla 3.10 alla 3.14 (non la 3.15). La notte del 13 la v0 è
+stata compilata con un ambiente a parte (Python 3.14 + `platformio==6.1.19`).
+`~/.platformio/penv` è stato ricostruito dalla piattaforma stessa con Python
+3.14 e PlatformIO 6.2.1: per rimetterlo a posto basta
+`~/.platformio/penv/bin/python -m pip install platformio==6.1.19`.

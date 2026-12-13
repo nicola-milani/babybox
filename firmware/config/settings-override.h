@@ -56,10 +56,16 @@
 	                                        // Quanti LED si imposta dalla web UI
 	                                        // (Generale -> LED): per noi 1.                 // Don't forget configuration of NUM_LEDS if enabled
 	#define LANGUAGE IT                     // [BOX] italiano (task 3). Originale: DE                     // DE = deutsch; EN = english: FR = french
-	//#define HEADPHONE_ADJUST_ENABLE       // [BOX] spento: non c'e' presa cuffie         // Used to adjust (lower) volume for optional headphone-pcb (refer maxVolumeSpeaker / maxVolumeHeadphone) and to enable stereo (headphones are always stereo, even if mono-playback is enabled via GUI)
+	#ifdef BOX_V0                   // [BOX] la v0 ha il jack PJ-392 col PCM5102A
+		#define HEADPHONE_ADJUST_ENABLE
+		#define DETECT_HP_ON_HIGH       // [BOX] spina dentro = contatto aperto = pin alto
+	#endif
+	//#define HEADPHONE_ADJUST_ENABLE       // [BOX] spento nella 1.0: non c'e' presa cuffie         // Used to adjust (lower) volume for optional headphone-pcb (refer maxVolumeSpeaker / maxVolumeHeadphone) and to enable stereo (headphones are always stereo, even if mono-playback is enabled via GUI)
 	#define SHUTDOWN_IF_SD_BOOT_FAILS       // Will put ESP to deepsleep if boot fails due to SD. Really recommend this if there's in battery-mode no other way to restart ESP! Interval adjustable via deepsleepTimeAfterBootFails.
 	#define MEASURE_BATTERY_VOLTAGE         // Enables battery-measurement via GPIO (ADC) and voltage-divider
+	#ifndef BOX_V0                  // [BOX] la v0 ha due tasti del volume, non la manopola
 	#define USEROTARY_ENABLE                // [BOX] acceso dal 25 ottobre: il volume e' una manopola a scatti (EC11)                // If rotary-encoder is used (don't forget to review WAKEUP_BUTTON if you disable this feature!)
+	#endif
 	//#define BLUETOOTH_ENABLE              // [BOX] spento: mangia flash e RAM, non serve                // If enabled and bluetooth-mode is active, you can stream to your ESPuino or to a headset via bluetooth (a2dp-sink & a2dp-source). Note: This feature consumes a lot of resources and the available flash/ram might not be sufficient.
 	//#define IR_CONTROL_ENABLE             // Enables remote control (https://forum.espuino.de/t/neues-feature-fernsteuerung-per-infrarot-fernbedienung/265)
 	//#define HALLEFFECT_SENSOR_ENABLE      // Support for hallsensor. For fine-tuning please adjust HallEffectSensor.h Please note: only user-support provided (https://forum.espuino.de/t/magnetische-hockey-tags/1449/35)
@@ -77,7 +83,11 @@
 	// 1 = MFRC522 (SPI)
 	// 2 = MFRC522 (I2C)
 	// 3 = PN5180
-	#define RFID_READER_TYPE_RUNTIME 3    // [BOX] 3 = PN5180 (cambiabile anche dalla web UI)
+	#ifdef BOX_V0
+		#define RFID_READER_TYPE_RUNTIME 1  // [BOX] v0: 1 = MFRC522 via SPI (RC522)
+	#else
+		#define RFID_READER_TYPE_RUNTIME 3  // [BOX] 3 = PN5180 (cambiabile anche dalla web UI)
+	#endif
 
 	#if defined(RFID_READER_TYPE_RUNTIME)
 		#define MFRC522_ADDR 0x28           // default I2C-address of MFRC522
@@ -121,9 +131,17 @@
 	// ("da capo", blu); Btn5 = GPIO0 (tasto genitori, sul retro).
 	// Btn1 e Btn3 sono disabilitati (pin 99).
 	#define BUTTON_0_SHORT    CMD_NEXTTRACK
-	#define BUTTON_1_SHORT    CMD_NOTHING
+	#ifdef BOX_V0                                  // [BOX] v0: Btn1 = GPIO14, Btn3 = GPIO15
+		#define BUTTON_1_SHORT    CMD_VOLUMEDOWN   // [BOX] volume -
+	#else
+		#define BUTTON_1_SHORT    CMD_NOTHING
+	#endif
 	#define BUTTON_2_SHORT    CMD_PLAYPAUSE
-	#define BUTTON_3_SHORT    CMD_NOTHING
+	#ifdef BOX_V0
+		#define BUTTON_3_SHORT    CMD_VOLUMEUP     // [BOX] volume +, mai oltre il limite dei genitori
+	#else
+		#define BUTTON_3_SHORT    CMD_NOTHING
+	#endif
 	#define BUTTON_4_SHORT    CMD_FIRSTTRACK       // [BOX] "da capo": riporta
 	                                               // all'inizio della cartella,
 	                                               // che per una fiaba e' la
