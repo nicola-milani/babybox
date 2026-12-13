@@ -241,7 +241,7 @@ pre.riassunto {
       <table>
         <thead><tr><th>Sigla</th><th>Valore</th><th>Per il box</th></tr></thead>
         <tbody>
-          <tr><td class="lettura">104 o 0.1</td><td>100 nF</td><td>Quello previsto</td></tr>
+          <tr><td class="lettura">104, 0.1 o 100n</td><td>100 nF</td><td>Quello previsto</td></tr>
           <tr><td class="lettura">103, 223, 224, 474</td><td>da 10 a 470 nF</td><td>Va bene uguale</td></tr>
           <tr><td>Altro</td><td></td><td>Mandami la sigla</td></tr>
         </tbody>
@@ -293,6 +293,13 @@ pre.riassunto {
       return n >= 95 && n <= 105 ? ["ok", "buona"] : ["no", "non è da 100k, prova un'altra"];
     }
     if (id === "v-cond") {
+      const n = v.replace(",", ".").match(/^\s*(\d+(?:\.\d+)?)\s*([nuµ])/i);
+      if (n) {
+        const nfDiretto = parseFloat(n[1]) * (n[2].toLowerCase() === "n" ? 1 : 1000);
+        if (nfDiretto === 100) return ["ok", "100 nF, quello previsto"];
+        if (nfDiretto >= 10 && nfDiretto <= 470) return ["ok", nfDiretto + " nF, va bene uguale"];
+        return ["no", nfDiretto + " nF: mandami la sigla"];
+      }
       const m = v.match(/^\s*(\d)(\d)(\d)/);
       if (/^\s*0[.,]1/.test(v)) return ["ok", "100 nF, quello previsto"];
       if (!m) return ["no", "mandami la sigla"];
