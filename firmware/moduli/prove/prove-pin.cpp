@@ -60,7 +60,7 @@ static_assert(VOLTAGE_READ_PIN >= 1 && VOLTAGE_READ_PIN <= 10, "la batteria va l
 #ifdef BOX_V0
 // Freenove ESP32-S3 WROOM CAM: il 48 e' il suo LED WS2812, il 2 il LED blu,
 // 38-40 la sua microSD. Niente encoder: il volume e' su due tasti.
-static_assert(LED_PIN == 48, "nella v0 il LED di stato e' quello della Freenove, sul 48");
+static_assert(LED_PIN == 13, "nella v0 il LED di stato e' il WS2812 sotto il coperchio, sul 13");
 static_assert(RST_PIN != 48 && RST_PIN != 2 && RST_PIN != NESSUNO, "RST dell'RC522 su un pin libero, non sui LED");
 static_assert(BOX_SD_CMD == 38 && BOX_SD_CLK == 39 && BOX_SD_D0 == 40, "la microSD della Freenove e' cablata su 38/39/40");
 static_assert(PREVIOUS_BUTTON != NESSUNO && ROTARYENCODER_BUTTON != NESSUNO, "volume - e + sono due tasti");

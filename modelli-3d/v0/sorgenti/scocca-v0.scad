@@ -44,6 +44,7 @@ module scocca_v0() {
         vaschetta_tessera();
         tagli_frontale();
         simboli_tasti();
+        tasca_led();
         tagli_retro();
         foro_jack();
         per_ogni_aggancio() gola();
@@ -159,9 +160,10 @@ module tagli_retro() {
     z1 = USB_Z + TP_USB_H/2 + 0.5;
     translate([USB_X, BOX_Y/2 - PARETE - PAD_SPORT_SP + TP_INCASSO/2 - 0.05, (z0 + z1)/2])
         cube([TP_X + 2*GIOCO, TP_INCASSO + 0.1, z1 - z0], center = true);
-    // forellino accanto alla presa: si vedono i LED di carica del TP4056
-    translate([USB_X, BOX_Y/2 - PARETE/2, USB_Z + 9])
-        cava_y(3, 3, PARETE + PAD_SPORT_SP + 1, r = 1.4);
+    // forellino accanto alla presa, a filo della basetta del TP4056:
+    // guarda di taglio i suoi due LED di carica (vedi LEDC_X)
+    translate([LEDC_X, BOX_Y/2 - (PARETE + PAD_SPORT_SP)/2, TP_SOTTO_Z + TP_PCB_SP + LEDC_D/2 - 0.2]) rotate([90, 0, 0])
+        cylinder(h = PARETE + PAD_SPORT_SP + 1, d = LEDC_D, center = true);
     for (i = [0 : 4])
         translate([-24 + i * 12, BOX_Y/2 - PARETE/2 - 0.1, 48])
             cava_y(6, 22, PARETE + 1, r = 2);
@@ -257,4 +259,12 @@ module simbolo(nome, h) {
         translate([-h/2, -t/2 - 0.1]) square([h, t + 0.2]);
         translate([-t/2 - 0.1, -h/2]) square([t + 0.2, h]);
     }
+}
+
+// ---------- LED di stato ----------
+// Tasca dall'interno nel coperchio: sopra restano LEDV0_FINESTRA mm.
+// In stampa (coperchio sul piano) la finestra sono i primi strati.
+module tasca_led() {
+    translate([LEDV0_X, LEDV0_Y, BOX_Z - TOP_SP - 0.1])
+        cylinder(h = TOP_SP - LEDV0_FINESTRA + 0.1, d = LEDV0_D + 2*GIOCO_FORO + 0.4);
 }

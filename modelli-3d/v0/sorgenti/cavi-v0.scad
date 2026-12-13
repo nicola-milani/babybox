@@ -91,6 +91,12 @@ module cuffie() {
           [34, 47, 30], [-24, 38, 34], [-28, 34, MB_SOPRA]]);
 }
 
+// ---------- LED di stato: 3,3 V, massa e dati sul GPIO 13 ----------
+module led() {
+    filo([[LEDV0_X, LEDV0_Y, BOX_Z - LEDV0_FINESTRA - LEDV0_ALT - 0.5], [LEDV0_X - 4, LEDV0_Y + 2, 80],
+          [-22, -40, 66], [MB_X0 + 6, MB_Y0 + 6, 46], [MB_X0 + 6, MB_Y0 + 6, MB_SOPRA]], d = 2.4);
+}
+
 // ---------- fasci verso la scocca ----------
 module rc522() {
     x = NFC_X + RC_SPOSTA_X - RC_X/2 + 2.5;
@@ -117,3 +123,4 @@ if (gruppo == "tutti" || gruppo == "altoparlante") altoparlante();
 if (gruppo == "tutti" || gruppo == "cuffie") cuffie();
 if (gruppo == "tutti" || gruppo == "rc522") rc522();
 if (gruppo == "tutti" || gruppo == "tasti") tasti();
+if (gruppo == "tutti" || gruppo == "led") led();

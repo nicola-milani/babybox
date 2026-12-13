@@ -85,7 +85,7 @@ Scritta il 13 dicembre 2026. Stesso chip e stessa memoria della DevKitC-1
 45, 46. In più, sulla Freenove:
 
 - **38, 39, 40** sono la sua microSD: già cablati, niente fili.
-- **48** è il suo LED WS2812: lo usiamo come LED di stato. **2** è il LED blu.
+- **48** è il suo LED WS2812: non lo usiamo, dentro il box non si vede. **2** è il LED blu.
 - **4–18** erano della fotocamera, staccata il 12 dicembre: ora sono liberi.
 - **43, 44** sono la seriale del convertitore USB della scheda: non si usano.
 - Sul pettine c'è un solo pin per 5V, GND e 3V3: le linee comuni stanno sulla
@@ -113,7 +113,7 @@ Prima di saldare, confrontare ogni numero con la serigrafia della scheda.
 | Tasto play/pausa | — | 21 | Pin RTC: sveglia il box |
 | Tasto avanti | — | 47 | |
 | Tasto genitori | — | 0 | Il tasto BOOT della Freenove; il pozzetto sul fondo si collega dopo |
-| LED di stato | dati | 48 | Quello della scheda |
+| LED di stato | dati | 13 | WS2812 singolo sotto il coperchio, alimentato dal 3V3. Quello della scheda (48) resta spento: dentro il box non si vedrebbe |
 | microSD | CMD / CLK / D0 | 38 / 39 / 40 | Della scheda |
 | I2C (non usato) | SDA / SCL | 41 / 42 | ESPuino apre il bus anche senza niente collegato |
 

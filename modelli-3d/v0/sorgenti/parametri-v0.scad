@@ -65,8 +65,25 @@ ALT_CAMERA_SEDE = ALT_D + 6.4;
 // l'innesto non avrebbe dove entrare.
 ALT_TUBO_LUNG = ALT_ALT + 1 + 5;
 
-// ---------- Niente LED di stato nella v0 ----------
+// ---------- LED di stato: un WS2812 sotto il coperchio ----------
+// Il LED della v0 non e' quello del cubo (CON_LED, sul fronte, che ora
+// ha tasti e simboli): e' un WS2812 singolo su basetta tonda, in una
+// tasca sotto il coperchio davanti al vassoio. Sopra restano 0,8 mm di
+// plastica, che diffonde la luce: nessun foro. Si vede dall'alto e un
+// po' dal davanti.
 CON_LED      = false;
+LEDV0_X      = 0;
+LEDV0_Y      = -46;
+LEDV0_D      = 10;     // basetta del WS2812 [VERIFICARE quando c'e']
+LEDV0_ALT    = 3.2;    // basetta + LED 5050
+LEDV0_FINESTRA = 0.8;
+
+// LED di carica del TP4056: due SMD sul lato lungo verso +X, a 7-15 mm
+// dalla presa, rivolti in alto. Un forellino nel retro alla loro altezza,
+// accanto alla presa, li vede di taglio: se ne accende uno alla volta
+// (rosso in carica, blu carica). Con la porticina aperta resta scoperto.
+LEDC_X       = USB_X + 8.5;
+LEDC_D       = 3;
 
 // ---------- Fondo a incastro, niente viti ----------
 // Deciso l'11 dicembre: le viti non si comprano. Il fondo ha quattro

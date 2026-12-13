@@ -17,7 +17,8 @@ parte = "tutti";
 
 PEZZI = ["batteria", "tp4056", "interruttore", "mt3608", "millefori",
          "freenove", "max98357", "pcm5102a", "rc522", "altoparlante",
-         "tasti_verde", "tasti_giallo", "tasti_blu", "tasto_genitori", "jack", "tessera"];
+         "tasti_verde", "tasti_giallo", "tasti_blu", "tasto_genitori", "jack", "tessera",
+         "led_stato"];
 
 for (p = PEZZI) if (parte == "tutti" || parte == p) componente(p);
 
@@ -38,6 +39,7 @@ module componente(p) {
     else if (p == "tasto_genitori") tasto_genitori();
     else if (p == "jack") jack();
     else if (p == "tessera") tessera();
+    else if (p == "led_stato") led_stato();
 }
 
 Y_FRONTE_INT = -(BOX_Y/2 - PARETE);
@@ -189,4 +191,13 @@ module jack() {
     translate([JK_X, Y_RETRO_INT - JK_L/2, JK_Z]) cube([JK_W, JK_L, JK_H], center = true);
     translate([JK_X, Y_RETRO_INT + 0.5, JK_Z]) rotate([90, 0, 0])
         cylinder(h = 1, d = 5, center = true);
+}
+
+// ---------- LED di stato, nella tasca del coperchio ----------
+module led_stato() {
+    z_sopra = BOX_Z - LEDV0_FINESTRA;
+    translate([LEDV0_X, LEDV0_Y, 0]) {
+        translate([-2.5, -2.5, z_sopra - 1.6 - 0.05]) cube([5, 5, 1.6]);
+        translate([0, 0, z_sopra - LEDV0_ALT - 0.05]) cylinder(h = 1.6, d = LEDV0_D);
+    }
 }
