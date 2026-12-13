@@ -29,6 +29,22 @@ scegli_compilatore() {
   return 1
 }
 
+# Pin: prima della 1.0, poi della v0. I controlli sono static_assert, quindi
+# basta compilare: un errore ferma la compilazione con il motivo. Se il
+# compilatore del Mac non funziona va bene anche quello della scheda, che
+# PlatformIO installa comunque.
+XTENSA=$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-g++
+CXX_PIN=$(scegli_compilatore 2>/dev/null || { [ -x "$XTENSA" ] && echo "$XTENSA"; })
+[ -n "$CXX_PIN" ] || { echo "Nessun compilatore per la verifica dei pin" >&2; exit 1; }
+for versione in 1.0 v0; do
+  flag=""; [ "$versione" = v0 ] && flag="-DBOX_V0"
+  printf '\n=== pin-%s ===\n' "$versione"
+  "$CXX_PIN" -std=c++17 -fsyntax-only $flag \
+    -Ifirmware/moduli/prove/arduino-finto -Ifirmware/config \
+    firmware/moduli/prove/prove-pin.cpp
+  echo "pin della $versione: nessun conflitto"
+done
+
 CXX_OK=$(scegli_compilatore)
 echo "Compilatore: $CXX_OK"
 
