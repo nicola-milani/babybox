@@ -17,19 +17,20 @@
 // GTIWUNG, 12 pezzi in 6 colori, fili gia' saldati: corpo filettato
 // che si stringe col dado da dietro. Presi il 5 dicembre al posto degli
 // arcade EG Starts da 24 mm, che arrivavano l'11.
-// Misurati il 12 dicembre col calibro: filetto 12, testa 15, dado 19 ai
-// vertici, 7 mm dal sotto della testa alla fine del corpo, circa 6,5 mm
-// di filetto. Parete (2,4) + rondella spaccata (1,5) + dado (~2) fanno
+// Misurati il 12 dicembre col calibro: filetto 12, 7 mm dal sotto della
+// testa alla fine del corpo (da ricontrollare: era letto dal bordo del
+// cursore), circa 6,5 mm di filetto. Rimisurati il 13 dicembre dallo 0
+// del nonio: testa 17,5, dado 16 ai vertici. Parete (2,4) + rondella spaccata (1,5) + dado (~2) fanno
 // 5,9: ci sta, la parete resta piena. Se il dado morde poco, si toglie
 // la rondella e si mette una goccia di colla sul dado.
 ARC_FORO      = 12.0;  // filetto da 12
-ARC_FLANGIA   = 15;    // diametro della testa a vista
+ARC_FLANGIA   = 17.5;  // diametro della testa a vista
 ARC_PANNELLO  = PARETE;// nessun assottigliamento: il filetto basta
-ARC_DADO      = 19;    // dado esagonale, da spigolo a spigolo
+ARC_DADO      = 16;    // dado esagonale, da spigolo a spigolo
 ARC_SVASO_D   = 0;
 ARC_PROF      = 7 - ARC_PANNELLO + 1;  // ingombro dietro la parete, fili esclusi
 ARC_PUNTA     = 0.8;   // quanto la punta della goccia sporge dal cerchio:
-                       // deve restare sotto la testa del tasto (15 > 12,25 + 1,6)
+                       // deve restare sotto la testa del tasto (17,5 > 12,25 + 1,6)
 
 // Posizioni sul fronte: X dal centro, Z dal fondo.
 // Fila alta: indietro, play/pausa, avanti. Fila bassa: volume - e +,
