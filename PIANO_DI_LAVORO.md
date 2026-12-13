@@ -16,7 +16,8 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 **Dove siamo:**
 
 - **Pezzi:** ordine Amazon partito l'11 dicembre, quasi tutto in casa.
-  PCM5102A e millefori arrivati il 13; manca la parte NFC (lunedì 14).
+  PCM5102A, millefori e RC522 (col portachiavi) in casa il 13; cavetti
+  Dupont femmina-femmina il 14, tessere il 15.
   Da Omega cella, portabatteria, interruttore, condensatore, resistenze;
   il jack PJ-392 va preso o confermato.
 - **Modelli 3D:** misure prese col calibro su tasti, altoparlante,
@@ -29,10 +30,12 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 - **Filamento:** la bobina di PLA è da 250 g e fondo più scocca ne chiedono
   circa 230 (scocca 186 g, 9 h 20 min). **Prima della scocca**: c'è PETG in
   casa? Altrimenti pesare la bobina o comprarne una da 1 kg.
-- **Firmware:** il fork di ESPuino è configurato per la 1.0 (PN5180,
-  manopola, LED sul 12). **Per la v0 mancano i pin**: RC522, tasti del
-  volume, jack sul 16; e sulla Freenove il 48 è il suo LED WS2812, non un
-  pin libero.
+- **Firmware:** ambiente `boxstorie-v0` **caricato sulla Freenove il 13
+  dicembre** (porta USB UART; i messaggi escono dalla USB OTG). Parte e
+  legge la microSD. Corretto nel fork un riavvio continuo (LED e RC522 sullo
+  stesso bus SPI dell'S3). **Senza lettore l'avvio si ferma prima del WiFi**:
+  la rete e la pagina del box si provano con l'RC522 collegato.
+  PlatformIO del Mac riportato alla 6.1.19.
 
 ### Mentre stampa il fondo — le prossime due ore
 

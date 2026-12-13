@@ -161,5 +161,17 @@ e due le versioni.
 Il Python va dalla 3.10 alla 3.14 (non la 3.15). La notte del 13 la v0 è
 stata compilata con un ambiente a parte (Python 3.14 + `platformio==6.1.19`).
 `~/.platformio/penv` è stato ricostruito dalla piattaforma stessa con Python
-3.14 e PlatformIO 6.2.1: per rimetterlo a posto basta
-`~/.platformio/penv/bin/python -m pip install platformio==6.1.19`.
+3.14 e PlatformIO 6.2.1, e il 13 dicembre è stato riportato alla 6.1.19.
+Quel penv non ha pip: si usa `uv pip install --python
+~/.platformio/penv/bin/python platformio==6.1.19`.
+
+**Caricamento sulla Freenove:** dalla porta **USB UART** (chip seriale WCH,
+`/dev/cu.usbmodem…`). I messaggi di ESPuino escono invece dalla **USB OTG**
+(`ARDUINO_USB_CDC_ON_BOOT=1`); dalla UART arrivano solo quelli del chip, utili
+se si riavvia in loop. La prima volta macOS chiede di consentire l'accessorio.
+
+**Senza lettore l'avvio si blocca.** Se l'RC522 non risponde, ESPuino prova
+anche gli altri lettori; la libreria MFRC522 I2C, senza niente sul bus, resta
+per sempre in `PCD_Reset()` («PCD Still restarting after SoftReset») e il
+WiFi non parte. Con l'RC522 collegato non succede. Da valutare: far
+proseguire l'avvio quando il lettore scelto non risponde (modifica al core).
