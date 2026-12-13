@@ -40,11 +40,10 @@ ARC_FILA_BASSA_Z = 36;
 ARC_FILA_BASSA_X = [-43, 43];
 
 // ---------- Altoparlante ----------
-// Tyenaza 4 ohm 3 W (B098TN7115), misurato il 12 dicembre: 38 mm di
-// diametro, circa 16 mm d'altezza col magnete (difficile da misurare:
-// meglio la sede un po' piu' profonda).
-ALT_D        = 38;
-ALT_ALT      = 16;
+// Tyenaza 4 ohm 3 W (B098TN7115), rimisurato il 13 dicembre dallo 0 del
+// nonio: 40 mm di diametro, 19 mm d'altezza col magnete.
+ALT_D        = 40;
+ALT_ALT      = 19;
 ALT_Z        = 36;    // centro, alla quota della fila bassa
 ALT_TUBO_OD  = ALT_D + 12;
 ALT_CAMERA_SEDE = ALT_D + 6.4;
