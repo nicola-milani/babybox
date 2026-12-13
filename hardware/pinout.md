@@ -1,4 +1,13 @@
-# Assegnazione dei pin — ESP32-S3 DevKitC-1 N16R8
+# Assegnazione dei pin
+
+Due schede, due tabelle: la **1.0** (ESP32-S3 DevKitC-1 N16R8, PN5180,
+manopola) e, più sotto, la **[v0](#versione-0--freenove-esp32-s3-wroom-cam)**
+(Freenove ESP32-S3 WROOM CAM, RC522, volume su due tasti, cuffie). Il
+firmware le tiene insieme in `firmware/config/settings-custom.h`, con
+`-DBOX_V0` per la v0 (ambiente `boxstorie-v0`). `./firmware/prove.sh`
+controlla tutte e due: nessun GPIO doppio, nessuno fra quelli da evitare.
+
+## Versione 1.0 — ESP32-S3 DevKitC-1 N16R8
 
 Da confermare sulla breadboard.
 
@@ -68,3 +77,57 @@ cambiano da `firmware/config/settings-custom.h` come tutti gli altri.
 - [ ] Cappucci stampati sui 12 × 12: corsa e forza provate con una mano piccola
 
 Collegamento per collegamento e insidie note: [`cablaggio.md`](cablaggio.md).
+
+## Versione 0 — Freenove ESP32-S3 WROOM CAM
+
+Scritta il 13 dicembre 2026. Stesso chip e stessa memoria della DevKitC-1
+(modulo WROOM-1 N16R8), quindi **stessi pin da evitare**: 33–37, 19–20, 3,
+45, 46. In più, sulla Freenove:
+
+- **38, 39, 40** sono la sua microSD: già cablati, niente fili.
+- **48** è il suo LED WS2812: lo usiamo come LED di stato. **2** è il LED blu.
+- **4–18** erano della fotocamera, staccata il 12 dicembre: ora sono liberi.
+- **43, 44** sono la seriale del convertitore USB della scheda: non si usano.
+- Sul pettine c'è un solo pin per 5V, GND e 3V3: le linee comuni stanno sulla
+  millefori.
+
+Prima di saldare, confrontare ogni numero con la serigrafia della scheda.
+
+| Periferica | Segnale | GPIO | Note |
+| --- | --- | --- | --- |
+| MAX98357 + PCM5102A | BCLK / BCK | 4 | Lo stesso filo va a tutti e due i moduli |
+| MAX98357 + PCM5102A | LRC / LCK | 5 | |
+| MAX98357 + PCM5102A | DIN | 6 | |
+| MAX98357 | SD | 18 | Basso = altoparlante spento: ESPuino lo abbassa quando ci sono le cuffie |
+| Batteria | partitore | 7 | + della cella dopo l'interruttore → 98,3 kΩ → **7** → 100,6 kΩ → GND, e 100 nF fra 7 e GND |
+| RC522 | SCK | 8 | Bus SPI dedicato al lettore, come il PN5180 della 1.0 |
+| RC522 | MOSI | 9 | |
+| RC522 | MISO | 10 | |
+| RC522 | SDA (SS) | 11 | |
+| RC522 | RST | 12 | |
+| RC522 | IRQ | — | Non collegato: l'RC522 non fa LPCD |
+| Tasto volume − | — | 14 | Pin della manopola nella 1.0 |
+| Tasto volume + | — | 15 | |
+| Jack PJ-392 | contatto «cuffie» | 16 | Il contatto che si apre con la spina dentro: pin alto = cuffie |
+| Tasto «da capo» | — | 17 | Riporta all'inizio della storia, come nella 1.0 |
+| Tasto play/pausa | — | 21 | Pin RTC: sveglia il box |
+| Tasto avanti | — | 47 | |
+| Tasto genitori | — | 0 | Il tasto BOOT della Freenove; il pozzetto sul fondo si collega dopo |
+| LED di stato | dati | 48 | Quello della scheda |
+| microSD | CMD / CLK / D0 | 38 / 39 / 40 | Della scheda |
+| I2C (non usato) | SDA / SCL | 41 / 42 | ESPuino apre il bus anche senza niente collegato |
+
+Ogni tasto va fra il suo pin e GND: pull-up interno, nessuna resistenza.
+
+**Alimentazione:** uscita dell'MT3608 (5,0 V) sul pin **5V** della Freenove e
+sulla linea 5 V della millefori; MAX98357 e PCM5102A prendono i 5 V da lì.
+L'RC522 va sul **3V3**, mai sul 5 V. Mai l'MT3608 e la USB del Mac insieme.
+
+**PCM5102A, sul retro:** ponticelli 1 (FLT) basso, 2 (DEMP) basso, 3 (XSMT)
+alto, 4 (FMT) basso; il pin SCK a GND. Le uscite L, R e la massa vanno al
+PJ-392.
+
+**Dalla web UI, al primo avvio:** lettore RC522 (tipo 1, già di default in
+questo firmware), **riproduzione mono** sull'altoparlante, volume massimo
+per altoparlante e cuffie separati.
+
