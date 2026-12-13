@@ -16,7 +16,7 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 **Dove siamo:**
 
 - **Pezzi:** ordine Amazon partito l'11 dicembre, quasi tutto in casa.
-  Mancano PCM5102A e millefori (domenica 13) e la parte NFC (lunedì 14).
+  PCM5102A e millefori arrivati il 13; manca la parte NFC (lunedì 14).
   Da Omega cella, portabatteria, interruttore, condensatore, resistenze;
   il jack PJ-392 va preso o confermato.
 - **Modelli 3D:** misure prese col calibro su tasti, altoparlante,
@@ -47,7 +47,7 @@ avvio della Freenove.
 | 1 | ✅ **Staccare la fotocamera** dalla Freenove (fatto il 12 dicembre) | 2 min | Connettore vuoto, levetta abbassata |
 | 2 | ✅ **Tarare l'MT3608** (fatto il 13 dicembre): uscita a **5,00 V** con la cella a 3,55 V. Al minimo l'uscita stava a 3,42 V e per molti giri non si muove: è normale | 20 min | 5,0 V ± 0,05 sull'uscita |
 | 3 | ✅ **Letture** (fatte il 13 dicembre): ~~sigla della cella~~ (Samsung INR18650-29E, 3,55 V il 13 dicembre), ~~corrente scritta sul fianco dell'interruttore~~ (nessuna scritta: le due metà in parallelo), ~~le due 100 kΩ~~ (98,3 e 100,6 kΩ), ~~sigla del condensatore~~ (100n K: 100 nF) | 10 min | Quattro valori scritti |
-| 4 | **Saldare i pin a un MAX98357** Hailege | 10 min | Pin dritti, saldature lucide |
+| 4 | ✅ **Saldare i pin a un MAX98357** Hailege (fatto il 13 dicembre, millefori come dima) | 10 min | Pin dritti, saldature lucide |
 | 5 | **Prova del dado del tasto** su un ritaglio spesso 2,4 mm, con la rondella | 5 min | Il dado prende almeno due giri pieni (se no: via la rondella, colla sul dado) |
 | 6 | **Cavo di rete:** un metro, via la guaina, otto fili separati | 5 min | Fili pronti |
 | 7 | **Jack PJ-392**, se c'è: diametro del filetto, e su che lato del cubo | 5 min | Misura e lato decisi |
@@ -76,9 +76,10 @@ altoparlante coi fili del cavo di rete, e il primo suono.
 
 ### I giorni dopo
 
-- **Domenica 13**: millefori e PCM5102A. Linee comuni di GND, 3V3 e 5V;
-  i quattro ponticelli sul retro del PCM5102A; partitore della batteria
-  sul 7.
+- **Domenica 13**: millefori e PCM5102A. ✅ Pin saldati a MAX98357 e
+  PCM5102A, ✅ ponticelli del PCM5102A (1 L, 2 L, 3 H, 4 L, provati col
+  cicalino). Restano le linee comuni di GND, 3V3 e 5V e il partitore della
+  batteria sul 7.
 - **Lunedì 14**: parte NFC. RC522 saldato e collegato, prima tessera: **il
   box suona**.
 - **Poi**: montaggio nella scocca, camera dell'altoparlante incollata,

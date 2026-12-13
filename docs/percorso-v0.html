@@ -159,11 +159,11 @@ code { font: 500 0.9em var(--mono); }
           <!-- audio -->
           <text x="700" y="185" font-size="12" font-weight="700" text-anchor="start" fill="var(--tenue)" letter-spacing="1">AUDIO (I2S)</text>
           <rect x="700" y="195" width="130" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2"/>
-          <text x="765" y="219" font-weight="700">MAX98357</text><text x="765" y="238" font-size="11">pin da saldare</text>
+          <text x="765" y="219" font-weight="700">MAX98357</text><text x="765" y="238" font-size="11">pin saldati</text>
           <rect x="850" y="195" width="100" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2"/>
           <text x="900" y="219" font-weight="700">altoparlante</text><text x="900" y="238" font-size="11">in casa</text>
-          <rect x="700" y="290" width="130" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2" stroke-dasharray="6 4"/>
-          <text x="765" y="314" font-weight="700">PCM5102A</text><text x="765" y="333" font-size="11">arriva oggi, 13</text>
+          <rect x="700" y="290" width="130" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2"/>
+          <text x="765" y="314" font-weight="700">PCM5102A</text><text x="765" y="333" font-size="11">pin e ponticelli fatti</text>
           <rect x="850" y="290" width="100" height="56" rx="6" fill="none" stroke="var(--tenue)" stroke-width="2" stroke-dasharray="6 4"/>
           <text x="900" y="314" font-weight="700">jack cuffie</text><text x="900" y="333" font-size="11">PJ-392: Omega</text>
           <polyline points="640,240 670,240 670,223 698,223" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#pf)"/>
@@ -209,19 +209,19 @@ code { font: 500 0.9em var(--mono); }
     <div class="fase-testa"><span class="fase-num">3</span><h2>Il primo suono</h2><span class="stato s-poi">dopo</span></div>
     <p class="serve">Si chiude quando: premi play dalla pagina del box e l'altoparlante suona un MP3.</p>
     <ul class="voci">
-      <li><span class="segno p">○</span><span class="chi">tu</span><span><a href="https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE"><strong>Pin saldati</strong></a> su un MAX98357. 20 minuti, appena arriva la millefori: fa da dima per tenerli dritti</span></li>
+      <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce"><a href="https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE">Pin saldati</a> su un MAX98357, con la millefori come dima (13 dicembre). Cicalino: nessun ponte fra pin vicini</span></li>
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Cavo di rete</strong> aperto: otto fili colorati per i segnali. 5 minuti</span></li>
       <li><span class="segno p">○</span><span class="chi">insieme</span><span>MAX98357 sui pin 4, 5, 6 più 5 V e GND; altoparlante sulle sue due uscite</span></li>
     </ul>
   </section>
 
   <section class="fase">
-    <div class="fase-testa"><span class="fase-num">4</span><h2>La millefori e le cuffie</h2><span class="stato s-attesa">da oggi, 13</span></div>
-    <p class="serve">Serve: millefori e PCM5102A (arrivano oggi), jack PJ-392 da prendere a Omega. Si chiude quando: le cuffie suonano e l'altoparlante tace quando le infili.</p>
+    <div class="fase-testa"><span class="fase-num">4</span><h2>La millefori e le cuffie</h2><span class="stato s-poi">pezzi in casa</span></div>
+    <p class="serve">Serve: millefori e PCM5102A (arrivati il 13), jack PJ-392 da prendere a Omega. Si chiude quando: le cuffie suonano e l'altoparlante tace quando le infili.</p>
     <ul class="voci">
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Linee comuni</strong> di GND, 3,3 V e 5 V sulla millefori: la Freenove ha un solo pin per ciascuna</span></li>
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Partitore della batteria</strong> con le resistenze e il condensatore della fase 1</span></li>
-      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>PCM5102A</strong>: i quattro ponticelli sul retro, poi gli stessi pin audio del MAX98357</span></li>
+      <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">PCM5102A: sei pin saldati e ponticelli sul retro (H1L, H2L, H4L verso L; H3L verso H), provati col cicalino dai fori FLT, DEMP, XSMT, FMT (13 dicembre). Da alimentato: FLT, DEMP, FMT a 0 V, XSMT a 3,3 V</span></li>
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Jack PJ-392</strong> (5 piedini): misura del filetto per il foro nella scocca, poi i fili</span></li>
     </ul>
   </section>
