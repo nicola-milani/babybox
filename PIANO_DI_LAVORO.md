@@ -72,9 +72,16 @@ altoparlante coi fili del cavo di rete, e il primo suono.
 
 ### A stampa finita
 
-- Prova a secco sul fondo: il portabatteria entra fra le sponde, il TP4056
-  sta sulla torretta, l'interruttore sui rialzi con la levetta che dal sotto
-  si sposta con l'unghia e non sporge.
+- ✅ Prova a secco sul fondo (13 dicembre): portabatteria fra le sponde,
+  TP4056 sulla torretta, interruttore nel suo alloggio.
+- **Interruttore nel circuito:** tagliare il filo rosso fra OUT+ del TP4056
+  e VIN+ dell'MT3608 e unire i due pezzi ai due rossi dell'interruttore,
+  con giunte saldate e guaina termorestringente (è il + della cella). Prova:
+  su VOUT 0 V spento, 5,00 V acceso.
+- **Fissaggio:** interruttore a testa in giù, alette sui rialzi, colla a
+  caldo sulle alette e mai nella fessura (la levetta deve scorrere con
+  l'unghia); MT3608 col biadesivo, trimmer libero; TP4056 con colla a caldo
+  sui bordi al posto del nastro.
 - Se torna e il foro del jack è nel modello: **scocca stanotte** (10–14 h).
 
 ### I giorni dopo

@@ -242,7 +242,9 @@ code { font: 500 0.9em var(--mono); }
     <div class="fase-testa"><span class="fase-num">6</span><h2>Via il cavo: va a batteria</h2><span class="stato s-poi">dopo la 5</span></div>
     <p class="serve">Si chiude quando: il box suona staccato dal Mac, si spegne con l'interruttore e si ricarica dalla USB-C del TP4056.</p>
     <ul class="voci">
-      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Interruttore</strong> (già preparato) al posto del filo rosso fra TP4056 e MT3608: centrali su OUT+, esterni su VIN+</span></li>
+      <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Prova a secco sul fondo ristampato (13 dicembre): portabatteria, TP4056 e interruttore nei loro alloggi</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Interruttore nel circuito</strong>: tagliare a metà il filo rosso fra OUT+ del TP4056 e VIN+ dell'MT3608 e unire i due pezzi ai due rossi dell'interruttore (indifferente quale). Giunte saldate e coperte da guaina termorestringente, infilata prima di unire: è il + della cella. Prova col tester su VOUT: 0 V spento, 5,00 V acceso</span></li>
+      <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Fissaggio sul fondo</strong>: interruttore a testa in giù, levetta nella fessura e alette sui due rialzi, una goccia di colla a caldo per aletta (mai nella fessura); MT3608 col biadesivo spesso fra interruttore e TP4056, trimmer libero; TP4056 con la colla a caldo sui bordi, al posto del nastro</span></li>
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Tre fili dal fondo alla millefori</strong>, lunghi 15–20 cm: 5 V e GND dall'MT3608, più il + della cella dopo l'interruttore per il partitore. Mai il 5 V insieme alla USB del Mac: o l'uno o l'altra</span></li>
       <li><span class="segno p">○</span><span class="chi">insieme</span><span>La carica mostrata dal box confrontata col tester sulla cella</span></li>
     </ul>
