@@ -67,7 +67,7 @@ Presi l'11 dicembre:
 
 | # | Articolo | Note |
 | --- | --- | --- |
-| V5a | Cella 18650 blu e portabatteria singolo coi fili | **[DA LEGGERE]** il modello sulla cella. Provare col multimetro che il + della cella tocchi la lamella del portabatteria: su alcune celle a testa piatta il bordo di plastica lo impedisce. Le celle di Omega sono senza circuito: la protezione la fa il TP4056 |
+| V5a | Cella 18650 blu e portabatteria singolo coi fili | Cella **Samsung INR18650-29E** (2900 mAh), arrivata a 3,55 V. Provare col multimetro che il + della cella tocchi la lamella del portabatteria: su alcune celle a testa piatta il bordo di plastica lo impedisce. Le celle di Omega sono senza circuito: la protezione la fa il TP4056 |
 | V6 | Interruttore a slitta da pannello, doppio (6 piedini), con due alette a vite | Se ne usa una metà. **[DA LEGGERE]** la corrente sul fianco: sta prima dell'elevatore, porta la corrente della cella, fino a 1 A col volume alto. Va su OUT+ del TP4056: il box si carica anche spento. Viti non ce ne sono: si incolla sul fondo con la colla a caldo, i fori delle alette restano vuoti |
 | V8b | Resistenze, 5 pezzi | Per il partitore servono 2 × 100 kΩ (marrone-nero-giallo): **misurarle**, dalla foto i colori non si leggono |
 | V8c | Condensatore a film, scatolino blu | Al posto del ceramico: sul partitore va bene uguale. Controllare la sigla: 100 nF è `104` o `0.1` |

@@ -38,8 +38,8 @@ avvio della Freenove.
 | | Cosa | ~ | Fatto quando |
 | --- | --- | --- | --- |
 | 1 | ✅ **Staccare la fotocamera** dalla Freenove (fatto il 12 dicembre) | 2 min | Connettore vuoto, levetta abbassata |
-| 2 | **Tarare l'MT3608.** Fili del portabatteria su B+ (rosso) e B− del TP4056; OUT+ e OUT− sull'ingresso dell'MT3608; cella nel portabatteria. All'uscita dell'MT3608 **niente**, solo il multimetro. Trimmer in senso antiorario, anche parecchi giri | 20 min | 5,0 V ± 0,05 sull'uscita |
-| 3 | **Letture rimaste:** sigla della cella, corrente scritta sul fianco dell'interruttore, le due 100 kΩ misurate col multimetro, sigla del condensatore | 10 min | Quattro valori scritti |
+| 2 | ✅ **Tarare l'MT3608** (fatto il 13 dicembre): uscita a **5,00 V** con la cella a 3,55 V. Al minimo l'uscita stava a 3,42 V e per molti giri non si muove: è normale | 20 min | 5,0 V ± 0,05 sull'uscita |
+| 3 | **Letture rimaste:** ~~sigla della cella~~ (Samsung INR18650-29E, 3,55 V il 13 dicembre), corrente scritta sul fianco dell'interruttore, le due 100 kΩ misurate col multimetro, sigla del condensatore | 10 min | Quattro valori scritti |
 | 4 | **Saldare i pin a un MAX98357** Hailege | 10 min | Pin dritti, saldature lucide |
 | 5 | **Prova del dado del tasto** su un ritaglio spesso 2,4 mm, con la rondella | 5 min | Il dado prende almeno due giri pieni (se no: via la rondella, colla sul dado) |
 | 6 | **Cavo di rete:** un metro, via la guaina, otto fili separati | 5 min | Fili pronti |
