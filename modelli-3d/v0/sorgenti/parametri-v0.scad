@@ -113,12 +113,13 @@ SW_FORO_Y    = SW_LEVA_B + 0.8;              // 6,3
 // La presa sta dietro la porticina scorrevole del retro (USB_X, USB_Z
 // di parametri.scad). Il modulo si appoggia su una torretta del fondo
 // che lo porta alla quota giusta.
-// Misurato il 12 dicembre (ARCELI B0D46FNYYN, con protezione):
-// basetta 15 x 25, USB-C alta 3 sopra la basetta, sborda di ~1 mm.
-TP_X         = 15;
-TP_Y         = 25;
+// Rimisurato il 13 dicembre dallo 0 del nonio (ARCELI B0D46FNYYN, con
+// protezione): basetta 17 x 27, USB-C alta 3,5 sopra la basetta, sborda
+// di ~1 mm.
+TP_X         = 17;
+TP_Y         = 27;
 TP_PCB_SP    = 1.6;
-TP_USB_H     = 3;
+TP_USB_H     = 3.5;
 TP_USB_SPORGE = 1;    // quanto la presa sborda oltre il bordo della basetta
 TP_BORDO     = 1.6;   // sponde della sede
 TP_SOTTO_Z   = USB_Z - TP_USB_H/2 - TP_PCB_SP;  // faccia inferiore della basetta
