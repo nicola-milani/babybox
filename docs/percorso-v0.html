@@ -105,7 +105,7 @@ code { font: 500 0.9em var(--mono); }
   <section class="intro">
     <h1>Il percorso della v0</h1>
     <p>Dove vogliamo arrivare: <strong>il bambino appoggia una tessera sul cubo e parte la sua storia</strong>, a batteria, con i cinque tasti e le cuffie. Sotto c'è tutto quello che manca, in ordine. Ogni fase si chiude con qualcosa che si vede o si sente.</p>
-    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">fase 2 · manca solo il WiFi, con l'RC522 collegato</span><span class="nota">aggiornato il 13 dicembre 2026, sera</span></div>
+    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">fasi 3 e 5 · RC522 coi cavetti, poi il primo suono</span><span class="nota">aggiornato il 14 dicembre 2026</span></div>
   </section>
 
   <figure>
@@ -135,7 +135,7 @@ code { font: 500 0.9em var(--mono); }
           <rect x="400" y="195" width="240" height="110" rx="8" fill="none" stroke="var(--attenzione)" stroke-width="2.5"/>
           <text x="520" y="228" font-weight="700" font-size="15">Freenove ESP32-S3</text>
           <text x="520" y="250" font-size="11">fotocamera staccata ✓</text>
-          <text x="520" y="268" font-size="11">firmware caricato, legge la microSD ✓</text>
+          <text x="520" y="268" font-size="11">firmware, microSD e WiFi ✓</text>
           <text x="520" y="288" font-size="11">microSD sulla scheda: MP3 da caricare</text>
 
           <!-- partitore -->
@@ -195,7 +195,7 @@ code { font: 500 0.9em var(--mono); }
   </section>
 
   <section class="fase ora">
-    <div class="fase-testa"><span class="fase-num">2</span><h2>La Freenove si accende col nostro firmware</h2><span class="stato s-ora">adesso</span></div>
+    <div class="fase-testa"><span class="fase-num">2</span><h2>La Freenove si accende col nostro firmware</h2><span class="stato s-fatto">fatta il 14</span></div>
     <p class="serve">Si chiude quando: dal telefono vedi la rete del box, apri la sua pagina e lui legge la microSD. Per ora alimentata dalla USB del Mac, non dalla batteria.</p>
     <ul class="voci">
       <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce"><a href="https://claude.ai/artifact/DG6PKmotDddH8NNWtws4zu">Pin e collegamenti della v0</a>, verificati da <code>prove.sh</code></span></li>
@@ -203,12 +203,15 @@ code { font: 500 0.9em var(--mono); }
       <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce"><a href="https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE">MicroSD</a> pronta e infilata nella Freenove</span></li>
       <li><span class="segno f">✓</span><span class="chi">insieme</span><span class="fatto-voce">Firmware caricato dalla USB UART (13 dicembre). Il primo avvio andava in riavvio continuo: LED e RC522 sullo stesso bus SPI dell'S3, corretto con una riga nel fork (LED sul driver RMT)</span></li>
       <li><span class="segno f">✓</span><span class="chi">insieme</span><span class="fatto-voce">Prima accensione: impostazioni caricate, <strong>microSD letta</strong> (960 MB). I messaggi escono dalla USB OTG</span></li>
-      <li><span class="segno p">○</span><span class="chi">insieme</span><span><strong>Rete WiFi e pagina del box.</strong> Senza lettore l'avvio si ferma prima del WiFi (una libreria di ESPuino aspetta all'infinito un RC522 su I2C): si prova con l'RC522 collegato, appena ci sono i cavetti Dupont femmina-femmina (arrivano il 14)</span></li>
+      <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce">Ambiente <code>boxstorie-v0-banco</code> (14 dicembre): la v0 senza lettore e col LED della scheda. Senza lettore l'avvio della v0 si fermava prima del WiFi</span></li>
+      <li><span class="segno f">✓</span><span class="chi">insieme</span><span class="fatto-voce"><strong>Rete WiFi e pagina del box</strong> (14 dicembre): collegato a SAVANA-IoT, 192.168.2.187, nome <code>boxstorie</code> (boxstorie.local). Pagina casa su <code>/</code>, impostazioni su <code>/avanzate</code></span></li>
+      <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce">Due correzioni nel fork: la pagina del primo avvio non salvava il nome del box; occhietto per vedere le password</span></li>
+      <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce">Soglie della batteria per la cella al litio: avviso 3,4 V, critica 3,2 V, LED da 3,3 a 4,1 V</span></li>
     </ul>
   </section>
 
   <section class="fase">
-    <div class="fase-testa"><span class="fase-num">3</span><h2>Il primo suono</h2><span class="stato s-poi">dopo</span></div>
+    <div class="fase-testa"><span class="fase-num">3</span><h2>Il primo suono</h2><span class="stato s-ora">adesso</span></div>
     <p class="serve">Si chiude quando: premi play dalla pagina del box e l'altoparlante suona un MP3.</p>
     <ul class="voci">
       <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce"><a href="https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE">Pin saldati</a> su un MAX98357, con la millefori come dima (13 dicembre). Cicalino: nessun ponte fra pin vicini</span></li>

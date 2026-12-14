@@ -37,12 +37,18 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 - **Filamento:** la bobina di PLA è da 250 g e fondo più scocca ne chiedono
   circa 230 (scocca 186 g, 9 h 20 min). **Prima della scocca**: c'è PETG in
   casa? Altrimenti pesare la bobina o comprarne una da 1 kg.
-- **Firmware:** ambiente `boxstorie-v0` **caricato sulla Freenove il 13
-  dicembre** (porta USB UART; i messaggi escono dalla USB OTG). Parte e
-  legge la microSD. Corretto nel fork un riavvio continuo (LED e RC522 sullo
-  stesso bus SPI dell'S3). **Senza lettore l'avvio si ferma prima del WiFi**:
-  la rete e la pagina del box si provano con l'RC522 collegato.
-  PlatformIO del Mac riportato alla 6.1.19.
+- **Firmware: fase 2 chiusa il 14 dicembre.** Sulla Freenove c'è
+  `boxstorie-v0-banco` (senza lettore, LED della scheda): parte, legge la
+  microSD, è sulla rete di casa SAVANA-IoT (192.168.2.187, nome
+  `boxstorie`, boxstorie.local). Pagina casa su `/`, impostazioni su
+  `/avanzate`. Si carica dalla USB UART, i messaggi escono dalla OTG.
+  Corretti nel fork: il riavvio continuo (LED e RC522 sullo stesso bus SPI),
+  il nome del box che la pagina del primo avvio non salvava, l'occhietto
+  sulle password. Soglie della batteria per la cella al litio. PlatformIO
+  del Mac riportato alla 6.1.19.
+- **Da fare sul firmware:** la pagina casa disegna ancora il fronte della
+  1.0 (tre tasti e manopola): per la v0 va il suo (cinque tasti, colori del
+  14 dicembre). Col lettore collegato si torna a `boxstorie-v0`.
 
 ### Mentre stampa il fondo — le prossime due ore
 
