@@ -60,6 +60,24 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
   soglie nuove della batteria.
   Col lettore collegato si torna a `boxstorie-v0`.
 
+### Prossimi passi, in ordine (14 dicembre, sera)
+
+| | Cosa | Fatto quando |
+| --- | --- | --- |
+| 1 | **Interruttore nel circuito**: tagliare il filo rosso fra OUT+ del TP4056 e VIN+ dell'MT3608, unire i due pezzi ai due rossi dell'interruttore con giunte saldate, guaina infilata prima | Col tester su VOUT: 0 V spento |
+| 2 | **5 V e vitina**: a interruttore acceso, con la cella, VOUT ancora a 5,00 V (± 0,05; se no, ritaratura). Poi una goccia di smalto per unghie sulla vitina del trimmer: si toglie con l'acetone se serve ritarare | 5,00 V letti e vitina bloccata |
+| 3 | **Blocco NFC**: fila di pin dritta sull'RC522 (plastica sul lato del chip, saldature dal retro), cavetti Dupont su SDA 11, SCK 8, MOSI 9, MISO 10, RST 12, 3V3 (mai 5 V) e GND; firmware `boxstorie-v0` dalla USB UART | Il portachiavi blu viene letto; dal 15 le tessere bianche |
+| 4 | **Blocco audio**: sulla millefori linee comuni di GND, 3,3 V e 5 V e il partitore della batteria; MAX98357 (BCLK 4, LRC 5, DIN 6, SD 18) e altoparlante; PCM5102A e jack (L, R, massa, contatto «cuffie» sul 16) | L'altoparlante suona un MP3; con le cuffie dentro suonano solo le cuffie |
+| 5 | **Tasti**: i cinque tasti sui pin 17, 21, 47, 14, 15, ognuno verso il GND comune; **prova del dado** su un ritaglio da 2,4 mm | Ogni tasto fa la sua cosa; il dado prende due giri |
+| 6 | **Misure prima di stampare**: millefori (lati, fori d'angolo e distanza dal bordo), MT3608, RC522, PCM5102A, MAX98357. Claude aggiorna il modello e rifà il controllo delle collisioni | Misure nel modello, nessuna collisione |
+| 7 | **Stampa del resto**, con la **bobina nuova da 1 kg** (da comprare: nella vecchia restano ~160 g): fondo ristampato (colonnine della millefori e angolari dell'MT3608), piatto NFC, camera dell'altoparlante, scocca (~9 h 20, di notte) | Pezzi stampati e provati a secco |
+| 8 | **Montaggio**: fissaggio sul fondo nuovo (interruttore, MT3608, TP4056: non sul fondo attuale, che si ristampa), tre fili fino alla millefori, tasti nel fronte, RC522 sotto il piatto, altoparlante nella camera, jack col dado | Il box chiuso suona a batteria e si ricarica dalla USB-C |
+| 9 | **Contenuti e taratura**: MP3 sulla microSD, tessere associate, annuncio `/sistema/modalita-configurazione.mp3`, volume massimo deciso nella stanza del bambino, carica mostrata confrontata col tester | Il bambino usa il box da solo |
+
+Quando arriva il **DS3231** (ordinato il 14): SDA 41, SCL 42, 3V3, GND,
+acceso nel firmware e un posto nel modello, prima della stampa del fondo se
+arriva in tempo.
+
 ### Mentre stampa il fondo — le prossime due ore
 
 Due binari in parallelo: al banco i lavori a mano che non aspettano niente,
