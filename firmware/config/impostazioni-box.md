@@ -144,12 +144,22 @@ di configurazione cambiano solo dentro i blocchi `#ifdef BOX_V0`. La 1.0
 | Lettore | PN5180, `RFID_READER_TYPE_RUNTIME 3` | RC522, `RFID_READER_TYPE_RUNTIME 1`, RST sul 12 |
 | Volume | manopola, `USEROTARY_ENABLE` | due tasti: Btn1 (14) `CMD_VOLUMEDOWN`, Btn3 (15) `CMD_VOLUMEUP` |
 | Cuffie | spente | `HEADPHONE_ADJUST_ENABLE` + `DETECT_HP_ON_HIGH`, `HP_DETECT` 16 |
-| LED | WS2812 sul 12, alimentato dal 13 | quello della Freenove, sul 48 |
+| LED | WS2812 sul 12, alimentato dal 13 | WS2812 singolo sotto il coperchio, dati sul 13, alimentato dal 3,3 V |
 | Partitore | 100k / 100k | 98,3k / 100,6k misurate (`rdiv1 = 983`, `rdiv2 = 1006`: conta il rapporto) |
 | I2C | 43/44, DS3231 | 41/42, niente collegato (sulla Freenove 43/44 sono la seriale USB) |
 
 Pin completi e note: `hardware/pinout.md`, sezione v0. Le verifiche sui
-pin di tutte e due le versioni sono in `firmware/prove.sh`.
+pin di tutte le versioni sono in `firmware/prove.sh`.
+
+### Al banco: `boxstorie-v0-banco` (14 dicembre)
+
+Per provare audio, cuffie, tasti, batteria e web UI prima di collegare
+RC522 e LED: aggiunge `-DBOX_BANCO`. Senza `RFID_READER_TYPE_RUNTIME` tutto
+il codice del lettore di ESPuino si spegne (ogni funzione `Rfid_*` e'
+dentro quella `#if`), quindi l'avvio non resta fermo a cercare il lettore
+e il WiFi parte. Il LED di stato torna quello della scheda, sul 48. Le
+storie si fanno partire dalla web UI. Col lettore collegato si torna a
+`boxstorie-v0`.
 
 **Dalla web UI al primo avvio:** riproduzione mono per l'altoparlante,
 volume massimo per altoparlante e per cuffie.

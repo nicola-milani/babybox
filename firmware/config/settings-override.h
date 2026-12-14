@@ -83,7 +83,11 @@
 	// 1 = MFRC522 (SPI)
 	// 2 = MFRC522 (I2C)
 	// 3 = PN5180
-	#ifdef BOX_V0
+	#if defined(BOX_BANCO)
+		// [BOX] banco (ambiente boxstorie-v0-banco): nessun lettore. Senza questa
+		// #define tutto il codice RFID di ESPuino si spegne, e l'avvio non resta
+		// fermo a cercare un RC522 che non c'e'. Le storie partono dalla web UI.
+	#elif defined(BOX_V0)
 		#define RFID_READER_TYPE_RUNTIME 1  // [BOX] v0: 1 = MFRC522 via SPI (RC522)
 	#else
 		#define RFID_READER_TYPE_RUNTIME 3  // [BOX] 3 = PN5180 (cambiabile anche dalla web UI)

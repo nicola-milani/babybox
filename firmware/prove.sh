@@ -36,8 +36,12 @@ scegli_compilatore() {
 XTENSA=$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-g++
 CXX_PIN=$(scegli_compilatore 2>/dev/null || { [ -x "$XTENSA" ] && echo "$XTENSA"; })
 [ -n "$CXX_PIN" ] || { echo "Nessun compilatore per la verifica dei pin" >&2; exit 1; }
-for versione in 1.0 v0; do
-  flag=""; [ "$versione" = v0 ] && flag="-DBOX_V0"
+for versione in 1.0 v0 v0-banco; do
+  case "$versione" in
+    v0) flag="-DBOX_V0" ;;
+    v0-banco) flag="-DBOX_V0 -DBOX_BANCO" ;;
+    *) flag="" ;;
+  esac
   printf '\n=== pin-%s ===\n' "$versione"
   "$CXX_PIN" -std=c++17 -fsyntax-only $flag \
     -Ifirmware/moduli/prove/arduino-finto -Ifirmware/config \
