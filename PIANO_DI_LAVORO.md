@@ -20,11 +20,10 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
   Dupont femmina-femmina il 14, tessere il 15.
   Da Omega cella, portabatteria, interruttore, condensatore, resistenze.
 - **Da comprare** (Omega o Amazon):
-  - **LED di stato WS2812B singolo** su basetta tonda (~10 mm), un
-    pacchetto da 3-5: va nella tasca sotto il coperchio, dati sul GPIO 13.
-    Se non c'e', va bene qualsiasi LED della stessa famiglia: un pezzo da un
-    LED tagliato da una striscia WS2812B (5 V, 60 LED/m), un SK6812, o un
-    PL9823 da 5 mm coi piedini. La tasca si adatta alla forma.
+  - **LED di stato: per ora no** (14 dicembre, da Omega non c'era). La v0
+    va senza: il firmware sul 13 non trova niente e non se ne accorge, la
+    tasca sotto il coperchio resta vuota. Se si vuole dopo: un WS2812B da
+    5 V (o SK6812, o un LED da una striscia WS2812B), alimentato dal 3V3.
   - **Jack PJ-392** per le cuffie (5 piedini).
   - ✅ Ordinati il 14 dicembre: **orologio DS3231** (modulo con AT24C32,
     WINGONEER) e una pila **LIR2032** ricaricabile. Senza, a box spento
