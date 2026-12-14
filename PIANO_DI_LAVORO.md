@@ -26,6 +26,12 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
     LED tagliato da una striscia WS2812B (5 V, 60 LED/m), un SK6812, o un
     PL9823 da 5 mm coi piedini. La tasca si adatta alla forma.
   - **Jack PJ-392** per le cuffie (5 piedini).
+  - ✅ Ordinati il 14 dicembre: **orologio DS3231** (modulo con AT24C32,
+    WINGONEER) e una pila **LIR2032** ricaricabile. Senza, a box spento
+    con l'interruttore l'ora si perde e senza WiFi il controllo genitori
+    applica la regola più severa. Quando arriva: SDA 41, SCL 42, VCC al
+    3V3, GND; accenderlo nel firmware della v0 (ora l'I2C è vuoto) e
+    dargli un posto nel modello. Il LED «POWER» del modulo resta.
   - **Bobina di PLA da 1 kg**, prima della scocca.
 - **Modelli 3D:** misure prese col calibro su tasti, altoparlante,
   portabatteria, TP4056, interruttore e Freenove. Fondo a incastro, senza
