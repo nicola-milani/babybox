@@ -958,8 +958,8 @@ code { font: 500 0.92em var(--mono); background: var(--bg); border: 1px solid va
   </section>
 
   <section class="blocco gruppo">
-    <h2>LED di stato <span class="stato" style="font:600 .8rem var(--testo);color:var(--tenue)">quando c'è il WS2812</span></h2>
-    <p>Un WS2812 singolo nella tasca sotto il coperchio, davanti al vassoio: luce tenue da acceso, colore della batteria al risveglio, rosso quando va ricaricata. Dalla pagina del box il numero di LED va portato a <b>1</b>.</p>
+    <h2>LED di stato <span class="stato" style="font:600 .8rem var(--testo);color:var(--tenue)">per ora no</span></h2>
+    <p><strong>Deciso il 14 dicembre: la v0 va senza.</strong> Il WS2812 da Omega non c'era; il pin 13 resta libero e la tasca sotto il coperchio vuota. Se si aggiunge dopo, va così. Un WS2812 singolo nella tasca sotto il coperchio, davanti al vassoio: luce tenue da acceso, colore della batteria al risveglio, rosso quando va ricaricata. Dalla pagina del box il numero di LED va portato a <b>1</b>.</p>
     <div class="tabella"><table>
       <thead><tr><th>WS2812</th><th>Freenove</th><th>Filo</th></tr></thead>
       <tbody>
@@ -979,7 +979,7 @@ code { font: 500 0.92em var(--mono); background: var(--bg); border: 1px solid va
         <tr><td>+ della cella <b>dopo l'interruttore</b> (VIN+ dell'MT3608)</td><td>resistenza da <b>98,3 kΩ</b> → Freenove <span class="pin">7</span></td><td>a box spento il partitore non consuma</td></tr>
         <tr><td>Freenove <span class="pin">7</span></td><td>resistenza da <b>100,6 kΩ</b> → GND</td><td>e il condensatore da 100 nF fra 7 e GND, vicino al pin</td></tr>
         <tr><td>MT3608 <b>VOUT+</b> · <b>VOUT−</b></td><td>linea 5 V · GND → pin <b>5V</b> della Freenove</td><td><strong>mai insieme alla USB del Mac</strong>: o l'una o l'altra</td></tr>
-        <tr><td>pin <b>3V3</b> della Freenove</td><td>linea 3,3 V</td><td>RC522 e LED di stato</td></tr>
+        <tr><td>pin <b>3V3</b> della Freenove</td><td>linea 3,3 V</td><td>RC522 (e il LED di stato, se un giorno c'è)</td></tr>
       </tbody>
     </table></div>
     <p>Le due resistenze non sono uguali, e il firmware sa quale sta dove: la <strong>98,3</strong> va verso la cella, la <strong>100,6</strong> verso massa. Se le scambi la carica letta sbaglia di circa il 2 %.</p>
@@ -988,8 +988,10 @@ code { font: 500 0.92em var(--mono); background: var(--bg); border: 1px solid va
   <section class="blocco esito">
     <h2>Cosa c'è nel firmware</h2>
     <ul>
-      <li>Ambiente <code>boxstorie-v0</code>: si compila con <code>pio run -e boxstorie-v0 -d firmware/ESPuino</code>. <strong>Compilato il 13 dicembre</strong>: RAM 15 %, flash 47,5 %. La 1.0 (<code>boxstorie</code>) resta com'era e compila anche lei.</li>
-      <li>Lettore RC522 (tipo 1), volume su due tasti, rilevamento delle cuffie che spegne l'altoparlante, LED di stato WS2812 sul 13, partitore con le resistenze misurate.</li>
+      <li>Ambiente <code>boxstorie-v0</code>: si compila con <code>pio run -e boxstorie-v0 -d firmware/ESPuino</code>. <strong>Sulla Freenove dal 14 dicembre</strong>, caricato dalla USB UART: legge le tessere e suona, anche a batteria. La 1.0 (<code>boxstorie</code>) resta com'era e compila anche lei.</li>
+      <li>Pagina casa del box con «Le tessere» (elenco, cambia, dimentica): compilata, da caricare il 15 dicembre.</li>
+      <li>Spegnimento per batteria critica: sotto i 2 V non scatta, perché vuol dire che la cella non c'è (box dalla USB). Senza questa correzione, con l'opzione attiva e il partitore non ancora saldato, il box si addormentava a ogni avvio.</li>
+      <li>Lettore RC522 (tipo 1), volume su due tasti, rilevamento delle cuffie che spegne l'altoparlante, LED di stato WS2812 sul 13 (pronto, ma senza LED), partitore con le resistenze misurate.</li>
       <li>Nessuna pressione lunga e nessuna combinazione per il bambino, come nella 1.0.</li>
       <li><code>./firmware/prove.sh</code> controlla i pin di tutte e due le versioni: nessun GPIO doppio, nessuno fra quelli da evitare, risveglio su un pin RTC, batteria sull'ADC1.</li>
     </ul>
@@ -1011,6 +1013,7 @@ code { font: 500 0.92em var(--mono); background: var(--bg); border: 1px solid va
     <h2>Da decidere insieme</h2>
     <ul class="aperte">
       <li><strong>Tasto genitori.</strong> Per ora è il tasto BOOT della Freenove. Il pozzetto sul fondo si collega allo 0 quando c'è il fondo nuovo.</li>
+      <li><strong>Pin SD del MAX98357.</strong> Al banco è staccato: col pin 16 libero il firmware crede che ci siano le cuffie. Torna sul 18 quando il jack è collegato al 16.</li>
       <li><strong>Al primo avvio, dalla pagina del box:</strong> riproduzione mono per l'altoparlante e i due volumi massimi, altoparlante e cuffie.</li>
     </ul>
   </section>
