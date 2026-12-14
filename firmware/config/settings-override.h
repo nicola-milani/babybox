@@ -244,10 +244,15 @@
 		constexpr uint8_t s_batteryCheckInterval = 10; // How often battery is measured (in minutes) (can be changed via GUI!)
 
 		// (optional) Default-voltages for battery-monitoring via Neopixel; can be changed later via WebGUI
-		constexpr float s_warningLowVoltage = 3.0;                      // If battery-voltage is <= this value, a cyclic warning will be indicated by Neopixel (can be changed via GUI!)
-		constexpr float s_warningCriticalVoltage = 2.9;                 // If battery-voltage is <= this value, assume battery near-empty. Whether this triggers a shutdown is a separate GUI-toggle (off by default).
-		constexpr float s_voltageIndicatorLow = 2.9;                    // Lower range for Neopixel-voltage-indication (0 leds) (can be changed via GUI!)
-		constexpr float s_voltageIndicatorHigh = 3.3;                   // Upper range for Neopixel-voltage-indication (all leds) (can be changed via GUI!)
+		// [BOX] 14 dicembre: soglie per una cella al litio 18650 (4,2 V carica,
+		// ~3,3 V scarica sotto carico; la protezione del TP4056 stacca a ~2,5).
+		// Quelle di ESPuino (2,9-3,3) segnavano "piena" fin quasi alla fine.
+		// Sono valori di partenza: al primo avvio finiscono nella NVS, e da li'
+		// si cambiano solo dalla web UI.
+		constexpr float s_warningLowVoltage = 3.4;                      // [BOX] ~10 % rimasto: avviso, c'e' tempo di finire la storia
+		constexpr float s_warningCriticalVoltage = 3.2;                 // [BOX] quasi vuota
+		constexpr float s_voltageIndicatorLow = 3.3;                    // [BOX] scala del LED: vuota...
+		constexpr float s_voltageIndicatorHigh = 4.1;                   // [BOX] ...piena
 	#endif
 
 	// enable I2C if necessary

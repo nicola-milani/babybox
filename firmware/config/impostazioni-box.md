@@ -125,6 +125,11 @@ si aprono pull request verso progetti altrui.
 - Sleep per inattività: 10 minuti (da confermare).
 - Nome host: `babybox-cucina`.
 - Offset del partitore batteria: dalla web UI, col multimetro (task 1).
+- **Soglie della batteria** (14 dicembre): avviso 3,4 V, critica 3,2 V,
+  scala del LED da 3,3 a 4,1 V, per la cella al litio. Al primo avvio
+  ESPuino scrive i valori di partenza nella NVS e poi legge solo quelli: la
+  Freenove caricata il 13 dicembre ha ancora 3,0 / 2,9 / 2,9-3,3, e vanno
+  corretti a mano dalla web UI (Impostazioni → Batteria).
 
 ## La v0: ambiente `boxstorie-v0` (13 dicembre 2026)
 
