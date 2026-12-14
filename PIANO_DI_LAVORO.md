@@ -32,6 +32,11 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
     applica la regola più severa. Quando arriva: SDA 41, SCL 42, VCC al
     3V3, GND; accenderlo nel firmware della v0 (ora l'I2C è vuoto) e
     dargli un posto nel modello. Il LED «POWER» del modulo resta.
+  - **Strip femmina passo 2,54 mm 1×40** (2-3 pezzi) per la Freenove sulla
+    millefori, che cosi' si toglie; e uno **strip maschio 1×40** per il
+    connettore del lettore. Mancavano dalla lista (14 dicembre): lo schema
+    della millefori li dava per scontati. Senza, la millefori aspetta; il
+    primo suono si fa coi Dupont.
   - **Bobina di PLA da 1 kg**, prima della scocca.
 - **Modelli 3D:** misure prese col calibro su tasti, altoparlante,
   portabatteria, TP4056, interruttore e Freenove. Fondo a incastro, senza
