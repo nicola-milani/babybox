@@ -113,7 +113,6 @@ Prima di saldare, confrontare ogni numero con la serigrafia della scheda.
 | Tasto play/pausa | — | 21 | Pin RTC: sveglia il box |
 | Tasto avanti | — | 47 | |
 | Tasto genitori | — | 0 | Il tasto BOOT della Freenove; il pozzetto sul fondo si collega dopo |
-| Tasto reset | EN | — | Tasto da 12 mm libero dentro il box, fra EN e GND: si preme aprendo il box. Con il tasto genitori premuto, entra in modalità caricamento firmware |
 | LED di stato | dati | 13 | WS2812 singolo sotto il coperchio, alimentato dal 3V3. Quello della scheda (48) resta spento: dentro il box non si vedrebbe |
 | microSD | CMD / CLK / D0 | 38 / 39 / 40 | Della scheda |
 | I2C (non usato) | SDA / SCL | 41 / 42 | ESPuino apre il bus anche senza niente collegato |
