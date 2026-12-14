@@ -171,6 +171,25 @@ code { font: 500 0.92em var(--mono); background: var(--bg); border: 1px solid va
     <figcaption>La millefori è il centro: sopra la Freenove (meglio su due file di connettori femmina, così si toglie), MAX98357, PCM5102A, partitore e le tre linee comuni. Fuori, collegati con fili: altoparlante, jack, lettore, tasti e il fondo.</figcaption>
   </figure>
 
+
+  <section class="blocco gruppo avviso" id="banco-dupont">
+    <h2>Al banco, coi Dupont <span class="stato" style="font:600 .8rem var(--testo);color:var(--tenue)">14 dicembre, primo suono</span></h2>
+    <p>Come è collegato adesso, prima della millefori. Tutto a innesto, niente saldato sulla Freenove. La Freenove va dalla <strong>USB UART</strong> del Mac; la cella è fuori e l'interruttore spento.</p>
+    <div class="tabella"><table>
+      <thead><tr><th>Da</th><th>A</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td>RC522 SDA · SCK · MOSI · MISO · RST</td><td>Freenove 11 · 8 · 9 · 10 · 12</td><td>IRQ libero</td></tr>
+        <tr><td>RC522 3.3V</td><td>Freenove 3V3</td><td>mai 5V</td></tr>
+        <tr><td><b>Y nera</b> (GND): 3 femmine + 1 gamba saldata</td><td>GND Freenove · GND RC522 · GND MAX · VOUT− MT3608 (saldata)</td><td>la Freenove ha un solo GND</td></tr>
+        <tr><td>MAX98357 LRC · BCLK · DIN</td><td>Freenove 5 · 4 · 6</td><td></td></tr>
+        <tr><td>MAX98357 VIN</td><td>Freenove 5V</td><td>il 5 V arriva dalla USB</td></tr>
+        <tr><td>MAX98357 SD · GAIN</td><td>niente</td><td>SD staccato apposta: col 16 libero il firmware crede che ci siano le cuffie e spegnerebbe l'altoparlante. Il MAX resta acceso da solo</td></tr>
+        <tr><td>MAX98357 + · −</td><td>altoparlante, coppia intrecciata del cavo di rete</td><td>nei due fori piccoli del morsetto, non in quelli d'angolo; nessuno dei due a GND</td></tr>
+        <tr><td><b>Y rossa</b> (5V): 2 femmine + 1 gamba saldata</td><td>VOUT+ MT3608 (saldata) → 5V Freenove · VIN MAX</td><td><strong>staccata finché c'è la USB</strong>: si usa solo a batteria, al posto del filo VIN–5V</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Per passare alla batteria:</strong> USB staccata, filo VIN–5V tolto, Y rossa su 5V della Freenove e VIN del MAX, cella dentro, interruttore acceso. Mai USB e Y rossa insieme.</p>
+  </section>
   <section class="blocco gruppo" id="millefori">
     <h2>La millefori, foro per foro</h2>
     <p>Vista <strong>da sopra</strong>, col retro del box in alto: colonne A–R da sinistra a destra, righe 1–24 dal davanti al retro. I componenti stanno sopra, i fili isolati e le linee comuni sotto. Quando giri la basetta per saldare, A e R si scambiano di lato: <strong>scrivi col pennarello «A1» sull'angolo</strong> prima di cominciare.</p>
