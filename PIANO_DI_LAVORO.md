@@ -46,9 +46,10 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
   il nome del box che la pagina del primo avvio non salvava, l'occhietto
   sulle password. Soglie della batteria per la cella al litio. PlatformIO
   del Mac riportato alla 6.1.19.
-- **Da fare sul firmware:** la pagina casa disegna ancora il fronte della
-  1.0 (tre tasti e manopola): per la v0 va il suo (cinque tasti, colori del
-  14 dicembre). Col lettore collegato si torna a `boxstorie-v0`.
+- ✅ **Pagina casa per la v0** (14 dicembre): il box dice il suo modello e
+  la pagina disegna il cubo, con tessera e LED sul coperchio e i cinque
+  tasti coi loro colori e simboli; volume − e + premibili dal telefono.
+  Col lettore collegato si torna a `boxstorie-v0`.
 
 ### Mentre stampa il fondo — le prossime due ore
 

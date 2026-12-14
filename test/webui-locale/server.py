@@ -19,6 +19,7 @@ A cosa serve davvero:
 Quello che NON fa: niente audio, niente lettore NFC, niente SD vera.
 Le risposte sono finte e stanno qui sotto, in STATO.
 """
+import os
 import json
 import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -33,6 +34,9 @@ PORTA = 8081
 # impostazioni qui sotto.
 STATO_CASA = {
     "nome": "babybox-cucina",
+    # "v0" disegna il cubo della v0 (tessera sul coperchio, cinque tasti),
+    # "1.0" il fronte verticale con la manopola. Lo manda il firmware.
+    "modello": os.environ.get("MODELLO", "v0"),
     "suona": {
         "attivo": True,
         "inPausa": False,

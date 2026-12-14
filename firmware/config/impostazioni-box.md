@@ -161,6 +161,12 @@ e il WiFi parte. Il LED di stato torna quello della scheda, sul 48. Le
 storie si fanno partire dalla web UI. Col lettore collegato si torna a
 `boxstorie-v0`.
 
+Il 14 dicembre, dopo un caricamento dalla OTG e un riavvio dato dalla OTG,
+il box si e' fermato all'avvio (ultimo messaggio: volume massimo) senza
+errori sulla UART; riavviato dalla UART e' partito normalmente. Causa non
+chiarita: se succede di nuovo, riavviare dalla UART o staccare e
+riattaccare il cavo, e annotare se si ripete.
+
 **Dalla web UI al primo avvio:** riproduzione mono per l'altoparlante,
 volume massimo per altoparlante e per cuffie.
 
