@@ -65,6 +65,26 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
   soglie nuove della batteria.
   Col lettore collegato si torna a `boxstorie-v0`.
 
+### Dove siamo (notte fra il 14 e il 15 dicembre)
+
+Fatto il 14: interruttore nel circuito, 5 V con la cella, RC522 letto,
+primo suono e **prima tessera che fa partire una canzone**, anche **a
+batteria** (volume 16 su 21, nessuna interruzione). Tutto coi Dupont, senza
+millefori. Sulla Freenove c'è `boxstorie-v0`; la tessera 183201076119 è
+associata a `/prova`.
+
+**Domani, 15 dicembre:**
+1. Caricare il firmware con la pagina **«Le tessere»** (elenco, cambia,
+   dimentica; provata sul server di prova, non ancora sul box). Prima:
+   interruttore spento, Y rossa tolta, cavetto VIN–5V rimesso, USB UART.
+2. Arrivano le **tessere**: associarle alle prime storie.
+3. **Tasti** sul fronte, coi Dupont, e prova del dado.
+4. Ordinare il **kit di strip** (femmina e maschio) e la **bobina**.
+
+Il partitore aspetta la millefori: fino ad allora la carica si legge col
+tester sulla cella (4,1–4,2 V carica, sotto 3,4 V da ricaricare). A box
+fermo: interruttore spento e cella fuori.
+
 ### Prossimi passi, in ordine (14 dicembre, sera)
 
 | | Cosa | Fatto quando |
