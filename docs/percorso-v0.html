@@ -107,7 +107,7 @@ code { font: 500 0.9em var(--mono); }
   <section class="intro">
     <h1>Il percorso della v0</h1>
     <p>Dove vogliamo arrivare: <strong>il bambino appoggia una tessera sul cubo e parte la sua storia</strong>, a batteria, con i cinque tasti e le cuffie. Sotto c'è tutto quello che manca, in ordine. Ogni fase si chiude con qualcosa che si vede o si sente.</p>
-    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">blocco NFC, poi audio, tasti, misure, stampa</span><span class="nota">aggiornato il 14 dicembre 2026, sera</span></div>
+    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">blocco audio, poi tasti, misure, stampa</span><span class="nota">aggiornato il 14 dicembre 2026, sera</span></div>
   </section>
 
   <section class="blocco">
@@ -115,7 +115,7 @@ code { font: 500 0.9em var(--mono); }
     <ol class="passi">
       <li class="fatto-voce">✓ <strong>Interruttore nel circuito</strong>: taglio del filo rosso fra OUT+ e VIN+, giunte saldate con guaina. Spento: 0 V su VOUT.</li>
       <li class="fatto-voce">✓ <strong>5 V e vitina</strong>: acceso, con la cella, VOUT ancora a 5,00 V; poi una goccia di smalto per unghie sulla vitina del trimmer.</li>
-      <li><strong>Blocco NFC</strong>: pin dritti sull'RC522, cavetti Dupont su SDA 11, SCK 8, MOSI 9, MISO 10, RST 12, 3V3 e GND; firmware <code>boxstorie-v0</code> dalla USB UART; portachiavi blu, poi le tessere.</li>
+      <li class="fatto-voce">✓ <strong>Blocco NFC</strong> (portachiavi blu letto il 14 dicembre): pin dritti sull'RC522, cavetti Dupont su SDA 11, SCK 8, MOSI 9, MISO 10, RST 12, 3V3 e GND; firmware <code>boxstorie-v0</code> dalla USB UART; portachiavi blu, poi le tessere.</li>
       <li><strong>Blocco audio</strong>: linee comuni e partitore sulla millefori; MAX98357 e altoparlante per il primo suono; PCM5102A e jack per le cuffie.</li>
       <li><strong>Tasti</strong>: i cinque tasti sui loro pin, e la prova del dado.</li>
       <li><strong>Misure dei moduli</strong> (millefori, MT3608, RC522, PCM5102A, MAX98357) per il modello, prima di stampare.</li>
