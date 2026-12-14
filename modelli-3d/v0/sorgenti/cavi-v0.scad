@@ -37,7 +37,9 @@ MT_VINN  = [MT_CX - MT_X/2 + 2, MT_CY - 4, MT_Z];
 MT_VOUTP = [MT_CX + MT_X/2 - 2, MT_CY + 4, MT_Z];
 MT_VOUTN = [MT_CX + MT_X/2 - 2, MT_CY - 4, MT_Z];
 
-SW_A = [SW_X - 3.5, SW_Y, FONDO_SP + SW_RIALZO + 11];
+// Interruttore a slitta: il comune e' il piedino centrale, ed e' li' che
+// arriva uno dei due rossi; l'altro va su un piedino esterno.
+SW_A = [SW_X, SW_Y, FONDO_SP + SW_RIALZO + 11];
 SW_B = [SW_X + 3.5, SW_Y, FONDO_SP + SW_RIALZO + 11];
 
 BATT_P = [BATT_X, BATT_Y + BATT_HOLDER_Y/2 - 3, FONDO_SP + 8];
