@@ -64,8 +64,8 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 
 | | Cosa | Fatto quando |
 | --- | --- | --- |
-| 1 | **Interruttore nel circuito**: tagliare il filo rosso fra OUT+ del TP4056 e VIN+ dell'MT3608, unire i due pezzi ai due rossi dell'interruttore con giunte saldate, guaina infilata prima | Col tester su VOUT: 0 V spento |
-| 2 | **5 V e vitina**: a interruttore acceso, con la cella, VOUT ancora a 5,00 V (± 0,05; se no, ritaratura). Poi una goccia di smalto per unghie sulla vitina del trimmer: si toglie con l'acetone se serve ritarare | 5,00 V letti e vitina bloccata |
+| 1 | ✅ (14 dicembre: rosso dal TP4056 al centrale con una giunta, esterno diretto sul VIN+) **Interruttore nel circuito**: tagliare il filo rosso fra OUT+ del TP4056 e VIN+ dell'MT3608, unire i due pezzi ai due rossi dell'interruttore con giunte saldate, guaina infilata prima | Col tester su VOUT: 0 V spento |
+| 2 | ✅ (14 dicembre: 0 V spento, 5 V acceso) **5 V e vitina**: a interruttore acceso, con la cella, VOUT ancora a 5,00 V (± 0,05; se no, ritaratura). Poi una goccia di smalto per unghie sulla vitina del trimmer: si toglie con l'acetone se serve ritarare | 5,00 V letti e vitina bloccata |
 | 3 | **Blocco NFC**: fila di pin dritta sull'RC522 (plastica sul lato del chip, saldature dal retro), cavetti Dupont su SDA 11, SCK 8, MOSI 9, MISO 10, RST 12, 3V3 (mai 5 V) e GND; firmware `boxstorie-v0` dalla USB UART | Il portachiavi blu viene letto; dal 15 le tessere bianche |
 | 4 | **Blocco audio**: sulla millefori linee comuni di GND, 3,3 V e 5 V e il partitore della batteria; MAX98357 (BCLK 4, LRC 5, DIN 6, SD 18) e altoparlante; PCM5102A e jack (L, R, massa, contatto «cuffie» sul 16) | L'altoparlante suona un MP3; con le cuffie dentro suonano solo le cuffie |
 | 5 | **Tasti**: i cinque tasti sui pin 17, 21, 47, 14, 15, ognuno verso il GND comune; **prova del dado** su un ritaglio da 2,4 mm | Ogni tasto fa la sua cosa; il dado prende due giri |
