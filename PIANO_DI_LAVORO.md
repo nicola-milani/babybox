@@ -105,6 +105,10 @@ altoparlante coi fili del cavo di rete, e il primo suono.
   caldo sulle alette e mai nella fessura (la levetta deve scorrere con
   l'unghia); MT3608 col biadesivo, trimmer libero; TP4056 con colla a caldo
   sui bordi al posto del nastro.
+- **Tasto reset** (deciso il 14 dicembre): un tasto da 12 mm come quelli
+  del fronte, fra EN della Freenove e GND, lasciato libero dentro il box
+  con fili lunghi; si preme aprendo il box. Nessuna sede nel modello,
+  niente firmware. Prova: premuto, la scheda riparte.
 - Se torna e il foro del jack è nel modello: **scocca stanotte** (10–14 h).
 
 ### Modello con gli alloggi (14 dicembre)
