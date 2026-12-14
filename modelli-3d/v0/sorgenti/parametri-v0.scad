@@ -220,11 +220,21 @@ RC_GUIDA_H  = 2.5;    // altezza delle guide sotto il piatto
 
 // ---------- Jack delle cuffie PJ-392, sul retro a destra ----------
 // Lontano dalla porticina USB e sopra il portabatteria. Il corpo entra
-// da sotto in una tasca attaccata al retro; il foro lascia passare la
-// spina.
+// da sotto in una tasca attaccata al retro, piedini in giu'; il filetto
+// passa dal foro e il dado lo stringe da fuori.
+// Misure del 14 dicembre: corpo 14 x 11,5 x 6, filetto da 6 lungo 3,
+// dado da 1, cinque piedini da 3 sulla faccia da 14 x 11,5.
+// Il filetto e' corto: parete + dado devono stare nei suoi 3 mm, quindi
+// la parete dietro il jack scende a JK_PARETE con un incasso dall'interno.
 JK_X        = 46;     // centro sul retro
-JK_Z        = 16;
-JK_L        = 12;     // lungo l'asse della spina [VERIFICARE: PJ-392 non ancora comprato]
-JK_W        = 6.2;
-JK_H        = 5.2;
-JK_FORO_D   = 6.5;    // la spina da 3,5 col suo collarino
+JK_Z        = 16;     // asse del filetto, a meta' dell'altezza del corpo [VERIFICARE]
+JK_L        = 14;     // lungo l'asse della spina
+JK_W        = 11.5;
+JK_H        = 6;
+JK_PIEDINI  = 3;
+JK_FILETTO_D = 6;
+JK_FILETTO_L = 3;
+JK_DADO_SP  = 1;
+JK_PARETE   = 1.6;    // 1,6 + dado 1 = 2,6 nei 3 del filetto
+JK_FORO_D   = JK_FILETTO_D + 0.4;
+JK_FACCIA_Y = BOX_Y/2 - JK_PARETE;   // dove appoggia la faccia del corpo

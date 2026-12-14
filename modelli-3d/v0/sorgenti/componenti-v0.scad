@@ -188,9 +188,16 @@ module tasto_genitori() {
 
 // ---------- retro ----------
 module jack() {
-    translate([JK_X, Y_RETRO_INT - JK_L/2, JK_Z]) cube([JK_W, JK_L, JK_H], center = true);
-    translate([JK_X, Y_RETRO_INT + 0.5, JK_Z]) rotate([90, 0, 0])
-        cylinder(h = 1, d = 5, center = true);
+    translate([JK_X, JK_FACCIA_Y - JK_L/2, JK_Z]) cube([JK_W, JK_L, JK_H], center = true);
+    // filetto col dado fuori
+    translate([JK_X, JK_FACCIA_Y, JK_Z]) rotate([-90, 0, 0])
+        cylinder(h = JK_FILETTO_L, d = JK_FILETTO_D);
+    translate([JK_X, BOX_Y/2, JK_Z]) rotate([-90, 0, 0])
+        cylinder(h = JK_DADO_SP, d = 8, $fn = 6);
+    // cinque piedini sotto
+    for (i = [0 : 4])
+        translate([JK_X - JK_W/2 + 1.5 + i * (JK_W - 3)/4, JK_FACCIA_Y - JK_L/2, JK_Z - JK_H/2 - JK_PIEDINI/2])
+            cube([0.6, 2, JK_PIEDINI], center = true);
 }
 
 // ---------- LED di stato, nella tasca del coperchio ----------

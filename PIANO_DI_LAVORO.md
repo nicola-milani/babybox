@@ -24,7 +24,8 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
     va senza: il firmware sul 13 non trova niente e non se ne accorge, la
     tasca sotto il coperchio resta vuota. Se si vuole dopo: un WS2812B da
     5 V (o SK6812, o un LED da una striscia WS2812B), alimentato dal 3V3.
-  - **Jack PJ-392** per le cuffie (5 piedini).
+  - ✅ **Jack PJ-392** preso da Omega il 14 dicembre: corpo 14 × 11,5 × 6,
+    filetto da 6 lungo 3, dado da 1, cinque piedini da 3.
   - ✅ Ordinati il 14 dicembre: **orologio DS3231** (modulo con AT24C32,
     WINGONEER) e una pila **LIR2032** ricaricabile. Senza, a box spento
     con l'interruttore l'ora si perde e senza WiFi il controllo genitori
@@ -34,7 +35,7 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
   - **Bobina di PLA da 1 kg**, prima della scocca.
 - **Modelli 3D:** misure prese col calibro su tasti, altoparlante,
   portabatteria, TP4056, interruttore e Freenove. Fondo a incastro, senza
-  viti. **La scocca è pronta tranne il foro del jack.**
+  viti. **Scocca pronta**: il foro del jack c'è dal 14 dicembre.
 - **Stampa:** **il fondo è in stampa** sulla Kobra 2 Neo, in **PLA opaco
   bianco** (2 h 10 min, 42,5 g). Il primo tentativo è stato fermato: il
   gcode era da PETG (piano a 80 °C) e il PLA si è staccato. Il gcode si
@@ -118,7 +119,10 @@ nessuno tocca un altro né i pezzi stampati.
 
 - **Fondo da ristampare**: colonnine della millefori (24 mm, sopra il
   TP4056) e angolari dell'MT3608 accanto all'interruttore.
-- **Scocca** (non ancora stampata): foro e tasca del jack, retro a destra.
+- **Scocca** (non ancora stampata): foro e tasca del jack, retro a destra,
+  con le misure vere (14 dicembre). Il filetto è lungo solo 3 mm: dietro
+  il jack la parete scende a 1,6 mm con un incasso dall'interno, così
+  parete e dado ci stanno. Corpo da sotto, piedini in giù.
 - **Piatto della tessera**: angolari per l'RC522, spostato di 10 mm perché
   l'antenna stia sotto la tessera.
 - **Camera dell'altoparlante**: scanalatura d'uscita per i fili, che prima

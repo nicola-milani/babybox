@@ -200,29 +200,34 @@ Y_RETRO_INT = BOX_Y/2 - PARETE;
 module tasca_jack() {
     sp = 1.6;
     lx = JK_W + 2*GIOCO + 2*sp;
-    ly = JK_L + GIOCO + sp;
+    y0 = JK_FACCIA_Y - JK_L - GIOCO;          // fondo della tasca, verso l'interno
+    ly = Y_RETRO_INT - y0;
     z_tetto = JK_Z + JK_H/2 + GIOCO;
     z_basso = JK_Z - JK_H/2 - GIOCO;
     difference() {
         union() {
-            translate([JK_X - lx/2, Y_RETRO_INT - ly, z_basso])
-                cube([lx, ly + 0.1, z_tetto + sp - z_basso]);
+            translate([JK_X - lx/2, y0 - sp, z_basso])
+                cube([lx, ly + sp + 0.1, z_tetto + sp - z_basso]);
             // scivolo sopra il tetto, verso la parete
             hull() {
-                translate([JK_X - lx/2, Y_RETRO_INT - ly, z_tetto + sp - 0.01])
-                    cube([lx, ly + 0.1, 0.01]);
-                translate([JK_X - lx/2, Y_RETRO_INT - 0.01, z_tetto + sp + ly])
+                translate([JK_X - lx/2, y0 - sp, z_tetto + sp - 0.01])
+                    cube([lx, ly + sp + 0.1, 0.01]);
+                translate([JK_X - lx/2, Y_RETRO_INT - 0.01, z_tetto + sp + ly + sp])
                     cube([lx, 0.11, 0.01]);
             }
         }
-        translate([JK_X - JK_W/2 - GIOCO, Y_RETRO_INT - JK_L - GIOCO, z_basso - 0.1])
-            cube([JK_W + 2*GIOCO, JK_L + GIOCO + 0.2, z_tetto - z_basso + 0.1]);
+        // il corpo, aperto sotto per i piedini
+        translate([JK_X - JK_W/2 - GIOCO, y0, z_basso - 0.1])
+            cube([JK_W + 2*GIOCO, JK_FACCIA_Y - y0 + 0.01, z_tetto - z_basso + 0.1]);
     }
 }
 
 module foro_jack() {
     translate([JK_X, BOX_Y/2 - PARETE/2, JK_Z]) rotate([90, 0, 0])
         cylinder(h = PARETE + 0.4, d = JK_FORO_D, center = true);
+    // incasso dall'interno: la parete scende a JK_PARETE davanti al corpo
+    translate([JK_X - JK_W/2 - GIOCO, Y_RETRO_INT - 0.1, JK_Z - JK_H/2 - GIOCO])
+        cube([JK_W + 2*GIOCO, JK_FACCIA_Y - Y_RETRO_INT + 0.1, JK_H + 2*GIOCO]);
 }
 
 // ---------- simboli dei tasti ----------
