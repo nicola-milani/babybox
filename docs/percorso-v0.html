@@ -99,13 +99,26 @@ kbd { font: 500 0.9em var(--mono); border: 1px solid var(--linea); border-radius
 .binari { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 @media (max-width: 520px) { .voci li { grid-template-columns: 1.4em 1fr; } .voci .chi { grid-column: 2; } .voci li > span:last-child { grid-column: 2; } }
 code { font: 500 0.9em var(--mono); }
+.passi { margin: 0.5rem 0 0; padding-left: 1.4em; display: grid; gap: 0.6rem; }
+.passi li { line-height: 1.5; }
 </style>
 
 <main class="pagina">
   <section class="intro">
     <h1>Il percorso della v0</h1>
     <p>Dove vogliamo arrivare: <strong>il bambino appoggia una tessera sul cubo e parte la sua storia</strong>, a batteria, con i cinque tasti e le cuffie. Sotto c'è tutto quello che manca, in ordine. Ogni fase si chiude con qualcosa che si vede o si sente.</p>
-    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">fasi 3 e 5 · RC522 coi cavetti, poi il primo suono</span><span class="nota">aggiornato il 14 dicembre 2026</span></div>
+    <div class="obiettivo"><span>Adesso:</span><span class="valore" style="font-size:1.5rem">NFC, poi audio, interruttore, montaggio e stampa</span><span class="nota">aggiornato il 14 dicembre 2026, sera</span></div>
+  </section>
+
+  <section class="blocco">
+    <h2>I prossimi passi, in ordine</h2>
+    <ol class="passi">
+      <li><strong>NFC</strong> (fase 5): pin dritti saldati sull'RC522, cavetti Dupont su SDA 11, SCK 8, MOSI 9, MISO 10, RST 12, 3V3 e GND; firmware <code>boxstorie-v0</code> caricato dalla USB UART; prova col portachiavi blu, poi con le tessere bianche.</li>
+      <li><strong>Audio</strong> (fasi 3 e 4): linee comuni di GND, 3,3 V e 5 V sulla millefori; MAX98357 e altoparlante per il primo suono; PCM5102A e jack PJ-392 per le cuffie.</li>
+      <li><strong>Interruttore nel circuito</strong> (fase 6): taglio del filo rosso fra OUT+ e VIN+, giunte saldate con guaina; 0 V spento, 5,00 V acceso. Poi fissaggio sul fondo.</li>
+      <li><strong>Montaggio</strong> (fasi 6 e 7): tre fili dal fondo alla millefori, tasti nel fronte, RC522 sotto il piatto, altoparlante nella sua camera; il box va a batteria.</li>
+      <li><strong>Stampa del resto</strong>: scocca, camera dell'altoparlante e piatto NFC, quando c'è la bobina nuova e la misura del PJ-392.</li>
+    </ol>
   </section>
 
   <figure>
@@ -213,7 +226,7 @@ code { font: 500 0.9em var(--mono); }
   </section>
 
   <section class="fase">
-    <div class="fase-testa"><span class="fase-num">3</span><h2>Il primo suono</h2><span class="stato s-ora">adesso</span></div>
+    <div class="fase-testa"><span class="fase-num">3</span><h2>Il primo suono</h2><span class="stato s-poi">dopo l'NFC</span></div>
     <p class="serve">Si chiude quando: premi play dalla pagina del box e l'altoparlante suona un MP3.</p>
     <ul class="voci">
       <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce"><a href="https://claude.ai/artifact/PcuQkV1qjAghjEkXBgU2JE">Pin saldati</a> su un MAX98357, con la millefori come dima (13 dicembre). Cicalino: nessun ponte fra pin vicini</span></li>
@@ -234,7 +247,7 @@ code { font: 500 0.9em var(--mono); }
   </section>
 
   <section class="fase">
-    <div class="fase-testa"><span class="fase-num">5</span><h2>Il box suona con una tessera</h2><span class="stato s-poi">dal 14</span></div>
+    <div class="fase-testa"><span class="fase-num">5</span><h2>Il box suona con una tessera</h2><span class="stato s-ora">adesso</span></div>
     <p class="serve">Serve: RC522 (in casa, col suo portachiavi) e i cavetti Dupont femmina-femmina (arrivano il 14); le tessere bianche arrivano il 15. Si chiude quando: <strong>appoggi la tessera e parte la storia</strong>.</p>
     <ul class="voci">
       <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>RC522</strong>: fila di pin dritta saldata dal retro (plastica sul lato del chip), collegato al 3,3 V (<strong>mai al 5 V</strong>) e ai quattro fili SPI</span></li>
@@ -275,7 +288,7 @@ code { font: 500 0.9em var(--mono); }
         <li><span class="segno f">✓</span><span class="chi">Claude</span><span class="fatto-voce">Fondo a incastro</span></li>
         <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Primo fondo stampato: portabatteria e levetta non entravano. Le misure col calibro erano lette dal bordo del cursore, non dallo 0 del nonio</span></li>
         <li><span class="segno f">✓</span><span class="chi">insieme</span><span class="fatto-voce">Tutte le misure rifatte il 13, modello corretto, nessuna collisione, tesa tolta dal profilo</span></li>
-        <li><span class="segno o">●</span><span class="chi">stampante</span><span><strong>Secondo fondo in stampa</strong> (2 h 10, 42 g). Poi prova a secco di portabatteria, TP4056 e interruttore</span></li>
+        <li><span class="segno f">✓</span><span class="chi">stampante</span><span class="fatto-voce">Secondo fondo stampato (13 dicembre), prova a secco riuscita</span></li>
         <li><span class="segno f">✓</span><span class="chi">tu</span><span class="fatto-voce">Ordinati orologio DS3231 e pila LIR2032 (14 dicembre): l'ora resta anche a box spento. All'arrivo: SDA 41, SCL 42, 3V3, GND; acceso nel firmware e un posto nel modello</span></li>
         <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>LED di stato WS2812B singolo</strong> da comprare (pacchetto da 3–5, basetta tonda ~10 mm; vanno bene anche un pezzo di striscia WS2812B, un SK6812 o un PL9823 da 5 mm): va nella tasca sotto il coperchio</span></li>
         <li><span class="segno p">○</span><span class="chi">tu</span><span><strong>Bobina nuova da 1 kg</strong>: nella vecchia restano circa 160 g, la scocca ne chiede 186</span></li>
