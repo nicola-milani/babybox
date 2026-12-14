@@ -49,6 +49,9 @@ Il piano della 1.0, più sotto, riparte dopo la v0 e ha ancora le date vecchie.
 - ✅ **Pagina casa per la v0** (14 dicembre): il box dice il suo modello e
   la pagina disegna il cubo, con tessera e LED sul coperchio e i cinque
   tasti coi loro colori e simboli; volume − e + premibili dal telefono.
+  Provata sul telefono dopo due correzioni (i disegni dei due modelli si
+  vedevano entrambi, poi nessuno). Da `/avanzate` restano da salvare le
+  soglie nuove della batteria.
   Col lettore collegato si torna a `boxstorie-v0`.
 
 ### Mentre stampa il fondo — le prossime due ore
