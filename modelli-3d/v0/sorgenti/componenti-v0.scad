@@ -87,7 +87,7 @@ module interruttore() {
 
 module mt3608() {
     z0 = FONDO_SP + 1;                       // sul biadesivo
-    translate([MT_CX, MT_CY, z0]) {
+    translate([MT_CX, MT_CY, z0]) rotate([0, 0, 90]) {     // in verticale, VOUT verso il retro
         translate([0, 0, 0.8]) cube([MT_X, MT_Y, 1.6], center = true);
         translate([-6, 0, 1.6 + 2]) cube([7, 7, 4], center = true);                  // bobina
         translate([8, 2, 1.6 + MT_ALT/2 - 0.8]) cube([9.5, 4.8, MT_ALT - 1.6], center = true); // trimmer

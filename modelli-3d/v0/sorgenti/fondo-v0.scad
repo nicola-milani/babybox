@@ -165,8 +165,8 @@ module colonnine_millefori() {
 // Quattro angolari bassi: la basetta ci cade dentro e si ferma col
 // biadesivo. I lati restano aperti per i fili ai quattro capi.
 module sede_mt3608() {
-    lx = MT_X + 2*GIOCO;
-    ly = MT_Y + 2*GIOCO;
+    lx = MT_Y + 2*GIOCO;      // in verticale: la lunghezza va lungo Y
+    ly = MT_X + 2*GIOCO;
     sp = 1.6;
     braccio = 5;
     translate([MT_CX, MT_CY, FONDO_SP - 0.01])

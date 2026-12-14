@@ -166,6 +166,9 @@ nessuno tocca un altro né i pezzi stampati.
   portabatteria e all'aggancio di destra, su quattro piedini da 7 mm (la
   pila LIR2032 sotto resta libera). Misure tipiche del modulo ZS-042,
   38 × 22: **da verificare all'arrivo, prima di ristampare il fondo**.
+- **MT3608 in verticale** (15 dicembre), come sul fondo vero: subito
+  dietro l'interruttore, VIN verso l'interruttore e VOUT verso il retro.
+  Angolari della sede girati di conseguenza.
 - Nel modello anche partitore e connettore del lettore, e i moduli della
   millefori ai posti dello schema foro per foro. 247 coppie, nessuna
   collisione.

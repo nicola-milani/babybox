@@ -32,10 +32,11 @@ TP_BN   = [USB_X + 2.5, TP_Y0, TP_PAD_Z];
 TP_OUTN = [USB_X + 6.5, TP_Y0, TP_PAD_Z];
 
 MT_Z = FONDO_SP + 1 + 1.6 + 0.5;
-MT_VINP  = [MT_CX - MT_X/2 + 2, MT_CY + 4, MT_Z];
-MT_VINN  = [MT_CX - MT_X/2 + 2, MT_CY - 4, MT_Z];
-MT_VOUTP = [MT_CX + MT_X/2 - 2, MT_CY + 4, MT_Z];
-MT_VOUTN = [MT_CX + MT_X/2 - 2, MT_CY - 4, MT_Z];
+// MT3608 in verticale: VIN davanti (verso l'interruttore), VOUT dietro
+MT_VINP  = [MT_CX + 4, MT_CY - MT_X/2 + 2, MT_Z];
+MT_VINN  = [MT_CX - 4, MT_CY - MT_X/2 + 2, MT_Z];
+MT_VOUTP = [MT_CX + 4, MT_CY + MT_X/2 - 2, MT_Z];
+MT_VOUTN = [MT_CX - 4, MT_CY + MT_X/2 - 2, MT_Z];
 
 // Interruttore a slitta: il comune e' il piedino centrale, ed e' li' che
 // arriva uno dei due rossi; l'altro va su un piedino esterno.
@@ -56,9 +57,10 @@ module rosso() {
     filo([BATT_P, [BATT_X - 14, BATT_P[1], 5], [-24, 30, 5], [TP_BP[0], TP_Y0 - 4, 9], TP_BP]);
     // OUT+ del TP4056 all'interruttore
     // lungo il fondo fino alla millefori, poi sopra l'MT3608: lontano dall'aletta sinistra
-    filo([TP_OUTP, [TP_OUTP[0], TP_Y0 - 4, 7], [-47, 22, 5], [-47, -20, 5], [-47, -27, 17], [SW_A[0] - 1, SW_Y + 5, 17], SW_A]);
+    // lungo il fondo a destra dell'MT3608, poi sopra l'interruttore
+    filo([TP_OUTP, [TP_OUTP[0], TP_Y0 - 4, 7], [-30, 22, 5], [-30, -40, 5], [-30, -48, 17], [SW_A[0] + 1, SW_Y + 5, 17], SW_A]);
     // dall'interruttore al VIN+ dell'MT3608
-    filo([SW_B, [SW_B[0] + 3, SW_Y + 6, 10], [MT_VINP[0] + 4, MT_CY + 10, 8], MT_VINP]);
+    filo([SW_B, [SW_B[0] + 3, SW_Y + 6, 10], [MT_VINP[0] + 2, MT_VINP[1] - 4, 8], MT_VINP]);
     // VOUT+ dell'MT3608 alla linea 5 V della millefori
     filo([MT_VOUTP, [MT_VOUTP[0] + 1, MB_Y0 + 3, 14], [mb_x(18) - 1, MB_Y0 + 7, 21], [mb_x(18), mb_y(22), 21],
           [mb_x(18), mb_y(22), MB_SOTTO]]);
@@ -66,7 +68,9 @@ module rosso() {
 
 module nero() {
     filo([BATT_N, [BATT_X - 14, BATT_N[1], 5], [-26, 24, 5], [TP_BN[0], TP_Y0 - 4, 9], TP_BN]);
-    filo([TP_OUTN, [TP_OUTN[0], TP_Y0 - 5, 7], [-44.5, 18, 4.5], [-44.5, -20, 4.5], [-50, -27, 16], [MT_VINN[0] + 1, MT_VINN[1], 9], MT_VINN]);
+    // a destra dell'MT3608, poi sopra la basetta fino a VIN-
+    filo([TP_OUTN, [TP_OUTN[0], TP_Y0 - 5, 7], [-28, 18, 4.5], [-28, -6, 4.5], [MT_VINN[0], -6, 17],
+          [MT_VINN[0], MT_VINN[1] + 2, 17], MT_VINN]);
     filo([MT_VOUTN, [MT_VOUTN[0] + 3, MB_Y0 + 3, 14], [mb_x(17), MB_Y0 + 7, 20], [mb_x(17), mb_y(23), 20],
           [mb_x(18), mb_y(23), MB_SOTTO]]);
 }

@@ -219,14 +219,15 @@ DS_CX       = 49.5;
 DS_CY       = -26.5;  // davanti all'aggancio di destra (y da -6 a 6)
 
 // ---------- Elevatore MT3608, accanto all'interruttore ----------
-// Davanti a sinistra, fra l'interruttore e la millefori: i fili dal
-// TP4056 all'interruttore e all'MT3608 restano corti, e il trimmer
-// resta raggiungibile dall'alto.
+// Davanti a sinistra, subito dietro l'interruttore, **in verticale**
+// come sul fondo vero (15 dicembre): VIN verso l'interruttore, VOUT
+// verso il retro e la millefori; + a destra, - a sinistra. Il trimmer
+// resta raggiungibile dall'alto. MT_X e' la lunghezza, lungo Y.
 MT_X        = 37;     // [VERIFICARE]
 MT_Y        = 17;
 MT_ALT      = 11;     // basetta + trimmer blu [VERIFICARE]
-MT_CX       = -40;
-MT_CY       = -37.5;
+MT_CX       = -41;    // a destra della colonnina davanti a sinistra
+MT_CY       = -27.5;  // dietro l'interruttore
 MT_SPONDA_H = 3;
 
 // ---------- RC522 sotto il piatto della tessera ----------
