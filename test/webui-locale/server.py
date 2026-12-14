@@ -222,7 +222,7 @@ class Finto(SimpleHTTPRequestHandler):
             STATO_CASA["ultimaTessera"] = ident
             STATO_CASA["ultimaTesseraNota"] = ident in ASSEGNATE
             return self._json({"ok": True, "tessera": ident})
-        if percorso.startswith("/api/") or percorso in ("/settings", "/info", "/genitori", "/stato"):
+        if percorso.startswith("/api/") or percorso in ("/settings", "/info", "/genitori", "/stato", "/rfid"):
             return self._api_get(percorso)
         # La pagina "casa" ora vive nel fork (task 9b): si serve da li', cosi'
         # qui si prova la pagina vera. Il mockup resta raggiungibile per
@@ -279,6 +279,14 @@ class Finto(SimpleHTTPRequestHandler):
             self.end_headers()
             return
 
+        # "Dimentica questa tessera": DELETE /rfid?id=...
+        if self.command == "DELETE" and percorso == "/rfid":
+            via = re.sub(r".*id=", "", query) if "id=" in query else ""
+            STATO["rfid"] = [t for t in STATO["rfid"] if t["id"] != via]
+            print(f"  tessera {via} dimenticata")
+            self._json({"ok": True})
+            return
+
         if percorso == "/importa":
             try:
                 d = json.loads(corpo)
@@ -294,6 +302,10 @@ class Finto(SimpleHTTPRequestHandler):
             except ValueError:
                 d = {}
             ASSEGNATE[d.get("id", "")] = (d.get("fileOrUrl"), d.get("playMode"))
+            # anche nell'elenco, cosi' la pagina "Le tessere" la vede subito
+            STATO["rfid"] = [t for t in STATO["rfid"] if t["id"] != d.get("id")] + [
+                {"id": d.get("id", ""), "fileOrUrl": d.get("fileOrUrl"), "playMode": d.get("playMode"),
+                 "lastPlayPos": 0, "trackLastPlayed": 0}]
             print(f"  tessera {d.get('id')} -> {d.get('fileOrUrl')} (modo {d.get('playMode')})")
             self._json({"ok": True})
             return
