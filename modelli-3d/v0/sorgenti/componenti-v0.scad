@@ -18,7 +18,7 @@ parte = "tutti";
 PEZZI = ["batteria", "tp4056", "interruttore", "mt3608", "millefori",
          "freenove", "max98357", "pcm5102a", "rc522", "altoparlante",
          "tasti_verde", "tasti_giallo", "tasti_blu", "tasto_genitori", "jack", "tessera",
-         "led_stato"];
+         "led_stato", "ds3231", "partitore"];
 
 for (p = PEZZI) if (parte == "tutti" || parte == p) componente(p);
 
@@ -40,6 +40,8 @@ module componente(p) {
     else if (p == "jack") jack();
     else if (p == "tessera") tessera();
     else if (p == "led_stato") led_stato();
+    else if (p == "ds3231") ds3231();
+    else if (p == "partitore") partitore();
 }
 
 Y_FRONTE_INT = -(BOX_Y/2 - PARETE);
@@ -103,8 +105,10 @@ module millefori() {
         }
 }
 
-FN_CX = MB_CX - MB_X/2 + 2 + FN_X/2;         // a sinistra sulla millefori
-FN_CY = MB_CY + MB_Y/2 - 1 - FN_Y/2;         // prese USB verso il retro
+// Posti dello schema della millefori: Freenove in A2-A21 e J2-J21,
+// MAX98357 coi pin in L2-R2, PCM5102A in M12-R12, lettore in L10-R10.
+FN_CX = mb_x(1) + 11.43;                      // file A e J, 9 passi
+FN_CY = mb_y(11.5) + (FN_Y - FN_PCB_Y)/2;     // righe 2-21, prese USB verso il retro
 
 module freenove() {
     zf = MB_SOPRA + FN_FEMMINE;
@@ -123,13 +127,14 @@ module freenove() {
             cube([9, 8, 3.2], center = true);
 }
 
-MAX_CX = MB_CX + MB_X/2 - 0.5 - MAX_X/2;     // a destra, davanti: vicino all'altoparlante
-MAX_CY = MB_CY - MB_Y/2 + 1 + MAX_Y/2;
-PCM_CX = MB_CX + MB_X/2 - 0.5 - PCM_X/2;     // a destra, dietro: verso il jack
-PCM_CY = MAX_CY + MAX_Y/2 + 3 + PCM_Y/2;
+MAX_CX = mb_x(15);                            // pin in L2-R2, basetta verso il retro
+MAX_PIN_Y = mb_y(2);
+MAX_CY = MAX_PIN_Y - 1.3 + MAX_Y/2;
+PCM_CX = (mb_x(13) + mb_x(18)) / 2;           // pin in M12-R12, jack piccolo verso il retro
+PCM_CY = mb_y(12) - 1.5 + PCM_Y/2;
 
 module max98357() {
-    translate([MAX_CX, MAX_CY, MB_SOPRA + PIN_PLASTICA/2])
+    translate([MAX_CX, MAX_PIN_Y, MB_SOPRA + PIN_PLASTICA/2])
         cube([MAX_X - 2, 2.54, PIN_PLASTICA], center = true);
     translate([MAX_CX, MAX_CY, MOD_Z + 0.8]) cube([MAX_X, MAX_Y, 1.6], center = true);
     translate([MAX_CX, MAX_CY + 1, MOD_Z + 1.6 + 0.5]) cube([3, 3, 1], center = true);
@@ -141,6 +146,35 @@ module pcm5102a() {
     translate([PCM_CX, PCM_CY, MOD_Z + 0.8]) cube([PCM_X, PCM_Y, 1.6], center = true);
     translate([PCM_CX, PCM_CY + PCM_Y/2 - 7, MOD_Z + 1.6 + 2.5])
         cube([6, 12, 5], center = true);                                             // jack piccolo
+}
+
+// ---------- partitore e connettore del lettore, sulla millefori ----------
+// Il partitore sta sotto la Freenove (colonne E e F, righe 13-22); il
+// connettore del lettore e' una fila di 7 pin maschi in L10-R10 coi
+// cavetti Dupont infilati.
+module partitore() {
+    for (r = [[13, 17], [18, 22]])
+        translate([mb_x(5), (mb_y(r[0]) + mb_y(r[1]))/2, MB_SOPRA + 1.2])
+            rotate([90, 0, 0]) cylinder(h = 6.3, d = 2.4, center = true, $fn = 16);
+    translate([mb_x(6), (mb_y(18) + mb_y(22))/2, MB_SOPRA + 2.5]) cube([2.5, 4, 5], center = true);
+    // connettore del lettore
+    translate([(mb_x(12) + mb_x(18))/2, mb_y(10), MB_SOPRA + PIN_PLASTICA/2])
+        cube([7 * 2.54, 2.54, PIN_PLASTICA], center = true);
+    translate([(mb_x(12) + mb_x(18))/2, mb_y(10), MB_SOPRA + PIN_PLASTICA + DUPONT_H/2])
+        cube([7 * 2.54, 2.6, DUPONT_H], center = true);
+}
+
+// ---------- orologio DS3231, sul fondo a destra ----------
+module ds3231() {
+    z0 = FONDO_SP + DS_ALZO;
+    translate([DS_CX, DS_CY, 0]) {
+        translate([0, 0, z0 + DS_SP/2]) cube([DS_W, DS_L, DS_SP], center = true);
+        translate([0, -4, z0 + DS_SP + 1]) cube([8, 10, 2], center = true);           // chip e memoria
+        translate([0, -2, z0 - DS_PILA_H]) cylinder(h = DS_PILA_H, d = DS_PILA_D);    // pila sotto
+        // 6 pin a squadra verso il retro, coi Dupont
+        translate([0, DS_L/2 - 1.3, z0 + DS_SP + 1.27]) cube([6 * 2.54, 2.54, 2.54], center = true);
+        translate([0, DS_L/2 + 2 + DUPONT_H/2, z0 + DS_SP + 1.27]) cube([6 * 2.54, DUPONT_H, 2.6], center = true);
+    }
 }
 
 // ---------- sopra: RC522 sotto il piatto ----------

@@ -60,18 +60,21 @@ module rosso() {
     // dall'interruttore al VIN+ dell'MT3608
     filo([SW_B, [SW_B[0] + 3, SW_Y + 6, 10], [MT_VINP[0] + 4, MT_CY + 10, 8], MT_VINP]);
     // VOUT+ dell'MT3608 alla linea 5 V della millefori
-    filo([MT_VOUTP, [MT_VOUTP[0] + 1, MB_Y0 + 3, 14], [MT_VOUTP[0] + 1, MB_Y0 + 3, MB_SOTTO]]);
+    filo([MT_VOUTP, [MT_VOUTP[0] + 1, MB_Y0 + 3, 14], [mb_x(18) - 1, MB_Y0 + 7, 21], [mb_x(18), mb_y(22), 21],
+          [mb_x(18), mb_y(22), MB_SOTTO]]);
 }
 
 module nero() {
     filo([BATT_N, [BATT_X - 14, BATT_N[1], 5], [-26, 24, 5], [TP_BN[0], TP_Y0 - 4, 9], TP_BN]);
     filo([TP_OUTN, [TP_OUTN[0], TP_Y0 - 5, 7], [-44.5, 18, 4.5], [-44.5, -20, 4.5], [-50, -27, 16], [MT_VINN[0] + 1, MT_VINN[1], 9], MT_VINN]);
-    filo([MT_VOUTN, [MT_VOUTN[0] + 3, MB_Y0 + 3, 14], [MT_VOUTN[0] + 3, MB_Y0 + 3, MB_SOTTO]]);
+    filo([MT_VOUTN, [MT_VOUTN[0] + 3, MB_Y0 + 3, 14], [mb_x(17), MB_Y0 + 7, 20], [mb_x(17), mb_y(23), 20],
+          [mb_x(18), mb_y(23), MB_SOTTO]]);
 }
 
 // partitore: il + della cella dopo l'interruttore, dal VIN+ dell'MT3608
 module partitore() {
-    filo([MT_VINP, [MT_VINP[0] + 1, MB_Y0 + 4, 12], [MT_VINP[0] + 1, MB_Y0 + 4, MB_SOTTO]]);
+    filo([MT_VINP, [MT_VINP[0] + 1, MB_Y0 + 4, 12], [mb_x(5), MB_Y0 + 4, 21], [mb_x(5), mb_y(13), 21],
+          [mb_x(5), mb_y(13), MB_SOTTO]]);
 }
 
 // ---------- audio ----------
@@ -99,11 +102,24 @@ module led() {
           [-22, -40, 66], [MB_X0 + 6, MB_Y0 + 6, 46], [MB_X0 + 6, MB_Y0 + 6, MB_SOPRA]], d = 2.4);
 }
 
+// ---------- orologio DS3231: dai Dupont sul retro del modulo, sopra il
+// portabatteria e sotto la millefori, fino a A7, A6, K1 e la linea GND ----------
+module orologio() {
+    y_dup = DS_CY + DS_L/2 + 2 + DUPONT_H;
+    z_dup = FONDO_SP + DS_ALZO + DS_SP + 1.3;
+    arrivi = [[mb_x(1), mb_y(7)], [mb_x(1), mb_y(6)], [mb_x(11), mb_y(1)], [mb_x(3), mb_y(23)]];
+    for (i = [0 : 3])
+        filo([[DS_CX - 3 + 2*i, y_dup, z_dup], [DS_CX - 6 + 2*i, y_dup + 2, 27],
+              [BATT_X, 38 + i, 27], [-6, 36 + i, 21.5], [mb_x(12), arrivi[i][1], 21.5],
+              [arrivi[i][0], arrivi[i][1], 21.5], [arrivi[i][0], arrivi[i][1], MB_SOTTO]], d = 1.2);
+}
+
 // ---------- fasci verso la scocca ----------
 module rc522() {
     x = NFC_X + RC_SPOSTA_X - RC_X/2 + 2.5;
     filo([[x, NFC_Y, BOX_Z - TOP_SP - 1 - RC_SP - 16.5], [x - 4, NFC_Y - 2, 62], [MB_X0 + 2, 26, 46],
-          [MB_X0 + 1.5, 20, MB_SOPRA]], d = 3.5);
+          [(mb_x(12) + mb_x(18))/2, mb_y(10) + 6, 50],
+          [(mb_x(12) + mb_x(18))/2, mb_y(10), MB_SOPRA + PIN_PLASTICA + DUPONT_H]], d = 3.5);
 }
 
 module tasti() {
@@ -126,3 +142,4 @@ if (gruppo == "tutti" || gruppo == "cuffie") cuffie();
 if (gruppo == "tutti" || gruppo == "rc522") rc522();
 if (gruppo == "tutti" || gruppo == "tasti") tasti();
 if (gruppo == "tutti" || gruppo == "led") led();
+if (gruppo == "tutti" || gruppo == "orologio") orologio();

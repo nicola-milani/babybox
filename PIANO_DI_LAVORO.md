@@ -162,6 +162,13 @@ nessuno tocca un altro né i pezzi stampati.
 
 - **Fondo da ristampare**: colonnine della millefori (24 mm, sopra il
   TP4056) e angolari dell'MT3608 accanto all'interruttore.
+- **Orologio DS3231** (15 dicembre): sede sul fondo a destra, davanti al
+  portabatteria e all'aggancio di destra, su quattro piedini da 7 mm (la
+  pila LIR2032 sotto resta libera). Misure tipiche del modulo ZS-042,
+  38 × 22: **da verificare all'arrivo, prima di ristampare il fondo**.
+- Nel modello anche partitore e connettore del lettore, e i moduli della
+  millefori ai posti dello schema foro per foro. 247 coppie, nessuna
+  collisione.
 - **Scocca** (non ancora stampata): foro e tasca del jack, retro a destra,
   con le misure vere (14 dicembre). Il filetto è lungo solo 3 mm: dietro
   il jack la parete scende a 1,6 mm con un incasso dall'interno, così

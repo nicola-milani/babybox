@@ -35,6 +35,7 @@ module fondo_v0() {
             rialzi_interruttore();
             colonnine_millefori();
             sede_mt3608();
+            sede_ds3231();
             per_ogni_aggancio() aletta();
         }
         per_ogni_aggancio() leva();
@@ -177,4 +178,25 @@ module sede_mt3608() {
                     translate([-sx * braccio/2, -sy * braccio/2, MT_SPONDA_H/2])
                         cube([braccio, braccio, MT_SPONDA_H + 1], center = true);
                 }
+}
+
+// ---------- orologio DS3231 ----------
+// Quattro piedini d'angolo alti DS_ALZO, su cui poggia la basetta con la
+// pila sotto, e quattro angolari sottili che la tengono in posizione.
+// Bracci corti: i pin a squadra stanno al centro del lato verso il retro.
+module sede_ds3231() {
+    lx = DS_W + 2*GIOCO;
+    ly = DS_L + 2*GIOCO;
+    sp = 1.2;
+    braccio = 3.5;
+    h = DS_ALZO + DS_SP + 1;
+    translate([DS_CX, DS_CY, FONDO_SP - 0.01])
+        for (sx = [-1, 1], sy = [-1, 1]) {
+            translate([sx * (lx/2 - 1.5), sy * (ly/2 - 1.5), DS_ALZO/2])
+                cube([3, 3, DS_ALZO + 0.01], center = true);
+            translate([sx * (lx/2 + sp/2), sy * (ly/2 - braccio/2 + sp/2), h/2])
+                cube([sp, braccio + sp, h], center = true);
+            translate([sx * (lx/2 - braccio/2 + sp/2), sy * (ly/2 + sp/2), h/2])
+                cube([braccio + sp, sp, h], center = true);
+        }
 }

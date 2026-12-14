@@ -181,6 +181,12 @@ MB_CX       = -33;    // centro della basetta
 MB_CY       = 9;
 MB_Z        = 24;     // faccia inferiore: sopra presa e fili del TP4056 (19,8)
 MB_COL_D    = 6;
+// La griglia dei fori: 18 colonne (A-R, da sinistra) per 24 righe (1-24,
+// dal fronte al retro), passo 2,54, centrata sulla basetta. Sono le
+// stesse coordinate dello schema «La millefori, foro per foro».
+MB_PASSO    = 2.54;
+function mb_x(colonna) = MB_CX - 17 * MB_PASSO / 2 + (colonna - 1) * MB_PASSO;
+function mb_y(riga)    = MB_CY - 23 * MB_PASSO / 2 + (riga - 1) * MB_PASSO;
 
 // ---------- Moduli sulla millefori ----------
 // Freenove su due file di connettori femmina (si sfila); MAX98357 e
@@ -195,6 +201,22 @@ MAX_Y       = 19.3;
 PCM_X       = 18.5;   // [VERIFICARE]
 PCM_Y       = 32;
 PIN_PLASTICA = 2.5;   // la plastica nera dei pin, sotto i moduli
+DUPONT_H    = 14;     // il connettore di un cavetto Dupont infilato su un pin
+
+// ---------- Orologio DS3231 (con AT24C32 e pila LIR2032), sul fondo ----------
+// Ordinato il 14 dicembre, misure tipiche del modulo ZS-042 [VERIFICARE
+// all'arrivo]. A destra del portabatteria, pila sotto: la basetta poggia
+// su quattro piedini d'angolo e la pila resta libera. Pin a squadra verso
+// il retro, coi cavetti Dupont fino alla millefori (SDA A7 = 41, SCL A6
+// = 42, VCC K1 = 3V3, GND alla linea).
+DS_W        = 22;     // lungo X
+DS_L        = 38;     // lungo Y
+DS_SP       = 1.6;
+DS_ALZO     = 7;      // sotto la basetta: la pila col suo portapila
+DS_PILA_D   = 20;
+DS_PILA_H   = 5.5;
+DS_CX       = 49.5;
+DS_CY       = -26.5;  // davanti all'aggancio di destra (y da -6 a 6)
 
 // ---------- Elevatore MT3608, accanto all'interruttore ----------
 // Davanti a sinistra, fra l'interruttore e la millefori: i fili dal
