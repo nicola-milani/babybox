@@ -100,7 +100,7 @@ module millefori() {
         difference() {
             translate([0, 0, MB_SP/2]) cube([MB_X, MB_Y, MB_SP], center = true);
             for (sx = [-1, 1], sy = [-1, 1])
-                translate([sx * (MB_X/2 - MB_FORO_BORDO), sy * (MB_Y/2 - MB_FORO_BORDO), -0.1])
+                translate([mb_foro(sx, sy)[0] - MB_CX, mb_foro(sx, sy)[1] - MB_CY, -0.1])
                     cylinder(h = MB_SP + 0.2, d = MB_FORO_D);
         }
 }

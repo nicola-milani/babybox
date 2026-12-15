@@ -175,8 +175,13 @@ TP_INCASSO   = PARETE + PAD_SPORT_SP - SPORT_PROF_GOLA - 0.3 - TP_USB_SPORGE;  /
 MB_X        = 51.5;   // misurata il 15 dicembre
 MB_Y        = 70.5;
 MB_SP       = 1.6;
-MB_FORO_D   = 2.0;    // fori agli angoli [VERIFICARE]
-MB_FORO_BORDO = 2.5;  // dal bordo al centro del foro [VERIFICARE]
+MB_FORO_D   = 3.0;    // fori agli angoli, misurati il 15 dicembre
+// Fori d'angolo, centro dal bordo [x, y]: dal bordo misurato al bordo del
+// foro, piu' il raggio. Davanti = lato della riga 1, sinistra = colonna A.
+// Davanti 2 mm, dietro 1,2; a sinistra 2, a destra 3.
+function mb_foro_bordo(sx, sy) = [(sx < 0 ? 2 : 3) + MB_FORO_D/2, (sy < 0 ? 2 : 1.2) + MB_FORO_D/2];
+function mb_foro(sx, sy) = [MB_CX + sx * (MB_X/2 - mb_foro_bordo(sx, sy)[0]),
+                            MB_CY + sy * (MB_Y/2 - mb_foro_bordo(sx, sy)[1])];
 MB_CX       = -33;    // centro della basetta
 MB_CY       = 9;
 MB_Z        = 24;     // faccia inferiore: sopra presa e fili del TP4056 (19,8)
@@ -185,8 +190,8 @@ MB_COL_D    = 6;
 // dal fronte al retro), passo 2,54, centrata sulla basetta. Sono le
 // stesse coordinate dello schema «La millefori, foro per foro».
 // Primo foro (A1) misurato il 15 dicembre: 3,5 mm dal lato lungo e 6 dal
-// lato corto. Quanti fori per lato [VERIFICARE]: con 18 colonne dall'altra
-// parte resterebbero 4,8 mm, con 24 righe 6,1.
+// lato corto. 18 x 24 fori, confermati: dall'altra parte 4,8 e 6,1 mm.
+// Misure prese guardando il lato rame.
 MB_PASSO    = 2.54;
 MB_PRIMO_X  = 3.5;
 MB_PRIMO_Y  = 6;

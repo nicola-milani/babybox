@@ -147,7 +147,7 @@ module sede_tasto_genitori() {
 // sopra la presa e i fili del TP4056.
 function fori_millefori() = [
     for (sx = [-1, 1], sy = [-1, 1])
-        [MB_CX + sx * (MB_X/2 - MB_FORO_BORDO), MB_CY + sy * (MB_Y/2 - MB_FORO_BORDO)]
+        mb_foro(sx, sy)
 ];
 
 module colonnine_millefori() {
