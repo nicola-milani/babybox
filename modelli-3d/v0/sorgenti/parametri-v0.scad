@@ -172,8 +172,8 @@ TP_INCASSO   = PARETE + PAD_SPORT_SP - SPORT_PROF_GOLA - 0.3 - TP_USB_SPORGE;  /
 // Sta sul fondo, cosi' aprendo il box l'elettronica viene via tutta
 // insieme. Quattro colonnine la tengono sopra la torretta del TP4056 e
 // davanti alla camera dell'altoparlante (che finisce a y = -29,6).
-MB_X        = 50;     // 5 x 7 cm [VERIFICARE]
-MB_Y        = 70;
+MB_X        = 51.5;   // misurata il 15 dicembre
+MB_Y        = 70.5;
 MB_SP       = 1.6;
 MB_FORO_D   = 2.0;    // fori agli angoli [VERIFICARE]
 MB_FORO_BORDO = 2.5;  // dal bordo al centro del foro [VERIFICARE]
@@ -184,9 +184,14 @@ MB_COL_D    = 6;
 // La griglia dei fori: 18 colonne (A-R, da sinistra) per 24 righe (1-24,
 // dal fronte al retro), passo 2,54, centrata sulla basetta. Sono le
 // stesse coordinate dello schema «La millefori, foro per foro».
+// Primo foro (A1) misurato il 15 dicembre: 3,5 mm dal lato lungo e 6 dal
+// lato corto. Quanti fori per lato [VERIFICARE]: con 18 colonne dall'altra
+// parte resterebbero 4,8 mm, con 24 righe 6,1.
 MB_PASSO    = 2.54;
-function mb_x(colonna) = MB_CX - 17 * MB_PASSO / 2 + (colonna - 1) * MB_PASSO;
-function mb_y(riga)    = MB_CY - 23 * MB_PASSO / 2 + (riga - 1) * MB_PASSO;
+MB_PRIMO_X  = 3.5;
+MB_PRIMO_Y  = 6;
+function mb_x(colonna) = MB_CX - MB_X/2 + MB_PRIMO_X + (colonna - 1) * MB_PASSO;
+function mb_y(riga)    = MB_CY - MB_Y/2 + MB_PRIMO_Y + (riga - 1) * MB_PASSO;
 
 // ---------- Moduli sulla millefori ----------
 // Freenove su due file di connettori femmina (si sfila); MAX98357 e
