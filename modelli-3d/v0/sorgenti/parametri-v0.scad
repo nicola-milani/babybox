@@ -176,6 +176,7 @@ MB_X        = 51.5;   // misurata il 15 dicembre
 MB_Y        = 70.5;
 MB_SP       = 1.6;
 MB_FORO_D   = 3.0;    // fori agli angoli, misurati il 15 dicembre
+MB_PERNO_D  = 2.4;    // perni delle colonnine: 0,3 mm di gioco per lato
 // Fori d'angolo, centro dal bordo [x, y]: dal bordo misurato al bordo del
 // foro, piu' il raggio. Davanti = lato della riga 1, sinistra = colonna A.
 // Davanti 2 mm, dietro 1,2; a sinistra 2, a destra 3.

@@ -157,7 +157,7 @@ module colonnine_millefori() {
             // piede allargato: la colonnina e' alta e sottile
             cylinder(h = 3, d1 = MB_COL_D + 4, d2 = MB_COL_D);
             translate([0, 0, MB_Z - FONDO_SP])
-                cylinder(h = MB_SP + 0.6, d = MB_FORO_D - 0.3);
+                cylinder(h = MB_SP + 0.6, d = MB_PERNO_D);
         }
 }
 

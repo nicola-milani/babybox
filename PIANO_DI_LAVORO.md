@@ -169,6 +169,12 @@ nessuno tocca un altro né i pezzi stampati.
 - **MT3608 in verticale** (15 dicembre), come sul fondo vero: subito
   dietro l'interruttore, VIN verso l'interruttore e VOUT verso il retro.
   Angolari della sede girati di conseguenza.
+- **Millefori misurata** (15 dicembre): 51,5 × 70,5, 18 × 24 fori, A1 a
+  3,5 e 6 mm dai bordi; fori d'angolo Ø 3 (davanti 2 mm dal bordo, dietro
+  1,2; a sinistra 2, a destra 3), lato rame sotto. Perni delle colonnine
+  portati a 2,4 mm. **Piastrina di prova** dei perni:
+  `modelli-3d/v0/stl/prova-millefori-v0.stl`, 8 minuti, 2 g: se la
+  millefori ci entra, le colonnine del fondo sono giuste.
 - Nel modello anche partitore e connettore del lettore, e i moduli della
   millefori ai posti dello schema foro per foro. 247 coppie, nessuna
   collisione.
