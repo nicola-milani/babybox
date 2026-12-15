@@ -107,7 +107,7 @@ module led() {
 }
 
 // ---------- orologio DS3231: dai Dupont sul retro del modulo, sopra il
-// portabatteria e sotto la millefori, fino a A7, A6, K1 e la linea GND ----------
+// portabatteria e sotto la millefori, fino a R7, R6, H1 e la linea GND ----------
 module orologio() {
     y_dup = DS_CY + DS_L/2 + 2 + DUPONT_H;
     z_dup = FONDO_SP + DS_ALZO + DS_SP + 1.3;

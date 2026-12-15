@@ -178,9 +178,12 @@ MB_SP       = 1.6;
 MB_FORO_D   = 3.0;    // fori agli angoli, misurati il 15 dicembre
 MB_PERNO_D  = 2.4;    // perni delle colonnine: 0,3 mm di gioco per lato
 // Fori d'angolo, centro dal bordo [x, y]: dal bordo misurato al bordo del
-// foro, piu' il raggio. Davanti = lato della riga 1, sinistra = colonna A.
-// Davanti 2 mm, dietro 1,2; a sinistra 2, a destra 3.
-function mb_foro_bordo(sx, sy) = [(sx < 0 ? 2 : 3) + MB_FORO_D/2, (sy < 0 ? 2 : 1.2) + MB_FORO_D/2];
+// foro, piu' il raggio. Davanti = lato della riga 01, sinistra = colonna R
+// (lettere come stampate sulla basetta: R a sinistra, A a destra).
+// Davanti 2 mm, dietro 1,2; a sinistra 2, a destra 2,25: misurato 3, ma
+// sulla piastrina di prova i perni di destra andavano spostati di 0,5-1 mm
+// verso il bordo (15 dicembre).
+function mb_foro_bordo(sx, sy) = [(sx < 0 ? 2 : 2.25) + MB_FORO_D/2, (sy < 0 ? 2 : 1.2) + MB_FORO_D/2];
 function mb_foro(sx, sy) = [MB_CX + sx * (MB_X/2 - mb_foro_bordo(sx, sy)[0]),
                             MB_CY + sy * (MB_Y/2 - mb_foro_bordo(sx, sy)[1])];
 MB_CX       = -33;    // centro della basetta
@@ -190,9 +193,10 @@ MB_COL_D    = 6;
 // La griglia dei fori: 18 colonne (A-R, da sinistra) per 24 righe (1-24,
 // dal fronte al retro), passo 2,54, centrata sulla basetta. Sono le
 // stesse coordinate dello schema «La millefori, foro per foro».
-// Primo foro (A1) misurato il 15 dicembre: 3,5 mm dal lato lungo e 6 dal
+// Primo foro (R01, davanti a sinistra) misurato il 15 dicembre: 3,5 mm dal lato lungo e 6 dal
 // lato corto. 18 x 24 fori, confermati: dall'altra parte 4,8 e 6,1 mm.
-// Misure prese guardando il lato rame.
+// Lato delle scritte sopra. Le funzioni contano le colonne da sinistra:
+// colonna 1 = R stampata, colonna 18 = A.
 MB_PASSO    = 2.54;
 MB_PRIMO_X  = 3.5;
 MB_PRIMO_Y  = 6;
@@ -218,8 +222,8 @@ DUPONT_H    = 14;     // il connettore di un cavetto Dupont infilato su un pin
 // Ordinato il 14 dicembre, misure tipiche del modulo ZS-042 [VERIFICARE
 // all'arrivo]. A destra del portabatteria, pila sotto: la basetta poggia
 // su quattro piedini d'angolo e la pila resta libera. Pin a squadra verso
-// il retro, coi cavetti Dupont fino alla millefori (SDA A7 = 41, SCL A6
-// = 42, VCC K1 = 3V3, GND alla linea).
+// il retro, coi cavetti Dupont fino alla millefori (SDA R7 = 41, SCL R6
+// = 42, VCC H1 = 3V3, GND alla linea).
 DS_W        = 22;     // lungo X
 DS_L        = 38;     // lungo Y
 DS_SP       = 1.6;

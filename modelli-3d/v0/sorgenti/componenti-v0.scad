@@ -105,8 +105,9 @@ module millefori() {
         }
 }
 
-// Posti dello schema della millefori: Freenove in A2-A21 e J2-J21,
-// MAX98357 coi pin in L2-R2, PCM5102A in M12-R12, lettore in L10-R10.
+// Posti dello schema della millefori (lettere stampate sulla basetta):
+// Freenove in R2-R21 e I2-I21, MAX98357 coi pin in G2-A2, PCM5102A in
+// F12-A12, lettore in G10-A10.
 FN_CX = mb_x(1) + 11.43;                      // file A e J, 9 passi
 FN_CY = mb_y(11.5) + (FN_Y - FN_PCB_Y)/2;     // righe 2-21, prese USB verso il retro
 
@@ -127,10 +128,10 @@ module freenove() {
             cube([9, 8, 3.2], center = true);
 }
 
-MAX_CX = mb_x(15);                            // pin in L2-R2, basetta verso il retro
+MAX_CX = mb_x(15);                            // pin in G2-A2, basetta verso il retro
 MAX_PIN_Y = mb_y(2);
 MAX_CY = MAX_PIN_Y - 1.3 + MAX_Y/2;
-PCM_CX = (mb_x(13) + mb_x(18)) / 2;           // pin in M12-R12, jack piccolo verso il retro
+PCM_CX = (mb_x(13) + mb_x(18)) / 2;           // pin in F12-A12, jack piccolo verso il retro
 PCM_CY = mb_y(12) - 1.5 + PCM_Y/2;
 
 module max98357() {
@@ -149,8 +150,8 @@ module pcm5102a() {
 }
 
 // ---------- partitore e connettore del lettore, sulla millefori ----------
-// Il partitore sta sotto la Freenove (colonne E e F, righe 13-22); il
-// connettore del lettore e' una fila di 7 pin maschi in L10-R10 coi
+// Il partitore sta sotto la Freenove (colonne N e M, righe 13-22); il
+// connettore del lettore e' una fila di 7 pin maschi in G10-A10 coi
 // cavetti Dupont infilati.
 module partitore() {
     for (r = [[13, 17], [18, 22]])

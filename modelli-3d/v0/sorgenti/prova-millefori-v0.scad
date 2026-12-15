@@ -2,8 +2,8 @@
 // prova-millefori-v0.scad — piastrina di prova dei perni della millefori
 // ------------------------------------------------------------
 // Una cornice sottile coi quattro perni nelle posizioni delle colonnine
-// del fondo. Si appoggia la millefori, lato rame sotto, con A1 sulla
-// scritta: se i quattro perni entrano nei fori senza forzare, le
+// del fondo. Si appoggia la millefori, lato delle scritte sopra, con
+// l'angolo R01 sulla scritta: se i quattro perni entrano nei fori senza forzare, le
 // colonnine del fondo sono giuste. Se uno tocca, si dice da che parte.
 // Venti minuti di stampa, pochi grammi.
 //
@@ -30,9 +30,9 @@ module piastrina() {
             translate([-PIASTRA/2, -PIASTRA/2, 0]) cube([PIASTRA, PIASTRA, SP]);
             cylinder(h = SP + MB_SP + 1, d = MB_PERNO_D);
         }
-    // «A1» accanto all'angolo davanti a sinistra
+    // «R01» accanto all'angolo davanti a sinistra
     translate(centro(-1, -1) + [6, 4, SP - 0.01])
-        linear_extrude(0.6) text("A1", size = 4, halign = "left", valign = "bottom");
+        linear_extrude(0.6) text("R01", size = 4, halign = "left", valign = "bottom");
 }
 
 piastrina();
