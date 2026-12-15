@@ -1,0 +1,437 @@
+<title>Box v0 in 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Banco di lavoro: il visore occupa la scena, a lato il cartellino del
+   pezzo. Pezzi stampati nei colori di stampa, componenti nei loro colori,
+   fili nei colori dei gruppi della pagina dei collegamenti. */
+:root {
+  --bg: #eef0ee;
+  --panel: #f8f9f7;
+  --fg: #1c2321;
+  --muted: #5b6662;
+  --line: #d3d9d5;
+  --accent: #0f6e63;
+  --scene: #e4e8e5;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141917; --panel: #1b211f; --fg: #e6ebe8; --muted: #9aa6a1;
+    --line: #2c3532; --accent: #4cc2b0; --scene: #2a3330; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141917; --panel: #1b211f; --fg: #e6ebe8; --muted: #9aa6a1;
+  --line: #2c3532; --accent: #4cc2b0; --scene: #2a3330; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--display); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 28px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 14px; }
+header { display: grid; gap: 4px; }
+h1 { font-size: 1.6rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 0.95rem; margin: 0; max-width: 70ch; line-height: 1.45; }
+.comandi { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.viste { display: flex; flex-wrap: wrap; gap: 6px; }
+.viste button, .indietro {
+  font: 600 0.9rem var(--display); color: var(--fg); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer;
+}
+.viste button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.interruttori { display: flex; gap: 14px; font-size: 0.9rem; color: var(--muted); }
+.interruttori label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.banco { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .banco { grid-template-columns: minmax(0, 1fr); } }
+.scena {
+  position: relative; background: var(--scene); border: 1px solid var(--line);
+  border-radius: 8px; overflow: hidden; height: min(70vh, 660px); min-height: 360px;
+}
+.scena canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.stato {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 500 0.9rem var(--mono); color: var(--muted);
+}
+.aiuto {
+  position: absolute; left: 10px; bottom: 8px; right: 10px; font: 400 0.75rem var(--mono);
+  color: var(--muted); pointer-events: none;
+}
+.cartellino {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 16px; display: grid; gap: 12px; min-width: 0;
+}
+.cartellino h2 { font-size: 1.1rem; margin: 0; font-weight: 800; display: flex; gap: 8px; align-items: center; }
+.cartellino h2 i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.cartellino p { margin: 0; line-height: 1.5; }
+.cartellino ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; line-height: 1.45; }
+.etichetta { font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.da-misurare { font: 500 0.8rem var(--mono); color: var(--muted); border-left: 3px solid #d08a2a; padding-left: 8px; }
+.indietro { justify-self: start; font-size: 0.82rem; padding: 6px 10px; }
+.legende { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 0.82rem; }
+.legenda button {
+  display: inline-flex; align-items: center; gap: 6px; font: 500 0.8rem var(--display); color: var(--fg);
+  background: none; border: 1px solid transparent; border-radius: 5px; padding: 3px 6px; cursor: pointer;
+}
+.legenda button:hover { border-color: var(--line); }
+.legenda i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; flex: none; }
+.legenda i.filo { height: 4px; border-radius: 2px; width: 16px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Box v0 in 3D</h1>
+    <p class="sub">Cubo 130 × 130 × 100 mm con ogni componente al suo posto e il percorso dei fili. Tocca un pezzo, o il suo nome nella legenda, per sapere cos'è e come si fissa.</p>
+  </header>
+
+  <div class="comandi">
+    <div class="viste" role="group" aria-label="Vista">
+      <button type="button" data-vista="fondo" aria-pressed="true">Fondo con i componenti</button>
+      <button type="button" data-vista="dentro" aria-pressed="false">Dentro il box</button>
+      <button type="button" data-vista="cavi" aria-pressed="false">I fili</button>
+      <button type="button" data-vista="sopra" aria-pressed="false">Sotto il coperchio</button>
+      <button type="button" data-vista="complessivo" aria-pressed="false">Chiuso</button>
+      <button type="button" data-vista="esploso" aria-pressed="false">Esploso</button>
+    </div>
+    <div class="interruttori">
+      <label><input type="checkbox" id="mostra-cavi" checked> fili</label>
+    </div>
+  </div>
+
+  <div class="banco">
+    <div class="scena" id="scena">
+      <div class="stato" id="stato">Carico i pezzi…</div>
+      <div class="aiuto">trascina per ruotare · rotella o due dita per ingrandire · tocca un pezzo</div>
+    </div>
+    <aside class="cartellino" aria-live="polite">
+      <div class="etichetta" id="c-etichetta"></div>
+      <h2 id="c-titolo"></h2>
+      <p id="c-testo"></p>
+      <ul id="c-lista"></ul>
+      <div class="da-misurare" id="c-misura" hidden></div>
+      <button type="button" class="indietro" id="c-indietro" hidden>← torna alla vista</button>
+      <div class="legende">
+        <div class="etichetta">Da stampare</div>
+        <div class="legenda" id="l-stampa"></div>
+        <div class="etichetta">Componenti</div>
+        <div class="legenda" id="l-comp"></div>
+        <div class="etichetta">Fili</div>
+        <div class="legenda" id="l-cavi"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  // tipo: stampa | comp | cavo. sta: "fondo" scende col fondo nell'esploso,
+  // "scocca" resta, "ponte" (fili fra fondo e scocca) sparisce.
+  const PEZZI = {
+    fondo: { tipo: "stampa", sta: "fondo", col: "#e07b2a", nome: "Fondo",
+      testo: "Da ristampare (circa 50 g): rispetto a quello del 13 dicembre ha in più le colonnine della millefori e gli angolari dell'MT3608.",
+      lista: ["Sponde del portabatteria, torretta del TP4056, rialzi dell'interruttore, pozzetto del tasto genitori: come prima",
+              "Nuove: quattro colonnine alte 21 mm con un perno in cima, sotto i fori d'angolo della millefori",
+              "Nuovi: quattro angolari alti 3 mm attorno all'MT3608"] },
+    scocca: { tipo: "stampa", sta: "scocca", col: "#2f7f9e", nome: "Scocca",
+      testo: "Non ancora stampata, quindi cambia senza costi. Nuovi: il jack delle cuffie sul retro a destra, i simboli incisi sopra i tasti, la tasca del LED sotto il coperchio e il forellino dei LED di carica.",
+      lista: ["Tasca a tre pareti con il tetto: il jack entra da sotto, piedini in giù, e il dado lo stringe da fuori",
+              "Dietro il jack la parete scende a 1,6 mm (incasso dall'interno): il filetto è lungo solo 3 mm, parete e dado ci devono stare",
+              "Forellino Ø 3 subito a destra della presa USB-C, a filo della basetta del TP4056: vede di taglio i suoi LED di carica",
+              "Tasca del LED di stato sotto il coperchio: per ora resta vuota, il LED non c'è",
+              "In stampa (capovolta) nessun supporto"] },
+    piatto: { tipo: "stampa", sta: "scocca", col: "#c9b26b", nome: "Piatto della tessera",
+      testo: "Il piatto del vassoio, ora con quattro angolari sotto che tengono l'RC522. Si stampa a parte, faccia a vista sul piano.",
+      lista: ["Spesso 2 mm: è l'unica cosa fra la tessera e l'antenna"] },
+    camera: { tipo: "stampa", sta: "scocca", col: "#8a8f8c", nome: "Camera dell'altoparlante",
+      testo: "Chiude l'aria dietro il cono. Si incolla nel tubo, anche attorno ai fili nella tacca.", lista: [] },
+
+    batteria: { tipo: "comp", sta: "fondo", col: "#3d4a5c", nome: "Portabatteria e cella",
+      testo: "Fra le sponde del fondo; cella Samsung INR18650-29E.", lista: ["Portabatteria 21 × 75,5 × 19 mm, misurato"] },
+    tp4056: { tipo: "comp", sta: "fondo", col: "#1f4f8f", nome: "TP4056 (ricarica)",
+      testo: "Sulla torretta, col bordo della presa USB-C nell'incasso del retro, dietro la porticina.",
+      lista: ["Da fissare con colla a caldo sui bordi, non sul chip"] },
+    interruttore: { tipo: "comp", sta: "fondo", col: "#a8824a", nome: "Interruttore",
+      testo: "A testa in giù: levetta nella fessura del fondo, alette sui due rialzi. Una goccia di colla a caldo per aletta, mai nella fessura.",
+      lista: ["Spezza il filo rosso fra TP4056 e MT3608"], misura: "Sagoma del corpo indicativa: contano levetta e alette, misurate." },
+    mt3608: { tipo: "comp", sta: "fondo", col: "#1f6b3a", nome: "MT3608 (5 V)",
+      testo: "In verticale subito dietro l'interruttore, come sul fondo vero: VIN verso l'interruttore, VOUT verso il retro e la millefori. Fra quattro angolari bassi, sul biadesivo spesso; il trimmer resta libero dall'alto.",
+      lista: ["Fili corti: TP4056 → interruttore → MT3608, poi 5 V e massa salgono alla millefori"],
+      misura: "Da misurare: basetta (tipica 37 × 17 mm) e altezza col trimmer." },
+    millefori: { tipo: "comp", sta: "fondo", col: "#b5733a", nome: "Millefori",
+      testo: "Sulle quattro colonnine, 24 mm sopra il fondo: passa sopra la presa e i fili del TP4056. I perni entrano nei fori d'angolo; una goccia di colla su ogni perno.",
+      lista: ["Linee comuni di 5 V, 3,3 V e massa", "Partitore della batteria sul GPIO 7", "Moduli ai posti dello schema foro per foro (lettere stampate sulla basetta): Freenove in R e I, MAX in G2–A2, PCM in F12–A12"],
+      misura: "Misurata il 15 dicembre: 51,5 × 70,5 mm, 18 × 24 fori, R01 a 3,5 e 6 mm dai bordi. Fori d'angolo Ø 3: davanti a 2 mm dal bordo, dietro a 1,2; a sinistra 2, a destra 2,25 (dopo la piastrina di prova). Lato delle scritte sopra, riga 01 davanti." },
+    freenove: { tipo: "comp", sta: "fondo", col: "#2b2b2b", nome: "Freenove ESP32-S3",
+      testo: "Su due file di connettori femmina saldati alla millefori: si sfila per riprogrammarla. Prese USB-C verso il retro.",
+      lista: ["28 × 51 mm, misurata"] },
+    max98357: { tipo: "comp", sta: "fondo", col: "#6b3fa0", nome: "MAX98357 (altoparlante)",
+      testo: "Sulla millefori davanti a destra, il più vicino possibile all'altoparlante.", lista: [],
+      misura: "Basetta tipica 17,8 × 19,3 mm." },
+    pcm5102a: { tipo: "comp", sta: "fondo", col: "#9b3f8e", nome: "PCM5102A (cuffie)",
+      testo: "Sulla millefori dietro a destra, verso il jack. Il suo jack piccolo non si usa.", lista: [],
+      misura: "Basetta tipica 18,5 × 32 mm." },
+    tasto_genitori: { tipo: "comp", sta: "fondo", col: "#444", nome: "Tasto genitori",
+      testo: "Nel pozzetto sul fondo. Per ora fa da tasto genitori il BOOT della Freenove: il filo si aggiunge dopo.", lista: [] },
+
+    rc522: { tipo: "comp", sta: "scocca", col: "#24669e", nome: "RC522 (lettore)",
+      testo: "Sotto il piatto, col retro contro il piatto e il biadesivo spesso 1 mm, che copre le saldature dei pin. Spostato di 10 mm perché l'antenna stia sotto il centro della tessera.",
+      lista: ["Pin e cavetti Dupont verso il basso, verso la millefori"],
+      misura: "Da misurare: basetta (tipica 60 × 39,5 mm)." },
+    altoparlante: { tipo: "comp", sta: "scocca", col: "#5a5f63", nome: "Altoparlante",
+      testo: "Ø 40 × 19 mm nel tubo del fronte, chiuso dietro dalla camera.", lista: [] },
+    tasti_verde: { tipo: "comp", sta: "scocca", col: "#3aa655", nome: "Tasto verde: play",
+      testo: "Al centro in alto, l'unico verde: è il tasto che il bambino usa di più. Sopra, inciso, ▶‖.",
+      lista: ["Tasti da 12 mm, fissati col dado da dietro"] },
+    tasti_giallo: { tipo: "comp", sta: "scocca", col: "#e1b93a", nome: "Tasti gialli: da capo e avanti",
+      testo: "La coppia che muove nella storia. A sinistra ↺ riporta all'inizio, a destra ⏭ passa alla traccia dopo.",
+      lista: ["Simboli incisi 0,6 mm sopra il tasto: si sentono al tatto, si ripassano col pennarello"] },
+    tasti_blu: { tipo: "comp", sta: "scocca", col: "#2f6fd6", nome: "Tasti blu: volume",
+      testo: "La coppia del volume, ai lati della griglia: − a sinistra, + a destra. Mai oltre il massimo scelto dai genitori.",
+      lista: ["Rosso e bianco restano di scorta: il rosso si legge come «stop»"] },
+    jack: { tipo: "comp", sta: "scocca", col: "#151515", nome: "Jack delle cuffie PJ-392",
+      testo: "Sul retro a destra, nella sua tasca. Quando infili le cuffie il suo contatto apre e l'altoparlante tace.", lista: [],
+      misura: "Misurato il 14 dicembre: corpo 14 × 11,5 × 6 mm, filetto Ø 6 lungo 3, dado da 1, cinque piedini da 3. Foro Ø 6,4." },
+    led_stato: { tipo: "comp", sta: "scocca", col: "#f2f2f2", nome: "LED di stato WS2812 (per ora no)",
+      testo: "Non comprato: la v0 va senza, la tasca resta vuota. Se si aggiunge: Nella tasca sotto il coperchio, davanti al vassoio, fermato con una goccia di colla a caldo. Luce tenue da acceso, colore della batteria al risveglio, rosso quando va ricaricata.",
+      lista: ["Dati sul GPIO 13, alimentato dal 3,3 V", "Dalla pagina del box: numero di LED = 1"],
+      misura: "Per ora no (14 dicembre): se si aggiunge, WS2812B singolo su basetta tonda, tipica Ø 10 mm." },
+    tessera: { tipo: "comp", sta: "scocca", col: "#efe9dc", nome: "Tessera",
+      testo: "Una tessera appoggiata nel vassoio, sopra l'antenna.", lista: [] },
+
+    cavo_rosso: { tipo: "cavo", sta: "fondo", col: "#d63a2f", nome: "Rosso: alimentazione +",
+      testo: "Cella → B+ del TP4056. OUT+ → interruttore → VIN+ dell'MT3608. VOUT+ → linea 5 V della millefori.", lista: [] },
+    cavo_nero: { tipo: "cavo", sta: "fondo", col: "#1b1b1b", nome: "Nero: massa",
+      testo: "Cella → B− del TP4056. OUT− → VIN− dell'MT3608. VOUT− → massa della millefori.", lista: [] },
+    cavo_partitore: { tipo: "cavo", sta: "fondo", col: "#7a4a24", nome: "Marrone: partitore",
+      testo: "Il + della cella dopo l'interruttore, preso al VIN+ dell'MT3608, va al partitore sulla millefori (GPIO 7).", lista: [] },
+    cavo_altoparlante: { tipo: "cavo", sta: "ponte", col: "#c7c9cc", nome: "Altoparlante",
+      testo: "Dalle uscite + e − del MAX98357 all'altoparlante, entrando dalla tacca della camera.", lista: [] },
+    cavo_cuffie: { tipo: "cavo", sta: "ponte", col: "#a0662f", nome: "Marrone: cuffie",
+      testo: "L, R e massa dal PCM5102A al jack; il quarto filo porta il contatto del jack al GPIO 16.", lista: [] },
+    cavo_rc522: { tipo: "cavo", sta: "ponte", col: "#2f9e57", nome: "Verde: RC522",
+      testo: "Fascio di sette cavetti dal lettore alla millefori: SDA, SCK, MOSI, MISO, RST, 3,3 V, massa.", lista: [] },
+    cavo_led: { tipo: "cavo", sta: "ponte", col: "#e8913a", nome: "LED di stato",
+      testo: "Tre fili dal LED sotto il coperchio alla millefori: dati (arancio a strisce) sul GPIO 13, 3,3 V e massa.", lista: [] },
+    ds3231: { tipo: "comp", sta: "fondo", col: "#6b3fa0", nome: "Orologio DS3231",
+      testo: "Sul fondo a destra, davanti al portabatteria e all'aggancio di destra. Poggia su quattro piedini d'angolo alti 7 mm: sotto c'è la pila LIR2032, che resta libera.",
+      lista: ["Pin a squadra verso il retro, coi cavetti Dupont", "SDA sul 41 (R7), SCL sul 42 (R6), VCC al 3,3 V (H1), GND alla linea", "Il LED «POWER» del modulo resta"],
+      misura: "In arrivo: misure tipiche del modulo ZS-042, 38 × 22 mm. Da verificare quando arriva, prima di ristampare il fondo." },
+    partitore: { tipo: "comp", sta: "fondo", col: "#c9a227", nome: "Partitore e connettore del lettore",
+      testo: "Sulla millefori, come nello schema foro per foro: le due resistenze e il condensatore sotto la Freenove (colonne N e M), il connettore a 7 pin del lettore in G10–A10.",
+      lista: ["98,3 kΩ verso la cella, 100,6 kΩ verso massa, 100 nF fra il 7 e massa", "I cavetti dell'RC522 si infilano nel connettore nello stesso ordine"] },
+    cavo_orologio: { tipo: "cavo", sta: "ponte", col: "#9b6fd0", nome: "Viola: orologio",
+      testo: "Quattro fili dal DS3231 alla millefori: passano sopra il portabatteria ed entrano da sotto in R7, R6, H1 e sulla linea GND.", lista: [] },
+    cavo_tasti: { tipo: "cavo", sta: "ponte", col: "#2f6fd6", nome: "Blu: tasti",
+      testo: "Due fili per tasto, raccolti in un fascio che scende alla millefori. Lasciare 15 cm di lasco: il fondo deve potersi aprire.", lista: [] }
+  };
+
+  const VISTE = {
+    fondo: { etichetta: "Vista", titolo: "Fondo con i componenti",
+      testo: "Quello che viene via aprendo il box: alimentazione, millefori e moduli.",
+      lista: ["La millefori sta sopra il TP4056, su quattro colonnine",
+              "L'MT3608 accanto all'interruttore: i fili di potenza restano corti",
+              "Sotto la millefori restano 20 mm per i fili"],
+      mostra: function (k, p) { return p.sta === "fondo"; },
+      cam: [110, -170, 150], guarda: [-10, 5, 15] },
+    dentro: { etichetta: "Vista", titolo: "Dentro il box",
+      testo: "Tutto montato, con la scocca resa trasparente.",
+      lista: ["Sotto il coperchio l'RC522, davanti altoparlante e tasti, dietro a destra il jack",
+              "I fili verso la scocca vanno lasciati lunghi: il fondo deve potersi aprire"],
+      mostra: function () { return true; }, trasparenti: ["scocca", "piatto"],
+      cam: [190, -190, 140], guarda: [0, 0, 40] },
+    cavi: { etichetta: "Vista", titolo: "I fili",
+      testo: "Solo componenti e fili: i pezzi stampati sono nascosti, i componenti velati.",
+      lista: ["Rosso e nero: alimentazione. Marrone: partitore e cuffie",
+              "Verde: RC522. Blu: tasti. Grigio: altoparlante",
+              "I percorsi dicono da dove a dove, non la lunghezza esatta"],
+      mostra: function (k, p) { return p.tipo !== "stampa"; }, velati: "comp",
+      cam: [-170, -210, 170], guarda: [-5, 0, 40] },
+    sopra: { etichetta: "Vista", titolo: "Sotto il coperchio",
+      testo: "Da sotto: l'RC522 negli angolari del piatto, con i cavetti verso il basso.",
+      lista: ["L'antenna (il lato senza pin) sta sotto il centro della tessera",
+              "Il jack nella sua tasca, sul retro a destra"],
+      mostra: function (k, p) { return p.sta !== "fondo"; }, trasparenti: ["scocca"],
+      cam: [-40, -150, 10], guarda: [-5, 25, 85] },
+    complessivo: { etichetta: "Vista", titolo: "Chiuso",
+      testo: "Scocca e fondo chiusi: dal fronte i tasti e la griglia, dal retro la porticina USB e il jack.",
+      lista: ["Il jack è sul retro in basso a destra, lontano dalla porticina"],
+      mostra: function () { return true; },
+      cam: [170, 230, 150], guarda: [0, 0, 45] },
+    esploso: { etichetta: "Vista", titolo: "Esploso",
+      testo: "Il fondo calato di 80 mm con tutto quello che porta. I fili fra fondo e scocca sono nascosti: nella realtà restano attaccati, per questo vanno lunghi.",
+      lista: ["Per aprire: cacciavite piatto in una tacca sotto il bordo"],
+      mostra: function (k, p) { return p.sta !== "ponte"; }, trasparenti: ["scocca"], esploso: 80,
+      cam: [220, -210, 60], guarda: [0, 0, 10] }
+  };
+
+  const scena = document.getElementById("scena");
+  const stato = document.getElementById("stato");
+  if (!window.THREE || !THREE.STLLoader || !THREE.OrbitControls) {
+    stato.textContent = "Il visore 3D non si è caricato. Ricarica la pagina.";
+    return;
+  }
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  scena.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 1, 3000);
+  camera.up.set(0, 0, 1);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.8));
+  const sole = new THREE.DirectionalLight(0xffffff, 0.65);
+  sole.position.set(-150, -200, 300); scene.add(sole);
+  const controluce = new THREE.DirectionalLight(0xffffff, 0.4);
+  controluce.position.set(200, 150, -150); scene.add(controluce);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.12;
+
+  const mesh = {};
+  const loader = new THREE.STLLoader();
+  function daBase64(b64) {
+    const bin = atob(b64); const buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    return buf.buffer;
+  }
+  function aggiungi(k, b64) {
+    const p = PEZZI[k];
+    const geo = loader.parse(daBase64(b64)); geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(p.col), roughness: p.tipo === "cavo" ? 0.45 : 0.62, metalness: 0.02,
+      side: THREE.DoubleSide
+    });
+    const m = new THREE.Mesh(geo, mat); m.userData.chiave = k;
+    scene.add(m); mesh[k] = m;
+  }
+
+  // legende cliccabili
+  function legenda(id, tipo) {
+    const box = document.getElementById(id);
+    Object.keys(PEZZI).filter(function (k) { return PEZZI[k].tipo === tipo; }).forEach(function (k) {
+      const b = document.createElement("button"); b.type = "button";
+      const i = document.createElement("i"); i.style.background = PEZZI[k].col;
+      if (tipo === "cavo") i.className = "filo";
+      b.append(i, document.createTextNode(PEZZI[k].nome.replace(/^[^:]+: /, "")));
+      b.addEventListener("click", function () { seleziona(k); });
+      box.appendChild(b);
+    });
+  }
+  legenda("l-stampa", "stampa"); legenda("l-comp", "comp"); legenda("l-cavi", "cavo");
+
+  const cavi = document.getElementById("mostra-cavi");
+  let vista = "fondo", scelto = null, zFondo = 0, zFondoMeta = 0;
+
+  function riempi(etichetta, titolo, colore, testo, lista, misura) {
+    document.getElementById("c-etichetta").textContent = etichetta;
+    const h = document.getElementById("c-titolo"); h.replaceChildren();
+    if (colore) { const i = document.createElement("i"); i.style.background = colore; h.appendChild(i); }
+    h.appendChild(document.createTextNode(titolo));
+    document.getElementById("c-testo").textContent = testo;
+    const ul = document.getElementById("c-lista");
+    ul.replaceChildren.apply(ul, lista.map(function (t) { const li = document.createElement("li"); li.textContent = t; return li; }));
+    const m = document.getElementById("c-misura"); m.hidden = !misura; m.textContent = misura || "";
+  }
+
+  function aggiornaPezzi() {
+    const v = VISTE[vista];
+    Object.keys(mesh).forEach(function (k) {
+      const p = PEZZI[k], m = mesh[k];
+      let vis = v.mostra(k, p);
+      if (p.tipo === "cavo" && !cavi.checked) vis = false;
+      if (scelto === k) vis = true;
+      m.visible = vis;
+      const trasp = (v.trasparenti || []).indexOf(k) >= 0;
+      const velo = v.velati === p.tipo && scelto !== k;
+      const mat = m.material;
+      mat.transparent = trasp || velo;
+      mat.opacity = trasp ? 0.18 : (velo ? 0.35 : 1);
+      mat.depthWrite = !(trasp || velo);
+      mat.emissive.set(scelto === k ? 0x553300 : 0x000000);
+      mat.needsUpdate = true;
+    });
+  }
+
+  function applica(nome) {
+    vista = nome; scelto = null;
+    const v = VISTE[nome];
+    document.querySelectorAll(".viste button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.vista === nome));
+    });
+    riempi(v.etichetta, v.titolo, null, v.testo, v.lista, null);
+    document.getElementById("c-indietro").hidden = true;
+    zFondoMeta = -(v.esploso || 0);
+    camera.position.set(v.cam[0], v.cam[1], v.cam[2]);
+    controls.target.set(v.guarda[0], v.guarda[1], v.guarda[2]);
+    controls.update();
+    aggiornaPezzi();
+  }
+
+  function seleziona(k) {
+    scelto = k; const p = PEZZI[k];
+    const etich = { stampa: "Pezzo da stampare", comp: "Componente", cavo: "Filo" }[p.tipo];
+    riempi(etich, p.nome, p.col, p.testo, p.lista, p.misura);
+    document.getElementById("c-indietro").hidden = false;
+    aggiornaPezzi();
+  }
+
+  document.getElementById("c-indietro").addEventListener("click", function () { applica(vista); });
+  document.querySelectorAll(".viste button").forEach(function (b) {
+    b.addEventListener("click", function () { applica(b.dataset.vista); });
+  });
+  cavi.addEventListener("change", aggiornaPezzi);
+
+  // tocco su un pezzo (solo se non si e' trascinato)
+  const ray = new THREE.Raycaster(); const punto = new THREE.Vector2();
+  let giu = null;
+  renderer.domElement.addEventListener("pointerdown", function (e) { giu = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", function (e) {
+    if (!giu || Math.hypot(e.clientX - giu[0], e.clientY - giu[1]) > 5) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    punto.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(punto, camera);
+    const visibili = Object.values(mesh).filter(function (m) { return m.visible && !(m.material.transparent && m.material.opacity < 0.3); });
+    const colpi = ray.intersectObjects(visibili);
+    if (colpi.length) seleziona(colpi[0].object.userData.chiave);
+  });
+
+  function ridimensiona() {
+    const w = scena.clientWidth, h = scena.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  const riduci = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function anima() {
+    requestAnimationFrame(anima);
+    zFondo = riduci ? zFondoMeta : zFondo + (zFondoMeta - zFondo) * 0.12;
+    Object.keys(mesh).forEach(function (k) { if (PEZZI[k].sta === "fondo") mesh[k].position.z = zFondo; });
+    controls.update(); renderer.render(scene, camera);
+  }
+  window.addEventListener("resize", ridimensiona);
+  ridimensiona();
+  applica("fondo");
+
+  fetch("modelli.json").then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (m) {
+    Object.keys(PEZZI).forEach(function (k) {
+      const chiave = k.indexOf("cavo_") === 0 ? k : k;
+      if (m[chiave]) aggiungi(k, m[chiave]);
+    });
+    stato.hidden = true;
+    applica(vista); anima();
+  }).catch(function () {
+    stato.textContent = "Non riesco a caricare i modelli. Ricarica la pagina.";
+  });
+})();
+</script>
